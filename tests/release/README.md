@@ -187,7 +187,14 @@ check fails on missing CUDA, dependencies, artifacts, or pilot inputs.
 The manifest contains `repo_id`, a 40-character dataset `revision`, a `rights`
 statement, and `videos: [{path, cases}]`. Cases must collectively cover
 `far_player`, `fast_swing`, `occlusion`, `camera_cut`, and `extra_people`.
-Downloads/provenance use the shared release helpers. Set `OSL_RELEASE_POSE_CONFIG`
-to a tennis skeleton spotting config to benchmark another frontend or a trained
-action checkpoint. Reports and caches are retained in release outputs.
+Downloads/provenance use the shared release helpers. To benchmark another
+frontend or a trained action checkpoint, override the corresponding task config:
+
+- `OSL_RELEASE_POSE_CLASSIFICATION_CONFIG`: classification config; defaults to
+  `examples/tennis/classification_skeleton.yaml`.
+- `OSL_RELEASE_POSE_LOCALIZATION_CONFIG`: localization config; defaults to
+  `examples/tennis/localization_skeleton.yaml`.
+
+Set both variables when overriding both tasks. Reports and caches are retained
+in release outputs.
 See the [pilot protocol](../../docs/preprocessing/video-to-skeleton.md#public-tennis-benchmark-and-release-acceptance).

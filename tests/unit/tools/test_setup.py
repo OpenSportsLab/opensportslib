@@ -260,7 +260,17 @@ def test_setup_skips_vqa_dependency_install_when_flags_are_false(monkeypatch):
 
 
 def test_pose_setup_preserves_existing_torch_and_avoids_cpu_ort(monkeypatch):
+    from importlib import metadata
     import torch
+
+    original_version = metadata.version
+
+    def without_cpu_ort(package):
+        if package == 'onnxruntime':
+            raise metadata.PackageNotFoundError(package)
+        return original_version(package)
+
+    monkeypatch.setattr(metadata, 'version', without_cpu_ort)
     calls=[]
     monkeypatch.setattr(setup_lib.platform,'machine',lambda:'x86_64')
     monkeypatch.setattr(torch.version,'cuda','12.8')
@@ -272,6 +282,24 @@ def test_pose_setup_preserves_existing_torch_and_avoids_cpu_ort(monkeypatch):
     assert 'onnxruntime-gpu==1.20.2' in calls[0]
     assert '--no-deps' in calls[1] and 'rtmlib==0.0.16' in calls[1]
     assert all('onnxruntime' not in command for command in calls)
+
+
+def test_pose_setup_rejects_installed_cpu_ort_before_installing(monkeypatch):
+    from importlib import metadata
+    import torch
+
+    original_version = metadata.version
+    monkeypatch.setattr(metadata, 'version', lambda package: (
+        '1.20.2' if package == 'onnxruntime' else original_version(package)))
+    monkeypatch.setattr(torch.version, 'cuda', '12.8')
+    monkeypatch.setattr(torch.backends.cudnn, 'version', lambda: 90100)
+    monkeypatch.setattr(setup_lib.subprocess, 'check_call',
+                        lambda command: pytest.fail('Conflicting runtime must prevent installation'))
+    monkeypatch.setattr(setup_lib, 'install_torch',
+                        lambda **kwargs: pytest.fail('Pose-only setup must preserve Torch'))
+
+    with pytest.raises(RuntimeError, match='Remove CPU onnxruntime'):
+        setup_lib.setup(pose=True)
 
 
 def test_cli_pose_setup_is_explicit(monkeypatch):
