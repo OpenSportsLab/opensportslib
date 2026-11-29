@@ -20,7 +20,7 @@ from opensportslib.tools.osl_json_to_parquet import parse_shard_size
 
 BRANCH = "tracking-full"
 COUNTS = {"train": 62159, "valid": 12091, "test": 13689}
-DEFAULT_ROOT = Path("/home/giancos/OSLdata/sngar_tracking_classification_full_fps/tracking")
+DEFAULT_ROOT = Path("./OSLdata/sngar_tracking_classification_full_fps/tracking")
 
 
 def preflight(root: Path) -> dict:

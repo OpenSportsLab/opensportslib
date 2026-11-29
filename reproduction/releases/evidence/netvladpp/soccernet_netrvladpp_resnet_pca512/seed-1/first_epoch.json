@@ -1,0 +1,18 @@
+{
+  "kind": "train",
+  "metrics": {
+    "train_loss": 0.5421395943664424,
+    "valid_loss": 0.4394619023572444
+  },
+  "precision": null,
+  "gpu": "Tesla V100-SXM2-32GB",
+  "identity": {
+    "seed": 1,
+    "config_sha256": "6d8b748a100ea1a7690026dfce7b2fa9ab6b93c7a87be7ef58b016ca70ed6959",
+    "manifest_sha256": {
+      "data/spotting-features/SoccerNet/resnet-pca512/train.json": "13570c3035f1d879480230f0bb281227d08a8af135e6bf2b9080d96d2d5a3821",
+      "data/spotting-features/SoccerNet/resnet-pca512/valid.json": "ec3ad723c362ca37b2862fb0e371df9f875380c3ba41b2bb7630895fe2d172b8",
+      "data/spotting-features/SoccerNet/resnet-pca512/test.json": "fffc6e7c9757db4210d8c95c245b2ebbb7c0371e80470bd5499e4d2766076def"
+    }
+  }
+}

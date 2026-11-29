@@ -23,7 +23,7 @@ artifacts.
 ```bash
 python tools/upload/upload_model_hf.py folder \
   --repo-id OpenSportsLab/OSL-VQA-XFOUL-qwen3-8B-VL-lora \
-  --folder-path /home/vorajv/opensportslib/checkpoints_vqa_qwen3_vl_native/qwen_vl_native/efc70d9e/qwen_vl_native_lora \
+  --folder-path ./checkpoints_vqa_qwen3_vl_native/qwen_vl_native/efc70d9e/qwen_vl_native_lora \
   --commit-message "Upload validated Qwen3 8B VL LoRA adapter" \
   --ignore-pattern "checkpoint-*" \
   --ignore-pattern "*resume*" \
@@ -38,9 +38,9 @@ You can also attach companion files explicitly:
 ```bash
 python tools/upload/upload_model_hf.py folder \
   --repo-id OpenSportsLab/OSL-VQA-XFOUL-qwen3-8B-VL-lora \
-  --folder-path /home/vorajv/opensportslib/checkpoints_vqa_qwen3_vl_native/qwen_vl_native/efc70d9e/qwen_vl_native_lora \
-  --config-path /home/vorajv/opensportslib/checkpoints_vqa_qwen3_vl_native/qwen_vl_native/efc70d9e/qwen_vl_native_lora/config.yaml \
-  --readme-path /home/vorajv/opensportslib/checkpoints_vqa_qwen3_vl_native/qwen_vl_native/efc70d9e/qwen_vl_native_lora/README.md
+  --folder-path ./checkpoints_vqa_qwen3_vl_native/qwen_vl_native/efc70d9e/qwen_vl_native_lora \
+  --config-path ./checkpoints_vqa_qwen3_vl_native/qwen_vl_native/efc70d9e/qwen_vl_native_lora/config.yaml \
+  --readme-path ./checkpoints_vqa_qwen3_vl_native/qwen_vl_native/efc70d9e/qwen_vl_native_lora/README.md
 ```
 
 ## File upload
@@ -50,7 +50,7 @@ Example: upload a single localization checkpoint:
 ```bash
 python tools/upload/upload_model_hf.py file \
   --repo-id jeetv/osl-loc-SPL-model \
-  --file-path /home/vorajv/opensportslib/checkpoints/train_goal_only/rny002_gsm/2fc8be43/best_checkpoint.pt \
+  --file-path ./checkpoints/train_goal_only/rny002_gsm/2fc8be43/best_checkpoint.pt \
   --path-in-repo model.pt \
   --commit-message "Upload localization checkpoint"
 ```

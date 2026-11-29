@@ -1,38 +1,76 @@
-# Model Zoo
+# Trained models
 
-This page lists OpenSportsLib checkpoints, config-only algorithms, and supporting
-model components published on Hugging Face. Task checkpoints can be loaded with
-`load_weights(...)`; config-only algorithms and supporting components use the
-loading instructions in their sections below.
+Find a released model, its matching configuration and the dataset/evaluation
+protocol it supports. The catalog includes trained task models, config-only
+methods and supporting components in separate sections.
 
-Scores, class lists, and intended-use statements below come from model cards,
-published configs, or the library's component configuration. Scores are not
-computed or verified at documentation-build time. Missing training provenance
-and scores are marked **Not reported**. Follow each linked repository for its
-artifact details; a listing here does not certify end-to-end inference.
+Localization releases cover T-DEED, NetVLAD/NetRVLAD and NetVLAD++/NetRVLAD++.
+The generated catalog below shows current experiment counts. Historical releases
+retain their original identities. New paper experiments appear after evaluation
+and publication; existing Tennis, BAS and header artifacts retain their scopes.
 
-## Available Models
+[Choose a dataset](datasets/index.md) · [Choose a method](methods/index.md) ·
+[Reproduce an experiment](reproductions/index.md)
 
-| Model | Task | Dataset trained on | Backbone / architecture | Classes / label set | Scores | Hugging Face link | Loading |
-| --- | --- | --- | --- | --- | --- | --- | --- |
-| `OSL-cls-action-mvitv2` | Action / Event Classification | SoccerNet - MVFouls classification subset | MViT v2 | Not reported on model card | Accuracy: 0.57<br>Balanced Accuracy: 0.40<br>Top-2: 0.78 | [OpenSportsLab/OSL-cls-action-mvitv2](https://huggingface.co/OpenSportsLab/OSL-cls-action-mvitv2) | `myModel.load_weights(weights="OpenSportsLab/OSL-cls-action-mvitv2")` |
-| `OSL-loc-snbas-2023-e2e` | Action Spotting / Localization | SoccerNet - Ball Action Spotting 2023 | E2E, DALI backend | PASS, DRIVE | tight mAP: 71.48<br>loose mAP: 85.62 | [OpenSportsLab/OSL-loc-snbas-2023-e2e](https://huggingface.co/OpenSportsLab/OSL-loc-snbas-2023-e2e) | `myModel.load_weights(weights="OpenSportsLab/OSL-loc-snbas-2023-e2e")` |
-| `OSL-loc-snbas-2025-e2e` | Action Spotting / Localization | SoccerNet - Ball Action Spotting 2025 | E2E, DALI backend | PASS, DRIVE, HEADER, HIGH PASS, OUT, CROSS, THROW IN, SHOT, BALL PLAYER BLOCK, PLAYER SUCCESSFUL TACKLE, FREE KICK, GOAL | tight mAP: 47.98<br>loose mAP: 58.35 | [OpenSportsLab/OSL-loc-snbas-2025-e2e](https://huggingface.co/OpenSportsLab/OSL-loc-snbas-2025-e2e) | `myModel.load_weights(weights="OpenSportsLab/OSL-loc-snbas-2025-e2e")` |
-| `OSL-VQA-XFOUL-XVARS-lora` | Visual Question Answering (VQA) | OSL-XFoul | X-VARS VideoChatGPT + LoRA | Referee-style soccer VQA | Accuracy: 72.24%<br>Balanced Accuracy: 50.00% | [OpenSportsLab/OSL-VQA-XFOUL-XVARS-lora](https://huggingface.co/OpenSportsLab/OSL-VQA-XFOUL-XVARS-lora) | `myModel.load_weights(weights="OpenSportsLab/OSL-VQA-XFOUL-XVARS-lora")` |
-| `OSL-VQA-XFOUL-qwen2.5-7B-VL-lora` | Visual Question Answering (VQA) | OSL-XFoul | Qwen2.5-VL-7B-Instruct + LoRA | Referee-style soccer VQA | Accuracy: 65.77%<br>Balanced Accuracy: 36.59% | [OpenSportsLab/OSL-VQA-XFOUL-qwen2.5-7B-VL-lora](https://huggingface.co/OpenSportsLab/OSL-VQA-XFOUL-qwen2.5-7B-VL-lora) | `myModel.load_weights(weights="OpenSportsLab/OSL-VQA-XFOUL-qwen2.5-7B-VL-lora")` |
-| `OSL-VQA-XFOUL-qwen3-8B-VL-lora` | Visual Question Answering (VQA) | OSL-XFoul | Qwen3-VL-8B-Instruct + LoRA | Referee-style soccer VQA | Accuracy: 69.96%<br>Balanced Accuracy: 48.33% | [OpenSportsLab/OSL-VQA-XFOUL-qwen3-8B-VL-lora](https://huggingface.co/OpenSportsLab/OSL-VQA-XFOUL-qwen3-8B-VL-lora) | `myModel.load_weights(weights="OpenSportsLab/OSL-VQA-XFOUL-qwen3-8B-VL-lora")` |
-| `skeleton-header-max-recall` | Header spotting | Not applicable: rule-based algorithm | Skeleton maximum-recall rules; CPU, HDF5 tracking inputs | `header` | Not reported | [OpenSportsLab/skeleton-header-max-recall](https://huggingface.co/OpenSportsLab/skeleton-header-max-recall) | [Config only; no weights](#skeleton-header-max-recall) |
-| `OSL-loc-tennis-public` | Tennis action spotting / localization | Not reported | E2E: `rny002_gsm` + GRU | `no_swing`, `swing` (published config) | Not reported | [OpenSportsLab/OSL-loc-tennis-public](https://huggingface.co/OpenSportsLab/OSL-loc-tennis-public) | [Checkpoint and local inputs](#osl-loc-tennis-public) |
+<!-- osl-releases:start -->
+## Released models
 
-## Supporting Components
+Choose a method, then an explicit experiment revision. Weights, configs and predictions are linked to immutable commits. Reported model-card results and measured OpenSportsLib runs remain separate. Restricted repositories require access.
 
-These repositories supply components for a configured VQA model. They are not
-standalone task models to pass to a task wrapper's `load_weights(...)` method.
+### Trained task models
 
-| Component | Role | Training source | Scores | Hugging Face link | Configuration |
-| --- | --- | --- | --- | --- | --- |
-| `base_model_videoChatGPT` | X-VARS decoder model and tokenizer bundle | Not reported | Not reported | [OpenSportsLab/base_model_videoChatGPT](https://huggingface.co/OpenSportsLab/base_model_videoChatGPT) | [Decoder repository](#base_model_videochatgpt) |
-| `trained-clip-vit-large-patch14` | Visual encoder checkpoint for the CLIP ViT-L/14 component | Not reported | Not reported | [OpenSportsLab/trained-clip-vit-large-patch14](https://huggingface.co/OpenSportsLab/trained-clip-vit-large-patch14) | [Visual encoder weights](#trained-clip-vit-large-patch14) |
+| Model / method | Task | Release / access | Documentation |
+|---|---|---|---|
+| [NetVLAD / NetRVLAD](https://huggingface.co/OpenSportsLab/OSL-loc-NetVLAD/tree/1a63f5052c1007c9dc1693a0267e186b1c467741) | localization | 4 experiment versions | [Method and usage](methods/netvlad/index.md) |
+| [NetVLAD++ / NetRVLAD++](https://huggingface.co/OpenSportsLab/OSL-loc-NetVLADpp/tree/e2750d63aad1a617ca10230957e95ce6fcf16841) | localization | 4 experiment versions | [Method and usage](methods/netvladpp/index.md) |
+| [MViTv2 / VARS](https://huggingface.co/OpenSportsLab/OSL-cls-action-mvitv2/tree/2fe70be591dc26267af4067b72bde1a5aa8f3212) | classification | Pinned artifact | [Method and usage](methods/vars/index.md) |
+| [OSL-loc-snbas-2023-e2e](https://huggingface.co/OpenSportsLab/OSL-loc-snbas-2023-e2e/tree/42dd642fd2342d18e9089595d704c93ed3943e82) | localization | Pinned artifact | [Method and usage](methods/e2espot/index.md) |
+| [OSL-loc-snbas-2025-e2e](https://huggingface.co/OpenSportsLab/OSL-loc-snbas-2025-e2e/tree/54e24a663a5a0ed057ef12cf16d9460d270ddc6e) | localization | Pinned artifact | [Method and usage](methods/e2espot/index.md) |
+| [OSL-VQA-XFOUL-XVARS-lora](https://huggingface.co/OpenSportsLab/OSL-VQA-XFOUL-XVARS-lora/tree/52d5c6cb7890afa4cdd7a052345db25cf2d91bc0) | vqa | Pinned artifact | [Method and usage](methods/xvars/index.md) |
+| [OSL-VQA-XFOUL-qwen3-8B-VL-lora](https://huggingface.co/OpenSportsLab/OSL-VQA-XFOUL-qwen3-8B-VL-lora/tree/8c7721ff5fd74a1ad27f64203aa3218c5f9f5db1) | vqa | Pinned artifact | [Method and usage](methods/qwen-vl/index.md) |
+| [OSL-VQA-XFOUL-qwen2.5-7B-VL-lora](https://huggingface.co/OpenSportsLab/OSL-VQA-XFOUL-qwen2.5-7B-VL-lora/tree/d985a735fce0914839dba32f9408d46a3ab39f36) | vqa | Pinned artifact | [Method and usage](methods/qwen-vl/index.md) |
+| [OSL-loc-tennis-public](https://huggingface.co/OpenSportsLab/OSL-loc-tennis-public/tree/a00b8454db0fd6b1f0d039274de8ecb541833b9b) | localization | Pinned artifact | [Method and usage](methods/e2espot/index.md) |
+| [OSL-loc-e2e-Header-Spotting-FWWC19](https://huggingface.co/OpenSportsLab/OSL-loc-e2e-Header-Spotting-FWWC19/tree/17bd2defd06b5f7e219c01231a5cfc5c194cbdb4) | localization | Pinned artifact | [Method and usage](methods/e2espot/index.md) |
+| [OSL-loc-e2e-spotta-Header-Spotting-FWWC19](https://huggingface.co/OpenSportsLab/OSL-loc-e2e-spotta-Header-Spotting-FWWC19/tree/d50fe40e5e79389bc491a55b08563a8222754de2) | localization | Pinned artifact | [Method and usage](methods/spotta/index.md) |
+| [T-DEED](https://huggingface.co/OpenSportsLab/OSL-loc-TDEED/tree/2aed0d477333aba347d49656039361fc95f3bfa8) | localization | 56 experiment versions; access required | [Method and usage](methods/tdeed/index.md) |
+### Config-only methods
+
+| Model / method | Task | Release / access | Documentation |
+|---|---|---|---|
+| [skeleton-header-max-recall](https://huggingface.co/OpenSportsLab/skeleton-header-max-recall/tree/fdfa1273808618cc08890211cce523b7eb3d5577) | localization | Pinned artifact | [Method and usage](methods/header-rules/index.md) |
+### Supporting components
+
+| Model / method | Task | Release / access | Documentation |
+|---|---|---|---|
+| [base_model_videoChatGPT](https://huggingface.co/OpenSportsLab/base_model_videoChatGPT/tree/dc98504c5ccf52356c0de32c7c47b7a52a836681) | vqa | Pinned artifact | [Method and usage](methods/xvars/index.md) |
+| [trained-clip-vit-large-patch14](https://huggingface.co/OpenSportsLab/trained-clip-vit-large-patch14/tree/e3b77541e0cfeeea8c56bd43f676fe41d78a3e3b) | vqa | Pinned artifact | [Method and usage](methods/xvars/index.md) |
+
+A repository's `main` branch may be a version catalog. Load the experiment revision linked by its method page. A released artifact is not, by itself, proof of exact paper reproduction.
+<!-- osl-releases:end -->
+
+## Use a public checkpoint
+
+```python
+from opensportslib.apis import LocalizationModel
+
+model = LocalizationModel.from_pretrained(
+    "OpenSportsLab/OSL-loc-tennis-public",
+    revision="a00b8454db0fd6b1f0d039274de8ecb541833b9b",
+    device="cpu",
+)
+predictions = model.infer(video_path="clip.mp4", use_wandb=False)
+model.save_predictions("predictions.json", predictions)
+```
+
+The Tennis checkpoint is an earlier swing model, distinct from the six-class
+E2E-Spot paper benchmark. Use your own video and select the appropriate model
+for your labels. Some releases require authorized access. Each method page links
+experiment-specific weights, configs, predictions and available training history.
+
+
+## Artifact notes
+
+Reported scores below come from the original artifact cards; they are not new paper reproductions.
 
 ## OSL-cls-action-mvitv2
 
@@ -179,6 +217,9 @@ config="opensportslib/configs/vqa/qwen3_vl_native.yaml"
 
 ## skeleton-header-max-recall
 
+The config-only repository is manually gated. Its verified release is
+[`fdfa1273808618cc08890211cce523b7eb3d5577`](https://huggingface.co/OpenSportsLab/skeleton-header-max-recall/blob/fdfa1273808618cc08890211cce523b7eb3d5577/config.yaml); an authorized Hub account is required.
+
 **Hugging Face:** [OpenSportsLab/skeleton-header-max-recall](https://huggingface.co/OpenSportsLab/skeleton-header-max-recall)
 
 This inference-only, rule-based algorithm detects headers from player-joint and
@@ -313,3 +354,13 @@ Apply this fragment to the X-VARS config. Its visual-checkpoint resolver downloa
 and image processor used with those weights. The encoder supplies video features
 to the VQA pipeline. See [X-VARS setup and artifact flow](tools/vqa.md) for feature
 extraction and index preparation.
+
+## Research provenance by method
+
+- [VARS and MViTv2 multi-view classifier](methods/vars/index.md)
+- [X-VARS](methods/xvars/index.md) and [native Qwen-VL](methods/qwen-vl/index.md)
+- [Tracking GAR](methods/tracking-gar/index.md) and [video classifiers](methods/video-classification/index.md)
+- [Skeleton baselines](methods/skeleton-classification/index.md), [header rules](methods/header-rules/index.md), and [SpoTTA](methods/spotta/index.md)
+
+The method pages distinguish original-paper scores from the artifact-card reports
+listed here. Dataset pages state whether those reports use a matching release.

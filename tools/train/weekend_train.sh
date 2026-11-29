@@ -4,7 +4,7 @@ set -euo pipefail
 
 cd "$(dirname "$0")/../.."
 PYTHON_BIN="${PYTHON_BIN:-python}"
-export OSL_DATA_ROOT="${OSL_DATA_ROOT:-/home/giancos/OSLdata}"
+export OSL_DATA_ROOT="${OSL_DATA_ROOT:-./OSLdata}"
 START_AT="${START_AT:-1}"
 mkdir -p weekend_runs "$OSL_DATA_ROOT"
 

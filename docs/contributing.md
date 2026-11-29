@@ -122,3 +122,28 @@ bash scripts/run_tests.sh
 - [ ] Runs on GPU: Code is compatible with CUDA environments.
 - [ ] Config Works: YAML configurations resolve correctly.
 - [ ] Docs Updated: Relevant documentation reflects your changes.
+
+## Research catalog contributions
+
+Dataset additions require a [dataset card](datasets/template.md) under
+`docs/datasets/<task>/<dataset>/index.md`; user-facing methods require a
+[method card](methods/template.md) under `docs/methods/<method>/index.md`.
+Credit original authors/papers and later annotations/conversions separately. Pin
+source revisions, document exact sample/event/media counts and units, and separate
+paper, artifact-card and measured reproduction scores. Keep machine-specific paths,
+allocation commands and job-script references in
+[Ibex reproducibility/testing](reproducibility/ibex/index.md). Update catalog
+indexes, navigation and legacy links, validate portable download examples, build
+docs strictly and run the repository test entrypoint before opening a PR.
+
+Research catalogs are grouped by classification, localization/spotting and VQA.
+Nest dataset cards inside their task folders. Give cross-task collections a
+card per task with links between views; methods can retain one shared family
+page linked from each applicable task group. Tracking inputs do not by themselves
+make a classifier or event detector a trajectory-tracking method.
+
+Reproduction procedures follow `docs/reproductions/<task>/<method>/index.md`.
+Add the procedure to its task overview and navigation, link it from the method
+card, and state experiment scope, recipes, metric/seed contracts and available
+evidence. Shared methods can have task-specific procedures. Keep machine paths,
+allocation commands and job-script references in the common Ibex section.

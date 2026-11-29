@@ -19,13 +19,13 @@ Usage:
     # video dataset
     python tools/convert/build_soccernet_gar_action_spotting.py --modality video \
         --manifest-dir sngar-frames \
-        --source-dir /home/karkid/PFF/720p \
+        --source-dir /path/to/PFF/720p \
         --output-dir data/spotting_video
 
     # tracking dataset
     python tools/convert/build_soccernet_gar_action_spotting.py --modality tracking \
         --manifest-dir sngar-frames \
-        --source-dir /home/karkid/temporal-localization/data/tracking_dataset \
+        --source-dir /path/to/temporal-localization/data/tracking_dataset \
         --output-dir data/spotting_tracking
 """
 

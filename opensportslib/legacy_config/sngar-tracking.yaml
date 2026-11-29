@@ -9,7 +9,7 @@ TASK: classification
 DATA:
   dataset_name: sngar
   data_modality: tracking_parquet
-  data_dir: /home/vorajv/dataset/sngar-tracking
+  data_dir: data/sngar-tracking
   preload_data: false
   train: 
     type: annotations_train.json

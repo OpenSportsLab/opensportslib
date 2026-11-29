@@ -8,7 +8,7 @@ TASK: classification
 
 DATA:
   dataset_name: sngar
-  data_dir: /home/vorajv/dataset/sngar-frames
+  data_dir: data/sngar-frames
   data_modality: frames_npy
   # max_samples: 100 # only used for quick testing
   num_frames: 16

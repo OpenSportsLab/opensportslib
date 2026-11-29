@@ -10,7 +10,7 @@ SYSTEM:
 DATA:
   common:
     dataset_name: SNGAR-Action-Spotting-Video
-    data_root: /home/giancos/OSLdata/sngar/hf_json_cache
+    data_root: ./OSLdata/sngar/hf_json_cache
     classes: [PASS, HEADER, HIGH PASS, OUT, CROSS, THROW IN, SHOT, PLAYER SUCCESSFUL TACKLE, FREE KICK, GOAL]
     runtime:
       loader_backend: opencv

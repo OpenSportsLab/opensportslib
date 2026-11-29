@@ -1,0 +1,324 @@
+# Portable defaults. Cluster paths and publication settings belong in an ignored local profile.
+version: 1
+include_registered: true
+data_root: data
+output_root: outputs/reproduction
+local_reserve_gb: 10
+timeout_retries:
+  enabled: true
+  increment_hours: 24
+  max_hours: 336
+  margin: 1.25
+environment:
+  conda_sh: ~/miniconda3/etc/profile.d/conda.sh
+  conda_env: osl
+resources:
+  prepare:
+    partition: batch
+    cpus_per_task: 6
+    mem: 45G
+    time: 2-00:00:00
+  control:
+    partition: batch
+    cpus_per_task: 2
+    mem: 16G
+    time: 1-00:00:00
+  train:
+    partition: batch
+    gpus: 1
+    constraint: a100|v100
+    cpus_per_task: 6
+    mem: 45G
+    time: 1-00:00:00
+  long:
+    partition: batch
+    gpus: 1
+    constraint: a100|v100
+    cpus_per_task: 6
+    mem: 45G
+    time: 2-00:00:00
+  train_96h:
+    partition: batch
+    gpus: 1
+    constraint: a100|v100
+    cpus_per_task: 6
+    mem: 45G
+    time: 4-00:00:00
+  train_144h:
+    partition: batch
+    gpus: 1
+    constraint: a100|v100
+    cpus_per_task: 6
+    mem: 45G
+    time: 6-00:00:00
+  train_a100_72h:
+    partition: batch
+    gpus: 1
+    constraint: a100&amd
+    cpus_per_task: 6
+    mem: 45G
+    time: 3-00:00:00
+  verify:
+    partition: batch
+    gpus: 1
+    constraint: a100|v100
+    cpus_per_task: 6
+    mem: 45G
+    time: 04:00:00
+baseline_roots:
+- '{repo}/outputs/{algorithm}/campaign/{experiment}/seed-{seed}'
+- '{repo}/reproduction/training-runs/{algorithm}/runs/{experiment}/seed-{seed}'
+- '{repo}/docs/reproducibility/runs/*/{algorithm}/{experiment}/seed-{seed}'
+algorithms:
+  netvlad:
+    adapter: tools.slurm.experiment_adapters:FeaturePooling
+    matrix: reproduction/feature-pooling/matrix.json
+    select:
+      method:
+      - netvlad
+    datasets:
+      soccernet_resnet_pca512:
+      - soccernet_features_resnet_pca512
+      soccernet_baidu:
+      - soccernet_features_baidu
+  netvladpp:
+    adapter: tools.slurm.experiment_adapters:FeaturePooling
+    matrix: reproduction/feature-pooling/matrix.json
+    select:
+      method:
+      - netvladpp
+    datasets:
+      soccernet_resnet_pca512:
+      - soccernet_features_resnet_pca512
+      soccernet_baidu:
+      - soccernet_features_baidu
+  tdeed:
+    adapter: tools.slurm.experiment_adapters:TDEED
+    matrix: reproduction/tdeed/matrix.json
+    config_field: config
+    profiles:
+      SoccerNet_big: train_a100_72h
+      FigureSkatingComp_big: train_96h
+      FigureSkatingComp_small: train_96h
+      FigureSkatingComp_small_paper: train_96h
+      FineDiving_small: long
+      FineDiving_big: long
+      finediving_dilation_0: long
+      finediving_dilation_1: long
+      finediving_displacement_1: long
+      finediving_displacement_2: long
+      finediving_gsf_all: long
+      finediving_gsf_half: long
+      finediving_gsm_all: long
+      finediving_gsm_half: long
+      finediving_length_100: long
+      finediving_length_25: train_144h
+      finediving_length_50: train_96h
+      finediving_nms: long
+      finediving_plain_gru: long
+      finediving_plain_sgp: long
+      finediving_plain_transformer: long
+      finediving_sgp_mixer_concat: long
+      finediving_sgp_mixer_sum: long
+      finediving_skip_concat: long
+      finediving_skip_none: long
+      finediving_skip_sum: long
+      finediving_soft_nms: long
+    requires:
+    - references
+    - pretrained
+    datasets:
+      finediving:
+      - finediving
+      fs_comp:
+      - figureskating
+      fs_perf:
+      - figureskating
+      finegym:
+      - finegym
+      tennis:
+      - tennis
+      soccernet:
+      - soccernet
+      soccernetball:
+      - soccernetball
+  e2espot:
+    adapter: tools.slurm.experiment_adapters:E2ESpot
+    matrix: reproduction/e2espot/matrix.json
+    config_field: canonical_config
+    verification: outputs/reproduction/checks/e2espot/verification.json
+    requires:
+    - references
+    - pretrained
+    datasets:
+      finediving:
+      - finediving
+      fs_comp:
+      - figureskating
+      fs_perf:
+      - figureskating
+      finegym:
+      - finegym
+      tennis:
+      - tennis
+      soccernet:
+      - soccernet
+      soccernetball:
+      - soccernetball
+datasets:
+  soccernet_features_resnet_pca512:
+    adapter: tools.slurm.feature_data:Features
+    source:
+      repo: OpenSportsLab/OSL-SoccerNet
+      revision: 7e13feacc12827a7fae1a4fabf1296e0063fe71f
+    path: data/spotting-features/SoccerNet/resnet-pca512
+    manifests:
+      train.json: train
+      valid.json: valid
+      test.json: test
+    allow_patterns:
+    - train.json
+    - valid.json
+    - test.json
+    - '*/*.npy'
+    - '*/*/*.npy'
+    - '*/*/*/*.npy'
+    ignore_patterns:
+    - challenge.json
+    feature_name: ResNET_TF2_PCA512
+    feature_dim: 512
+    framerate: 2
+    split_counts:
+      train: 600
+      valid: 200
+      test: 200
+  soccernet_features_baidu:
+    adapter: tools.slurm.feature_data:Features
+    source:
+      repo: OpenSportsLab/SoccerNet-ActionSpotting-Features
+      revision: 8c828bd7f6315eb4307989c7e06c2fc9f7476be1
+    path: data/spotting-features/SoccerNet/baidu
+    manifests:
+      train.json: train
+      valid.json: valid
+      test.json: test
+    legacy_prefix: baidu_soccer_embeddings
+    allow_patterns:
+    - baidu_soccer_embeddings/train/**
+    - baidu_soccer_embeddings/valid/**
+    - baidu_soccer_embeddings/test/**
+    feature_name: baidu_soccer_embeddings
+    feature_dim: 8576
+    framerate: 1
+    split_counts:
+      train: 600
+      valid: 200
+      test: 200
+  references:
+    adapter: tools.slurm.experiment_data:References
+  pretrained:
+    adapter: tools.slurm.experiment_data:Pretrained
+  finediving:
+    adapter: tools.slurm.experiment_data:HubDataset
+    requires:
+    - references
+    source:
+      repo: OpenSportsLab/OSL-loc-FineDiving
+      revision: eb57d8ff662bd5c2fcdeb641870658259b03ea45
+    path: data/spotting-cleanup/FineDiving/prepared
+    manifests:
+      train.json: train
+      valid.json: valid
+      test.json: test
+    exact_frames: true
+    min_width: 224
+    min_height: 224
+  figureskating:
+    adapter: tools.slurm.experiment_data:HubDataset
+    requires:
+    - references
+    source:
+      repo: OpenSportsLab/OSL-loc-FigureSkating
+      revision: 36d1b7ee71da879b2129d6c30f409aaed7b688b9
+    path: data/spotting-cleanup/FigureSkating/release
+    manifests:
+      fs_comp_train.json: fs_comp/train
+      fs_comp_valid.json: fs_comp/valid
+      fs_comp_test.json: fs_comp/test
+      fs_perf_train.json: fs_perf/train
+      fs_perf_valid.json: fs_perf/valid
+      fs_perf_test.json: fs_perf/test
+    min_width: 398
+    min_height: 224
+  finegym:
+    adapter: tools.slurm.experiment_data:FineGymSources
+    requires:
+    - references
+    source:
+      repo: OpenSportsLab/OSL-loc-gymnastics
+      revision: 6b40bee635c6120c1d365b69fa0563541e0b1d25
+    path: data/spotting-cleanup/FineGym/prepared
+    manifests:
+      train.json: train
+      valid.json: valid
+      test.json: test
+    exact_frames: true
+    min_width: 224
+    min_height: 224
+    source_path: data/spotting-cleanup/FineGym/source-clean
+  tennis:
+    adapter: tools.slurm.experiment_data:HubDataset
+    requires:
+    - references
+    source:
+      repo: OpenSportsLab/OSL-loc-tennis-public
+      revision: 194b68107bafaf30760aacbe82d9a1e356e18681
+    path: data/spotting-cleanup/Tennis/prepared
+    manifests:
+      train.json: train
+      validation.json: validation
+      test.json: test
+    exact_frames: true
+    required_dimensions:
+    - 1920
+    - 1080
+    min_width: 1920
+    min_height: 1080
+  soccernet:
+    adapter: tools.slurm.experiment_data:SoccerDataset
+    requires:
+    - references
+    annotation_repo: SoccerNet/SoccerNet_raw_HQ
+    annotation_revisions:
+    - 56a8be6be6788ed65cce25f68780d55ff4544aa2
+    media_branch: videos-224p
+    frame_rate_policy: source
+    path: data/spotting-cleanup/SoccerNet
+    frame_count_policy: available
+    min_width: 398
+    min_height: 224
+  soccernetball:
+    adapter: tools.slurm.experiment_data:HubDataset
+    requires:
+    - references
+    source:
+      repo: OpenSportsLab/OSL-SNBAS
+      revision: e8859094c746ce2075f6a398e7f8de18939abcad
+    path: data/spotting-cleanup/SNBAS
+    manifests:
+      train.json: train
+      valid.json: valid
+      test.json: test
+    min_width: 796
+    min_height: 448
+publication:
+  enabled: false
+  refresh_dataset_cards: true
+  repositories:
+    tdeed: OpenSportsLab/OSL-loc-TDEED
+    e2espot: OpenSportsLab/OSL-loc-E2ESpot
+    netvlad: OpenSportsLab/OSL-loc-NetVLAD
+    netvladpp: OpenSportsLab/OSL-loc-NetVLADpp
+  github:
+    repository: OpenSportsLab/opensportslib
+    mode: archive

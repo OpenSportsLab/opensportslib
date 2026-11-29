@@ -1,0 +1,230 @@
+{
+  "DATA": {
+    "common": {
+      "dataset_name": "SoccerNet-v2",
+      "data_root": "data/spotting-features/SoccerNet/resnet-pca512",
+      "classes": [
+        "Penalty",
+        "Kick-off",
+        "Goal",
+        "Substitution",
+        "Offside",
+        "Shots on target",
+        "Shots off target",
+        "Clearance",
+        "Ball out of play",
+        "Throw-in",
+        "Foul",
+        "Indirect free-kick",
+        "Direct free-kick",
+        "Corner",
+        "Yellow card",
+        "Red card",
+        "Yellow->red card"
+      ],
+      "splits": {
+        "train": {
+          "type": "FeatureClipsfromJSON",
+          "annotation_path": "data/spotting-features/SoccerNet/resnet-pca512/train.json",
+          "source_path": "data/spotting-features/SoccerNet/resnet-pca512",
+          "output_map": [
+            "data",
+            "label"
+          ],
+          "dataloader": {
+            "batch_size": 256,
+            "shuffle": true,
+            "num_workers": 4,
+            "pin_memory": true
+          }
+        },
+        "valid": {
+          "type": "FeatureClipsfromJSON",
+          "annotation_path": "data/spotting-features/SoccerNet/resnet-pca512/valid.json",
+          "source_path": "data/spotting-features/SoccerNet/resnet-pca512",
+          "output_map": [
+            "data",
+            "label"
+          ],
+          "dataloader": {
+            "batch_size": 256,
+            "shuffle": false,
+            "num_workers": 4,
+            "pin_memory": true
+          }
+        },
+        "test": {
+          "type": "FeatureVideosfromJSON",
+          "annotation_path": "data/spotting-features/SoccerNet/resnet-pca512/test.json",
+          "source_path": "data/spotting-features/SoccerNet/resnet-pca512",
+          "output_map": [
+            "data",
+            "label"
+          ],
+          "results": "outputs/reproduction/predictions.json",
+          "metric": "loose",
+          "dataloader": {
+            "batch_size": 1,
+            "shuffle": false,
+            "num_workers": 0,
+            "pin_memory": true
+          },
+          "return_metrics": true
+        }
+      }
+    },
+    "inputs": {
+      "video": {
+        "modality": "video",
+        "representation": "features",
+        "source": {
+          "format": "npy"
+        },
+        "sampling": {
+          "framerate": 2,
+          "window_size": 15
+        },
+        "transform": {},
+        "augmentations": {},
+        "params": {
+          "lazy": true
+        }
+      }
+    }
+  },
+  "MODEL": {
+    "metadata": {
+      "family": "LearnablePooling",
+      "runner": {
+        "type": "runner_JSON"
+      }
+    },
+    "components": {
+      "video_encoder": {
+        "source": {
+          "provider": "opensportslib",
+          "registry": "backbone",
+          "name": "PreExtactedFeatures"
+        },
+        "params": {
+          "encoder": "ResNET_TF2_PCA512",
+          "feature_dim": 512,
+          "output_dim": 512,
+          "framerate": 2,
+          "window_size": 15,
+          "type": "PreExtactedFeatures"
+        },
+        "kind": "encoder"
+      },
+      "video_adapter": {
+        "source": {
+          "provider": "opensportslib",
+          "registry": "neck",
+          "name": "NetRVLAD++"
+        },
+        "params": {
+          "input_dim": 512,
+          "output_dim": 32768,
+          "vocab_size": 64,
+          "type": "NetRVLAD++"
+        },
+        "kind": "adapter"
+      },
+      "task_head": {
+        "source": {
+          "provider": "opensportslib",
+          "registry": "head",
+          "name": "LinearLayer"
+        },
+        "params": {
+          "input_dim": 32768,
+          "num_classes": 17,
+          "type": "LinearLayer"
+        },
+        "kind": "head"
+      },
+      "event_postprocessor": {
+        "kind": "postprocessor",
+        "source": {
+          "provider": "opensportslib",
+          "registry": "post_proc",
+          "name": "NMS"
+        },
+        "params": {
+          "NMS_window": 30,
+          "NMS_threshold": 0.0,
+          "type": "NMS"
+        }
+      }
+    },
+    "topology": [
+      {
+        "from": "video_encoder",
+        "to": "video_adapter"
+      },
+      {
+        "from": "video_adapter",
+        "to": "task_head"
+      },
+      {
+        "from": "task_head",
+        "to": "event_postprocessor"
+      }
+    ]
+  },
+  "IO": {
+    "outputs": {
+      "predictions": "task_head",
+      "events": "event_postprocessor"
+    }
+  },
+  "TRAIN": {
+    "trainer": {
+      "type": "trainer_pooling"
+    },
+    "epochs": 1000,
+    "criterion": {
+      "type": "NLLLoss"
+    },
+    "optimizer": {
+      "type": "Adam",
+      "lr": 0.001,
+      "betas": [
+        0.9,
+        0.999
+      ],
+      "eps": 1e-08,
+      "weight_decay": 0,
+      "amsgrad": false
+    },
+    "scheduler": {
+      "type": "ReduceLROnPlateau",
+      "mode": "min",
+      "factor": 0.1,
+      "min_lr": 0.0,
+      "patience": 10
+    },
+    "execution": {
+      "evaluation_frequency": 10,
+      "stop_lr": 1e-06
+    }
+  },
+  "TASK": "localization",
+  "VERSION": 2,
+  "SYSTEM": {
+    "paths": {
+      "save_dir": "outputs/reproduction",
+      "work_dir": "outputs/reproduction",
+      "log_dir": "outputs/reproduction/logs"
+    },
+    "device": "cuda",
+    "gpu": {
+      "count": 1,
+      "id": 0
+    },
+    "reproducibility": {
+      "use_seed": true,
+      "seed": 1
+    }
+  }
+}

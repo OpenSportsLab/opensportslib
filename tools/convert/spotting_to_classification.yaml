@@ -1,6 +1,6 @@
-spotting_root: /home/giancos/OSLdata/PFF/SNGAR-Action-Spotting-Merged/main
-reference_root: /home/giancos/OSLdata/sngar_frames/frames
-output_root: /home/giancos/OSLdata/sngar_classification_rebuilt
+spotting_root: ./OSLdata/PFF/SNGAR-Action-Spotting-Merged/main
+reference_root: ./OSLdata/sngar_frames/frames
+output_root: ./OSLdata/sngar_classification_rebuilt
 verify_hub: true
 pilot_count: 18
 frame_interval: 9

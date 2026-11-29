@@ -1,40 +1,72 @@
-# OpenSportsLib
+# Sports AI, from experiment to release
 
-OpenSportsLib is a configuration-driven Python library for sports-video experiments. The currently runnable task APIs are classification, localization (action spotting), and visual question answering (VQA).
+OpenSportsLib provides a shared Python workflow for **classification**,
+**action localization/spotting** and **visual question answering**. YAML defines
+the experiment; task APIs handle training, inference and evaluation; OSL JSON
+connects data and predictions.
 
-![OpenSportsLib interface](assets/osl.jpg)
+<div class="grid cards" markdown>
 
-```text
-Canonical YAML config -> task wrapper -> dataset and model builders
--> trainer, inferer, or evaluator -> task metric / OSL JSON prediction payload
+- **Start an experiment**
+
+    Install the library and run your first task.
+
+    [Get started](getting-started/installation.md) · [First workflow](getting-started/first-workflow.md)
+
+- **Find your data**
+
+    Sources, labels, input representations, immutable versions and download examples.
+
+    [Dataset catalog](datasets/index.md) · [OSL JSON](data/osl-json-format.md)
+
+- **Choose a method**
+
+    Papers, configurations, main results and ablation studies by task.
+
+    [Methods](methods/index.md) · [Released models](model-zoo.md)
+
+- **Reproduce and build**
+
+    Training evidence, dataset leaderboards and an extensible campaign workflow.
+
+    [Research reproductions](reproductions/index.md) · [Developer guide](developer/extensions.md)
+
+</div>
+
+## Available research artifacts
+
+Browse completed localization experiments across T-DEED, NetVLAD/NetRVLAD
+and NetVLAD++/NetRVLAD++, with historical runs kept separately. Dataset
+leaderboards link weights, matching configs, measured performance and predictions
+in OSL JSON. The model catalog also includes classification, VQA and earlier
+localization artifacts, each with its own scope and access requirements.
+
+[Browse released models](model-zoo.md) · [Inspect dataset results](datasets/localization/index.md)
+
+## One workflow, explicit task boundaries
+
+```python
+from opensportslib.apis import LocalizationModel
+
+model = LocalizationModel(config="your_experiment.yaml")
+model.train()
+predictions = model.infer(test_set="your_test_manifest.json")
+model.save_predictions("predictions.json", predictions)
 ```
 
-Retrieval and captioning are roadmap areas. They do not currently have runnable task wrappers, dataset dispatch, or model routes in this package.
+Supply media and manifests for your chosen recipe. See the
+[training/inference guide](tni/tni.md) for evaluation and task-specific options.
+Retrieval and captioning are roadmap areas. New methods and datasets can extend
+existing adapters and YAML while ongoing cluster jobs use frozen source snapshots.
 
-## Start here
+[Configuration](config/configuration-guide.md) · [Public API](api/api.md) ·
+[Inference server](server/inference-server.md) · [Contribute](contributing.md)
 
-1. [Install OpenSportsLib](getting-started/installation.md).
-2. Read the [first workflow](getting-started/first-workflow.md). The package does not ship a demo dataset, so you must supply media and manifests.
-3. Choose a [canonical configuration](config/configuration-guide.md) and prepare an [OSL JSON](data/osl-json-format.md) split.
-4. Train, infer, evaluate, and explicitly save results using the [workflow guide](tni/tni.md).
+## License and contributors
 
-## Guides by audience
-
-- New users: [installation](getting-started/installation.md), [project structure](getting-started/project_structure.md), and [first workflow](getting-started/first-workflow.md).
-- Researchers: [configuration](config/configuration-guide.md), [data format](data/osl-json-format.md), [model zoo](model-zoo.md), and [workflows](tni/tni.md).
-- Developers: [architecture](developer/architecture.md), [supported extensions](developer/extensions.md), and the [configuration developer guide](config/developer-guide.md).
-- Contributors: [contributing](contributing.md).
-- Remote serving: [inference server](server/inference-server.md).
-
-## License
-
-OpenSportsLib is available under AGPL-3.0 and commercial licensing terms. See the repository license files for authoritative terms.
-
-## Acknowledgments
-
-OpenSportsLib is developed within the broader OpenSportsLab effort for sports
-video understanding. Core contributors affiliated with KAUST include:
-
-- [Jeet Vora](https://jeetv.github.io/) — Remote Research Engineer
-- [Dr. Merey Ramazanova](https://meryusha.github.io/) — Post-Doc
-- [Dr. Silvio Giancola](https://www.silviogiancola.com/) — Research Scientist
+OpenSportsLib is available under AGPL-3.0 and commercial licensing terms. See the
+[repository licenses](https://github.com/OpenSportsLab/opensportslib) for details.
+Developed within OpenSportsLab with KAUST contributors
+[Jeet Vora](https://jeetv.github.io/),
+[Merey Ramazanova](https://meryusha.github.io/) and
+[Silvio Giancola](https://www.silviogiancola.com/).

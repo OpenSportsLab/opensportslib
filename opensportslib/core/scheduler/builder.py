@@ -57,6 +57,9 @@ def build_scheduler(optimizer, cfg, default_args=None):
         # Warmup schedule
         num_steps_per_epoch = default_args["len_train_loader"] // cfg.acc_grad_iter
         cosine_epochs = cfg.num_epochs - cfg.warm_up_epochs
+        if cfg.warm_up_epochs == 0:
+            logging.info("Using Cosine Annealing LR without warmup")
+            return CosineAnnealingLR(optimizer, num_steps_per_epoch * cosine_epochs)
         scheduler = ChainedScheduler(
             [
                 LinearLR(

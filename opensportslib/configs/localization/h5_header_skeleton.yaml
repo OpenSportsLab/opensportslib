@@ -28,14 +28,14 @@ DATA:
     # resolve against. annotation_path is a manifest listing the joints/ball h5
     # pairs to scan; generate one with --combined, or write your own. See
     # docs/headers/README.md.
-    data_root: /home/giancos/FIFA_data
+    data_root: ./FIFA_data
     classes:
       - header
     splits:
       test:
         type: H5OSLJsonSpotting
         annotation_path: ./outputs/header_spotting/manifest_all.json
-        source_path: /home/giancos/FIFA_data
+        source_path: ./FIFA_data
         dataloader:
           batch_size: 1
           shuffle: false

@@ -123,6 +123,23 @@ When API behavior changes, update the relevant docs in the same PR:
 - `opensportslib/apis/README.md`
 - `docs/tni/tni.md` and/or `docs/tni/config-guide.md` (when applicable)
 
+## Model, Prediction and Dataset Publication
+
+Apply these rules to future algorithms and datasets:
+
+- Use one Hugging Face model repository per method and one version per experiment. Follow the campaign's seed selection; the current reproduction campaign uses one seed per experiment.
+- Publish weights, the matching config and available saved predictions using OpenSportsLib's upload tools. Give each experiment version a README explaining its recipe, data, ablations, evaluation protocol and artifacts.
+- Export predictions in the task's OSL JSON manifest format. Filenames must identify the algorithm/pooling variant, dataset/input representation, experiment or ablation, seed, split and postprocessor when applicable.
+- Preserve original prediction values, time axes and provenance. Validate the manifest against its run identity and verify remote hashes. Link immutable upload commits while preserving existing artifacts and access settings.
+- Keep result tables synchronized between repository dataset documentation and Hugging Face dataset READMEs. Include paper references, reported and measured performance, weights/config links and a **Predictions (OSL JSON)** column. Dataset tables do not need an **Evidence / status** column; retain training evidence and first-epoch baselines on model cards and in the evidence index.
+- Organize method and ablation tables according to the paper's studies. Cite the paper and relevant tables. Keep README tables visible; do not use `<details>` or `<summary>`.
+- Document dataset sources, data details, Hugging Face repositories and pinned revisions. Keep input representations, evaluation protocols and historical runs distinct; leave unavailable artifacts unlinked.
+- Preserve historical training logs and verification baselines. Report reproduction gaps only for matching protocols; first-epoch equality alone does not prove identical full training or paper reproduction.
+- Before reusing queued reporting jobs, check their frozen generators against the current reporting format. Replace stale pending publishers, retain a reporting snapshot, and preserve existing result and artifact identities when adding new runs.
+- Extend the existing configuration, adapters and publication workflow so future completed runs publish predictions and refresh dataset links automatically.
+
+See [Ibex training and publication](docs/reproducibility/ibex/training.md#dataset-result-tables) for the current implementation and naming examples.
+
 ## PR Checklist (Agent-Executable)
 
 - [ ] Branch created from `dev`

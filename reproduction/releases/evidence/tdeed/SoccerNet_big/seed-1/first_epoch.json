@@ -1,0 +1,18 @@
+{
+  "kind": "train",
+  "metrics": {
+    "train_loss": 5.188629387664795,
+    "valid_loss": 1.7833964050195779
+  },
+  "precision": null,
+  "gpu": "NVIDIA A100-SXM4-80GB",
+  "identity": {
+    "seed": 1,
+    "config_sha256": "5cf17305154bd5a2ae5789ec1e0a13bce5f6940efca67c77d5318393ba3f0e09",
+    "manifest_sha256": {
+      "data/spotting-cleanup/SoccerNet/train.json": "374f295df4a7b63d8b77513c3b33b77d08224f2b51fc2d8c7a35d95d0ef2f972",
+      "data/spotting-cleanup/SoccerNet/valid.json": "cd90872d8da2e7745ca223a8fb9db6fdf70426a541e90e897945a3f8e0e29819",
+      "data/spotting-cleanup/SoccerNet/test.json": "0361d0b507a80ad6bd2e0df0e84fdd4f88b04e714bab83e2c45a6c140bd49485"
+    }
+  }
+}

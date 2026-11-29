@@ -321,6 +321,7 @@ def build_snpro_prediction_json(pred_events, head_name="action", split=None, cre
             })
 
         data.append({
+            "id": str(video),
             "inputs": [{
                 "type": "video",
                 "path": video,
@@ -445,27 +446,10 @@ def process_frame_predictions(
                     }
                 )
 
-            for j in classes_inv:
-                if dali:
-                    tmp = i + 1
-                else:
-                    tmp = i
-                if scores[tmp, j] >= high_recall_score_threshold:
-                    # if scores[i, j] >= high_recall_score_threshold:
-                    position_ms, eval_frame = _locate(video, tmp)
-                    seconds = int((position_ms // 1000) % 60)
-                    minutes = int((position_ms // 1000) // 60)
-                    events_high_recall.append(
-                        {
-                            "label": classes_inv[j],
-                            "position": position_ms,
-                            "gameTime": f"{minutes:02.0f}:{seconds:02.0f}",
-                            "frame": eval_frame,
-                            # 'frame': i,
-                            "confidence": scores[tmp, j].item(),
-                            # 'score': scores[i, j].item()
-                        }
-                    )
+            tmp = i + 1 if dali else i
+            position_ms, eval_frame = _locate(video, tmp)
+            events_high_recall.extend(frame_score_events(
+                scores[tmp], classes, position_ms, eval_frame, high_recall_score_threshold))
         pred_events.append({"video": video, "events": events, "fps": fps_dict[video]})
         pred_events_high_recall.append(
             {"video": video, "events": events_high_recall, "fps": fps_dict[video]}
@@ -484,6 +468,7 @@ def infer_and_process_predictions_e2e(
     calc_stats=True,
     dataloader_params=None,
     return_pred=False,
+    frame_tolerances=None,
 ):
     """Infer prediction of actions from clips, process these predictions.
 
@@ -532,7 +517,7 @@ def infer_and_process_predictions_e2e(
     ):
         if batch_size > 1:
             # Batched by dataloader
-            _, batch_pred_scores = model.predict(clip["frame"])
+            _, batch_pred_scores = model.predict(clip if "video_meta" in clip else clip["frame"])
             for i in range(clip["frame"].shape[0]):
                 video = clip["video"][i]
                 scores, support = pred_dict[video]
@@ -554,10 +539,13 @@ def infer_and_process_predictions_e2e(
 
             start = clip["start"][0].item()
             # start=start-1
-            _, pred_scores = model.predict(clip["frame"][0])
+            _, pred_scores = model.predict(clip if "video_meta" in clip else clip["frame"][0])
             if start < 0:
                 pred_scores = pred_scores[:, -start:, :]
                 start = 0
+            time_mask = getattr(clip["frame"][0], "time_mask", None)
+            if time_mask is not None:
+                pred_scores = pred_scores[:, :int(time_mask.sum()), :]
             end = start + pred_scores.shape[1]
             if end >= scores.shape[0]:
                 end = scores.shape[0]
@@ -598,7 +586,7 @@ def infer_and_process_predictions_e2e(
         # modalities). Seconds keep it fixed, and align it with the tight mAP
         # this task is ultimately scored on.
         eval_fps = next((f for _, _, f in dataset.videos), None)
-        tolerances = (
+        tolerances = list(frame_tolerances) if frame_tolerances is not None else (
             [int(round(s * eval_fps)) for s in (0, 1, 2, 3, 4)]
             if eval_fps else [0, 1, 2, 3, 4]
         )
@@ -620,6 +608,14 @@ def infer_and_process_predictions_e2e(
 
     logging.info(f"avg_mAP: {avg_mAP}")
     return avg_mAP
+
+
+def precise_event_metrics(truth, predictions, tolerances=(1, 2, 4)):
+    """Score native-frame events with the original E2E-Spot AP and NMS rules."""
+    def score(rows):
+        maps, _ = compute_mAPs_E2E(truth, rows, tolerances=list(tolerances))
+        return {"tolerances": {str(t): {"mAP": float(v)} for t, v in zip(tolerances, maps)}}
+    return {"none": score(predictions), "nms": score(non_maximum_supression(predictions, 1))}
 
 
 def _normalize_classes_map(classes):
@@ -1468,6 +1464,7 @@ def compute_performances_mAP(
     closests_numpy,
     INVERSE_EVENT_DICTIONARY,
     framerate=2,
+    return_metrics=False,
 ):
     """Compute the different mAP and display them.
 
@@ -1552,6 +1549,20 @@ def compute_performances_mAP(
     logging.info("Metric: " + metric)
     logging.info("\n" + result)
     # print(tabulate(rows, headers=['', 'Any', 'Visible', 'Unseen']))
-    return result
+    return results if return_metrics else result
 
 np.seterr(divide="ignore", invalid="ignore")
+
+
+def frame_score_events(scores, classes, position_ms, eval_frame, threshold=.01):
+    """Format one timestamped E2E score row using the existing event contract.
+
+    Shared by whole-video postprocessing and bounded streaming. Class zero
+    remains background and is never emitted.
+    """
+    classes = _normalize_classes_map(classes)
+    minutes, seconds = int(position_ms//60000), int(position_ms//1000 % 60)
+    return [dict(label=label, position=int(position_ms),
+                 gameTime=f'{minutes:02d}:{seconds:02d}', frame=int(eval_frame),
+                 confidence=float(scores[index]))
+            for label, index in classes.items() if scores[index] >= threshold]

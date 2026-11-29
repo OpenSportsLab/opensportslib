@@ -17,7 +17,7 @@ DATA:
     runtime:
       loader_backend: opencv
     dataset_name: SoccerNet-GAR-Spotting-Tracking
-    data_root: /home/giancos/OSLdata/sngar/hf_json_tracking_cache
+    data_root: ./OSLdata/sngar/hf_json_tracking_cache
     classes:
     - PASS
     - HEADER

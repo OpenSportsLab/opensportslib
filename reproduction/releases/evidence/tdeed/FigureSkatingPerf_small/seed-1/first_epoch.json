@@ -1,0 +1,18 @@
+{
+  "kind": "train",
+  "metrics": {
+    "train_loss": 1.2011400090634823,
+    "valid_loss": 0.2041183421566228
+  },
+  "precision": null,
+  "gpu": "Tesla V100-SXM2-32GB",
+  "identity": {
+    "seed": 1,
+    "config_sha256": "3242558aaa875fc0e51cf1fe84c8ab219272824194ab96c2a2d31a75744bd9a8",
+    "manifest_sha256": {
+      "data/spotting-cleanup/FigureSkating/release/fs_perf_train.json": "647a3c14399f8e83c4f3d2c6c7dd56258a746e4b58928023db41352d93b3183f",
+      "data/spotting-cleanup/FigureSkating/release/fs_perf_valid.json": "20d311ebf69a2153c2e9507e831228d2f825b419084e133959e43012ce3ab03b",
+      "data/spotting-cleanup/FigureSkating/release/fs_perf_test.json": "5913e3beabadaae676a0c66cfb6d54f587160b13bec6967089501e9c837bdf45"
+    }
+  }
+}

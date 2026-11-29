@@ -17,7 +17,7 @@ SYSTEM:
 DATA:
   common:
     dataset_name: sngar
-    data_root: /home/giancos/OSLdata/sngar/hf_cache
+    data_root: ./OSLdata/sngar/hf_cache
     classes: []
     runtime:
       loader_backend: opencv
@@ -50,7 +50,7 @@ DATA:
         provider: huggingface
         repo_id: OpenSportsLab/SoccerNet-GAR
         revision: tracking
-        cache_dir: /home/giancos/OSLdata/sngar/hf_cache
+        cache_dir: ./OSLdata/sngar/hf_cache
       sampling:
         num_frames: 16
         frame_interval: 9

@@ -5,7 +5,7 @@ SYSTEM:
 DATA:
   common:
     dataset_name: sngar
-    data_root: /home/vorajv/dataset/sngar-tracking
+    data_root: data/sngar-tracking
     splits:
       train:
         type: annotations_train.json

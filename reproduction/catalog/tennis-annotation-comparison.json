@@ -1,0 +1,27 @@
+{
+  "repo": "OpenSportsLab/OSL-loc-tennis-public",
+  "old_revision": "a9293a04e25e0e68f64d9ec308120e9fa27d5c77",
+  "new_revision": "194b68107bafaf30760aacbe82d9a1e356e18681",
+  "splits": {
+    "train": {
+      "clips": 1368,
+      "events": 10976,
+      "unchanged": true,
+      "annotation_sha256": "df042f7b7fd58d49c97adf7a57109c9efb1b9ba0926809cfd0917457590617ba"
+    },
+    "validation": {
+      "clips": 455,
+      "events": 3642,
+      "unchanged": true,
+      "annotation_sha256": "8b82729404e7dff15f56a4ac0255ecf7cf643652d2f7810a15e81588e3da9a0d"
+    },
+    "test": {
+      "clips": 1622,
+      "events": 19173,
+      "unchanged": true,
+      "annotation_sha256": "2e5fd9c8f62f6cf7d48dab6a5dd77a06396142c9c4311bdc26f0fa3014add072"
+    }
+  },
+  "scope": "annotation metadata only; full-media validation is a separate job",
+  "unchanged": true
+}

@@ -8,7 +8,7 @@
 #SBATCH --nodes=1
 #SBATCH --ntasks=1
 #SBATCH --cpus-per-task=6
-##SBATCH --account=conf-neurips-2026.05.15-ghanembs
+##SBATCH --account=YOUR_ACCOUNT
 
 # ---------------------------------------------------------------------------
 # Parameterized full-repo HuggingFace download

@@ -118,6 +118,70 @@ class _MetadataCapture:
         self.released = True
 
 
+@pytest.fixture
+def annotation_media(tmp_path):
+    path = tmp_path / "videos/sample.mp4"
+    path.parent.mkdir()
+    path.touch()
+
+
+@pytest.mark.usefixtures("annotation_media")
+@pytest.mark.parametrize("extract_fps,expected", [(-1, 0), (25, 1)])
+def test_native_annotations_preserve_frame_zero_and_legacy_resampling(tmp_path, monkeypatch, extract_fps, expected):
+    row = _record()
+    row["metadata"].pop("intervals")
+    row["events"] = [{"label": "Action", "position_ms": 0, "frame": 0}]
+    path = tmp_path / "labels.json"
+    path.write_text(json.dumps(_document([row])))
+    monkeypatch.setattr(cv2, "VideoCapture", _MetadataCapture)
+    labels, _ = annotationstoe2eformat(str(path), str(tmp_path), 25, extract_fps, False)
+    assert labels[0]["events"] == [{"frame": expected, "label": "Action"}]
+    assert labels[0]["num_frames"] == 300_000
+
+
+@pytest.mark.usefixtures("annotation_media")
+def test_native_interval_annotations_use_source_frames_without_timestamp_roundtrip(tmp_path, monkeypatch):
+    row = _record()
+    for event, frame in zip(row["events"], [263, 513]):
+        event.update(frame=13, source_frame=frame)
+    path = tmp_path / "labels.json"
+    path.write_text(json.dumps(_document([row])))
+    monkeypatch.setattr(cv2, "VideoCapture", _MetadataCapture)
+    labels, _ = annotationstoe2eformat(str(path), str(tmp_path), 25, -1, False)
+    assert [r["events"][0]["frame"] for r in labels] == [13, 13]
+    assert [r["num_frames"] for r in labels] == [50, 50]
+    row["events"][0].pop("frame")
+    path.write_text(json.dumps(_document([row])))
+    with pytest.raises(ValueError, match="explicit frame"):
+        annotationstoe2eformat(str(path), str(tmp_path), 25, -1, False)
+
+
+@pytest.mark.usefixtures("annotation_media")
+def test_precise_evaluator_scores_in_memory_and_saved_osl_manifests(tmp_path, monkeypatch):
+    from opensportslib.apis import Config
+    from opensportslib.core.config.runtime_adapter import dict_to_namespace
+    from opensportslib.metrics import localization_metric
+
+    monkeypatch.setattr(cv2, "VideoCapture", _MetadataCapture)
+    monkeypatch.setattr(localization_metric, "log_table_wandb", lambda **kwargs: None)
+    row = _record()
+    row["metadata"].pop("intervals")
+    row["events"] = [{"label": "Action", "position_ms": 0, "frame": 0}]
+    path = tmp_path / "truth.json"
+    path.write_text(json.dumps(_document([row])))
+    document = Config.from_file("opensportslib/configs/localization/e2espot/tennis_small_rgb.yaml").get_config()
+    document["DATA"]["common"]["splits"]["test"].update(annotation_path=str(path), source_path=str(tmp_path))
+    cfg = dict_to_namespace(document)
+    evaluator = Evaluator(cfg, "evaluate_pred_E2E")
+    predictions = {"data": [{"id": row["id"], "inputs": row["inputs"], "events": [{"label": "Action", "frame": 2, "confidence": .9}]}]}
+    scores = evaluator.evaluate(cfg.DATA.common.splits.test, predictions)
+    assert scores["none"]["tolerances"]["1"]["mAP"] == 0
+    assert scores["none"]["tolerances"]["2"]["mAP"] == 1
+    saved = tmp_path / "predictions.json"
+    saved.write_text(json.dumps(predictions))
+    assert evaluator.evaluate(cfg.DATA.common.splits.test, saved) == scores
+
+
 def test_annotation_loader_expands_intervals_and_source_bounds(
     tmp_path, monkeypatch
 ):

@@ -61,7 +61,7 @@ def build_head(cfg, default_args=None):
             num_detections=cfg.num_detections,
             chunk_size=cfg.chunk_size,
         )
-    elif cfg.type in ["", "gru", "deeper_gru", "mstcn", "asformer"]:
+    elif cfg.type in ["", "gru", "deeper_gru", "gru_star", "mstcn", "asformer"]:
         head = TemporalE2EHead(cfg.type, cfg.feat_dim, cfg.num_classes)
     elif cfg.type == "MV_LinearLayer":
         head = MVHead(input_dim=cfg.feat_dim, output_dim=cfg.num_classes)
@@ -119,6 +119,8 @@ class TemporalE2EHead(nn.Module):
                     hidden_dim,
                     num_layers=3 if temporal_arch[0] == "d" else 1,
                 )
+            elif temporal_arch == "gru_star":
+                self._pred_fine = MultiScaleGRUPrediction(feat_dim, num_classes, hidden_dim)
             else:
                 raise NotImplementedError(temporal_arch)
         elif temporal_arch == "mstcn":

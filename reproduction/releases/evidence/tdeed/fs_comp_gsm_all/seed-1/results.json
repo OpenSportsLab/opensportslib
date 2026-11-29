@@ -1,0 +1,114 @@
+{
+  "status": "completed",
+  "seed": 1,
+  "metrics": {
+    "none": {
+      "tolerances": {
+        "1": {
+          "mAP": 0.6154275145989742,
+          "AP": {
+            "jump_landing": 0.6332173393805326,
+            "jump_takeoff": 0.6523430174596809,
+            "spin_landing": 0.5474899310885804,
+            "spin_takeoff": 0.6286597704671026
+          }
+        },
+        "2": {
+          "mAP": 0.6803747450589029,
+          "AP": {
+            "jump_landing": 0.7366296849309031,
+            "jump_takeoff": 0.722651093760392,
+            "spin_landing": 0.609120330116896,
+            "spin_takeoff": 0.6530978714274207
+          }
+        },
+        "4": {
+          "mAP": 0.6872669903724975,
+          "AP": {
+            "jump_landing": 0.7485558797430572,
+            "jump_takeoff": 0.7316345108250873,
+            "spin_landing": 0.6156603247467002,
+            "spin_takeoff": 0.6532172461751455
+          }
+        }
+      },
+      "mean_mAP": 0.6610230833434582,
+      "units": "frames",
+      "scale": "0..1",
+      "metric": "PES interpolated event AP"
+    },
+    "nms": {
+      "tolerances": {
+        "1": {
+          "mAP": 0.7778835223336158,
+          "AP": {
+            "jump_landing": 0.7887774948203052,
+            "jump_takeoff": 0.7986634710177836,
+            "spin_landing": 0.73737299112508,
+            "spin_takeoff": 0.7867201323712942
+          }
+        },
+        "2": {
+          "mAP": 0.8773171263608789,
+          "AP": {
+            "jump_landing": 0.9091751436073555,
+            "jump_takeoff": 0.9046067569464922,
+            "spin_landing": 0.8388450192940202,
+            "spin_takeoff": 0.8566415855956476
+          }
+        },
+        "4": {
+          "mAP": 0.8891533938794987,
+          "AP": {
+            "jump_landing": 0.9238473442993231,
+            "jump_takeoff": 0.919303837413819,
+            "spin_landing": 0.8561622401110747,
+            "spin_takeoff": 0.8573001536937782
+          }
+        }
+      },
+      "mean_mAP": 0.8481180141913311,
+      "units": "frames",
+      "scale": "0..1",
+      "metric": "PES interpolated event AP"
+    },
+    "soft_nms": {
+      "tolerances": {
+        "1": {
+          "mAP": 0.7919116162506653,
+          "AP": {
+            "jump_landing": 0.8019122822496333,
+            "jump_takeoff": 0.8076555799199613,
+            "spin_landing": 0.752843665555464,
+            "spin_takeoff": 0.8052349372776026
+          }
+        },
+        "2": {
+          "mAP": 0.9012095651887417,
+          "AP": {
+            "jump_landing": 0.9234168560957714,
+            "jump_takeoff": 0.9162417918495639,
+            "spin_landing": 0.8758193267549457,
+            "spin_takeoff": 0.8893602860546861
+          }
+        },
+        "4": {
+          "mAP": 0.915078058714047,
+          "AP": {
+            "jump_landing": 0.9387558158119655,
+            "jump_takeoff": 0.9304331994511174,
+            "spin_landing": 0.8990961659759282,
+            "spin_takeoff": 0.8920270536171768
+          }
+        }
+      },
+      "mean_mAP": 0.8693997467178182,
+      "units": "frames",
+      "scale": "0..1",
+      "metric": "PES interpolated event AP"
+    }
+  },
+  "checkpoint_sha256": "6700870047c55809baf4246627590fbec2f2fd7affd256c1f333c6e1a7ffecc0",
+  "scope": "controlled-ablation",
+  "paper_reproduced": false
+}

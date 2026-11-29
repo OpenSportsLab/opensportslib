@@ -1,0 +1,38 @@
+{
+  "repo": "OpenSportsLab/OSL-loc-tennis-public",
+  "revision": "194b68107bafaf30760aacbe82d9a1e356e18681",
+  "ended_utc": "2026-10-28T16:04:31.579798+00:00",
+  "status": "ready",
+  "clips": 3445,
+  "events": 33791,
+  "sequentially_decoded_frames": 1305318,
+  "dimensions": [
+    1920,
+    1080
+  ],
+  "sha256_checked": true,
+  "native_fps_and_exact_lengths_checked": true,
+  "prepared_manifests_unchanged_from_source": true,
+  "prepared_media_hardlinked": 3445,
+  "media_bytes": 45922153585,
+  "splits": {
+    "train": {
+      "clips": 1368,
+      "events": 10976,
+      "manifest_sha256": "548e99e4dd7334ff3391e871fca9b3e623374ffd4bcfa40e80ed19cf92f778b4"
+    },
+    "validation": {
+      "clips": 455,
+      "events": 3642,
+      "manifest_sha256": "3a86d1256d7954837b600edfe001010efc78b8262983fa5d33ca7f43c41dccfe"
+    },
+    "test": {
+      "clips": 1622,
+      "events": 19173,
+      "manifest_sha256": "b201935471a864c27bab707b02aa5a8e4a251f4c74476a65f79f36d353aef6fd"
+    }
+  },
+  "old_acquisition_removed": true,
+  "validation_receipt_sha256": "65f4be7bd25270c40cce088e698bc3d52a0d342221c56f5e1d9379fd88c58bb8",
+  "scope": "Data integrity only; not a model/paper reproduction"
+}

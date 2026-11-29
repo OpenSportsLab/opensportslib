@@ -1,7 +1,7 @@
 DATA:
   common:
     dataset_name: SoccerNet
-    data_root: /home/vorajv/dataset/BAS
+    data_root: data/BAS
     classes:
       - PASS
       - DRIVE

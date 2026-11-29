@@ -1,0 +1,17 @@
+{
+  "source": "https://arxiv.org/abs/2104.06779",
+  "table": "2",
+  "metric": "SoccerNet-v2 test loose average-mAP",
+  "scale": "percent",
+  "aggregation": "mean over five seeds",
+  "targets": {
+    "soccernet_netvlad_resnet_pca512": 48.4,
+    "soccernet_netvladpp_resnet_pca512": 50.7
+  },
+  "not_matching_available_data": {
+    "netvlad_raw_resnet_mean": 50.2,
+    "netvladpp_raw_resnet_mean": 53.3,
+    "netvladpp_raw_resnet_best": 53.4
+  },
+  "extensions": "Baidu and NetRVLAD variants have no matched target registered; missing numbers are not inferred."
+}

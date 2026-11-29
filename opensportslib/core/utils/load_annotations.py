@@ -27,7 +27,7 @@ def _localization_video_input(record):
     inputs = [
         item
         for item in record.get("inputs", [])
-        if item.get("type") == "video" and item.get("path")
+        if item.get("type") in {"video", "features"} and item.get("path")
     ]
     if len(inputs) != 1:
         raise ValueError(
@@ -77,6 +77,8 @@ def expand_localization_intervals(record):
     source_path = str(video_input["path"])
     events = [copy.deepcopy(event) for event in record.get("events", [])]
     intervals = metadata.get("intervals", record.get("intervals"))
+    if video_input.get("type") == "features" and intervals is not None:
+        raise ValueError("Feature localization inputs require whole-half records without intervals")
     if intervals is None:
         return [
             {
@@ -461,6 +463,20 @@ def annotationstoe2eformat(
                     source_start_frame = None
                     source_end_frame = None
                     segment_num_frames = physical_num_frames
+                    metadata = video.get("metadata", {})
+                    if metadata.get("frame_count_policy") == "available":
+                        reference = metadata.get("reference_num_frames")
+                        decoded = metadata.get("decoded_num_frames")
+                        effective = metadata.get("num_frames")
+                        if (not isinstance(reference, int) or reference <= 0
+                                or not isinstance(decoded, int) or decoded <= 0
+                                or effective != min(reference, decoded)
+                                or effective > physical_num_frames):
+                            raise ValueError(f"Invalid available frame window for {full_video_path}")
+                        if dali:
+                            raise ValueError("Available frame windows require the OpenCV backend")
+                        source_start_frame, source_end_frame = 0, effective
+                        segment_num_frames = effective
 
                 num_frames_after = get_num_frames(
                     segment_num_frames, fps, target_fps
@@ -488,7 +504,13 @@ def annotationstoe2eformat(
                         )
                     else:
                         adj_frame = position_ms / 1000 * sample_fps
-                    if int(adj_frame) == 0:
+                    if extract_fps <= 0:
+                        if "frame" not in annotation:
+                            raise ValueError("Native-frame annotations require an explicit frame index")
+                        adj_frame = annotation.get("source_frame", annotation["frame"])
+                        if bounded:
+                            adj_frame -= source_start_frame
+                    elif int(adj_frame) == 0:
                         adj_frame = 1
                     events.append(
                         {"frame": int(adj_frame), "label": annotation["label"]}

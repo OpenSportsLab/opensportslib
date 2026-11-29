@@ -1,0 +1,521 @@
+{
+  "schema_version": 1,
+  "runs": [
+    {
+      "key": "tdeed/v1-finediving-small-seed1",
+      "method": "tdeed",
+      "experiment": "FineDiving_small",
+      "seed": 1,
+      "dataset": "finediving",
+      "recipe_scope": "historical released-code run; launch provenance incomplete",
+      "historical": true,
+      "task": "localization",
+      "status": "completed",
+      "results": {
+        "seed": 1,
+        "metrics": {
+          "none": {
+            "tolerances": {
+              "1": {
+                "mAP": 0.5781094861553526,
+                "AP": {
+                  "Entry": 0.6055081767649099,
+                  "Som(s).Pike": 0.609535783705569,
+                  "Som(s).Tuck": 0.6086007048512019,
+                  "Twist(s)": 0.4887932792997296
+                }
+              },
+              "2": {
+                "mAP": 0.7080188843782117,
+                "AP": {
+                  "Entry": 0.7445993266379111,
+                  "Som(s).Pike": 0.7256228323864446,
+                  "Som(s).Tuck": 0.7389823197704095,
+                  "Twist(s)": 0.6228710587180816
+                }
+              },
+              "4": {
+                "mAP": 0.7616364772644048,
+                "AP": {
+                  "Entry": 0.7999903204402784,
+                  "Som(s).Pike": 0.7597937156464681,
+                  "Som(s).Tuck": 0.7772327296449585,
+                  "Twist(s)": 0.7095291433259142
+                }
+              }
+            },
+            "mean_mAP": 0.682588282599323,
+            "units": "frames",
+            "scale": "0..1",
+            "metric": "PES interpolated event AP"
+          },
+          "nms": {
+            "tolerances": {
+              "1": {
+                "mAP": 0.6918203973099928,
+                "AP": {
+                  "Entry": 0.716130046165035,
+                  "Som(s).Pike": 0.739123021719725,
+                  "Som(s).Tuck": 0.7276276810215717,
+                  "Twist(s)": 0.5844008403336396
+                }
+              },
+              "2": {
+                "mAP": 0.882435605887546,
+                "AP": {
+                  "Entry": 0.8979164131265992,
+                  "Som(s).Pike": 0.9167190049652036,
+                  "Som(s).Tuck": 0.9144814061498855,
+                  "Twist(s)": 0.8006255993084954
+                }
+              },
+              "4": {
+                "mAP": 0.9523132279492807,
+                "AP": {
+                  "Entry": 0.9676221466395857,
+                  "Som(s).Pike": 0.9643862618583644,
+                  "Som(s).Tuck": 0.9755777774383212,
+                  "Twist(s)": 0.9016667258608522
+                }
+              }
+            },
+            "mean_mAP": 0.8421897437156064,
+            "units": "frames",
+            "scale": "0..1",
+            "metric": "PES interpolated event AP"
+          },
+          "soft_nms": {
+            "tolerances": {
+              "1": {
+                "mAP": 0.6980944668464224,
+                "AP": {
+                  "Entry": 0.7211125226065749,
+                  "Som(s).Pike": 0.7445195146432526,
+                  "Som(s).Tuck": 0.740130879929448,
+                  "Twist(s)": 0.5866149502064137
+                }
+              },
+              "2": {
+                "mAP": 0.8949354893611697,
+                "AP": {
+                  "Entry": 0.9093844736161004,
+                  "Som(s).Pike": 0.9221169456764192,
+                  "Som(s).Tuck": 0.9311749644531572,
+                  "Twist(s)": 0.817065573699002
+                }
+              },
+              "4": {
+                "mAP": 0.9664583104403224,
+                "AP": {
+                  "Entry": 0.9807179127056758,
+                  "Som(s).Pike": 0.9690677368362071,
+                  "Som(s).Tuck": 0.9925478072567581,
+                  "Twist(s)": 0.9234997849626486
+                }
+              }
+            },
+            "mean_mAP": 0.8531627555493048,
+            "units": "frames",
+            "scale": "0..1",
+            "metric": "PES interpolated event AP"
+          }
+        },
+        "checkpoint_sha256": "1a55ee031067c9752e9f8d82cf03675e864bcda5c165a352e7345718c191431a",
+        "paper_reproduced": false
+      },
+      "huggingface": {
+        "version_url": "https://huggingface.co/OpenSportsLab/OSL-loc-TDEED/blob/main/versions/v1-finediving-small-seed1/README.md",
+        "model_url": "https://huggingface.co/OpenSportsLab/OSL-loc-TDEED/resolve/55c6be195a0735046297771e5cde992e242c00f8/model.pth",
+        "config_url": "https://huggingface.co/OpenSportsLab/OSL-loc-TDEED/resolve/55c6be195a0735046297771e5cde992e242c00f8/config.yaml"
+      },
+      "entry": {}
+    },
+    {
+      "key": "tdeed/v1-finediving-small-seed2",
+      "method": "tdeed",
+      "experiment": "FineDiving_small",
+      "seed": 2,
+      "dataset": "finediving",
+      "recipe_scope": "historical released-code run; launch provenance incomplete",
+      "historical": true,
+      "task": "localization",
+      "status": "completed",
+      "results": {
+        "seed": 2,
+        "metrics": {
+          "none": {
+            "tolerances": {
+              "1": {
+                "mAP": 0.5860476732346728,
+                "AP": {
+                  "Entry": 0.5972985696677923,
+                  "Som(s).Pike": 0.5979699776563766,
+                  "Som(s).Tuck": 0.6179051529438568,
+                  "Twist(s)": 0.5310169926706655
+                }
+              },
+              "2": {
+                "mAP": 0.6941672809204416,
+                "AP": {
+                  "Entry": 0.7420641128567806,
+                  "Som(s).Pike": 0.7147635792036915,
+                  "Som(s).Tuck": 0.6964752917316392,
+                  "Twist(s)": 0.6233661398896546
+                }
+              },
+              "4": {
+                "mAP": 0.7435636711922059,
+                "AP": {
+                  "Entry": 0.7869880830270276,
+                  "Som(s).Pike": 0.7519651637235594,
+                  "Som(s).Tuck": 0.7518023226541126,
+                  "Twist(s)": 0.6834991153641242
+                }
+              }
+            },
+            "mean_mAP": 0.6745928751157734,
+            "units": "frames",
+            "scale": "0..1",
+            "metric": "PES interpolated event AP"
+          },
+          "nms": {
+            "tolerances": {
+              "1": {
+                "mAP": 0.721842043237973,
+                "AP": {
+                  "Entry": 0.7094038129493312,
+                  "Som(s).Pike": 0.7380738254672025,
+                  "Som(s).Tuck": 0.7638333253766639,
+                  "Twist(s)": 0.6760572091586946
+                }
+              },
+              "2": {
+                "mAP": 0.8817409059897128,
+                "AP": {
+                  "Entry": 0.8927842207682091,
+                  "Som(s).Pike": 0.9140653694814566,
+                  "Som(s).Tuck": 0.906969429298321,
+                  "Twist(s)": 0.8131446044108643
+                }
+              },
+              "4": {
+                "mAP": 0.9519149645604116,
+                "AP": {
+                  "Entry": 0.9597936781728394,
+                  "Som(s).Pike": 0.9664132008186015,
+                  "Som(s).Tuck": 0.9798221215113374,
+                  "Twist(s)": 0.9016308577388678
+                }
+              }
+            },
+            "mean_mAP": 0.8518326379293657,
+            "units": "frames",
+            "scale": "0..1",
+            "metric": "PES interpolated event AP"
+          },
+          "soft_nms": {
+            "tolerances": {
+              "1": {
+                "mAP": 0.7327737100109413,
+                "AP": {
+                  "Entry": 0.718772411646531,
+                  "Som(s).Pike": 0.7500332596122093,
+                  "Som(s).Tuck": 0.7713848012413307,
+                  "Twist(s)": 0.690904367543694
+                }
+              },
+              "2": {
+                "mAP": 0.8927213446131139,
+                "AP": {
+                  "Entry": 0.9098276631556237,
+                  "Som(s).Pike": 0.9206765082501683,
+                  "Som(s).Tuck": 0.9182449950582466,
+                  "Twist(s)": 0.8221362119884171
+                }
+              },
+              "4": {
+                "mAP": 0.9669603565379441,
+                "AP": {
+                  "Entry": 0.9804622466699255,
+                  "Som(s).Pike": 0.9742566832724332,
+                  "Som(s).Tuck": 0.9935608164582598,
+                  "Twist(s)": 0.9195616797511578
+                }
+              }
+            },
+            "mean_mAP": 0.8641518037206665,
+            "units": "frames",
+            "scale": "0..1",
+            "metric": "PES interpolated event AP"
+          }
+        },
+        "checkpoint_sha256": "f04028389b582d22668659b27fba6bd2bc8640f4e551e501800c3ba6d6802ced",
+        "paper_reproduced": false
+      },
+      "huggingface": {
+        "version_url": "https://huggingface.co/OpenSportsLab/OSL-loc-TDEED/blob/main/versions/v1-finediving-small-seed2/README.md",
+        "model_url": "https://huggingface.co/OpenSportsLab/OSL-loc-TDEED/resolve/16220c992cabc0688cff8aca3b0fb1ebed8bcb84/model.pth",
+        "config_url": "https://huggingface.co/OpenSportsLab/OSL-loc-TDEED/resolve/16220c992cabc0688cff8aca3b0fb1ebed8bcb84/config.yaml"
+      },
+      "entry": {}
+    },
+    {
+      "key": "tdeed/v1-finediving-big-seed1",
+      "method": "tdeed",
+      "experiment": "FineDiving_big",
+      "seed": 1,
+      "dataset": "finediving",
+      "recipe_scope": "historical released-code run; launch provenance incomplete",
+      "historical": true,
+      "task": "localization",
+      "status": "completed",
+      "results": {
+        "seed": 1,
+        "metrics": {
+          "none": {
+            "tolerances": {
+              "1": {
+                "mAP": 0.6062274582286268,
+                "AP": {
+                  "Entry": 0.6257688822665933,
+                  "Som(s).Pike": 0.603643592129475,
+                  "Som(s).Tuck": 0.6818269500180543,
+                  "Twist(s)": 0.5136704085003845
+                }
+              },
+              "2": {
+                "mAP": 0.733196518073351,
+                "AP": {
+                  "Entry": 0.763065200960114,
+                  "Som(s).Pike": 0.7393603325855486,
+                  "Som(s).Tuck": 0.7839899645112411,
+                  "Twist(s)": 0.6463705742365001
+                }
+              },
+              "4": {
+                "mAP": 0.7831956436732466,
+                "AP": {
+                  "Entry": 0.8220863642484723,
+                  "Som(s).Pike": 0.7724123274794464,
+                  "Som(s).Tuck": 0.8255369353498364,
+                  "Twist(s)": 0.7127469476152312
+                }
+              }
+            },
+            "mean_mAP": 0.7075398733250747,
+            "units": "frames",
+            "scale": "0..1",
+            "metric": "PES interpolated event AP"
+          },
+          "nms": {
+            "tolerances": {
+              "1": {
+                "mAP": 0.7166536594755062,
+                "AP": {
+                  "Entry": 0.716806275883608,
+                  "Som(s).Pike": 0.7277214924142947,
+                  "Som(s).Tuck": 0.8031067615773285,
+                  "Twist(s)": 0.6189801080267933
+                }
+              },
+              "2": {
+                "mAP": 0.8895334380558664,
+                "AP": {
+                  "Entry": 0.89492618882061,
+                  "Som(s).Pike": 0.9202547006559543,
+                  "Som(s).Tuck": 0.9289857588938264,
+                  "Twist(s)": 0.8139671038530749
+                }
+              },
+              "4": {
+                "mAP": 0.9572476096470488,
+                "AP": {
+                  "Entry": 0.9709072858964605,
+                  "Som(s).Pike": 0.9673170994115231,
+                  "Som(s).Tuck": 0.9867389848776557,
+                  "Twist(s)": 0.904027068402556
+                }
+              }
+            },
+            "mean_mAP": 0.8544782357261406,
+            "units": "frames",
+            "scale": "0..1",
+            "metric": "PES interpolated event AP"
+          },
+          "soft_nms": {
+            "tolerances": {
+              "1": {
+                "mAP": 0.7243258462840885,
+                "AP": {
+                  "Entry": 0.720055067983437,
+                  "Som(s).Pike": 0.7363817300722588,
+                  "Som(s).Tuck": 0.8084679086631362,
+                  "Twist(s)": 0.6323986784175221
+                }
+              },
+              "2": {
+                "mAP": 0.899697482270416,
+                "AP": {
+                  "Entry": 0.9059206447266231,
+                  "Som(s).Pike": 0.9253200764427681,
+                  "Som(s).Tuck": 0.9392720313488404,
+                  "Twist(s)": 0.8282771765634322
+                }
+              },
+              "4": {
+                "mAP": 0.9659919907960508,
+                "AP": {
+                  "Entry": 0.9820043212573472,
+                  "Som(s).Pike": 0.970447383759057,
+                  "Som(s).Tuck": 0.9931549912334869,
+                  "Twist(s)": 0.9183612669343119
+                }
+              }
+            },
+            "mean_mAP": 0.8633384397835183,
+            "units": "frames",
+            "scale": "0..1",
+            "metric": "PES interpolated event AP"
+          }
+        },
+        "checkpoint_sha256": "9b596cd17437e036dab67709461b8aca1a28393884342da906dded6431d3375f",
+        "paper_reproduced": false
+      },
+      "huggingface": {
+        "version_url": "https://huggingface.co/OpenSportsLab/OSL-loc-TDEED/blob/main/versions/v1-finediving-big-seed1/README.md",
+        "model_url": "https://huggingface.co/OpenSportsLab/OSL-loc-TDEED/resolve/b61f927a26ed5b84edcd015eb4cd666212198713/model.pth",
+        "config_url": "https://huggingface.co/OpenSportsLab/OSL-loc-TDEED/resolve/b61f927a26ed5b84edcd015eb4cd666212198713/config.yaml"
+      },
+      "entry": {}
+    },
+    {
+      "key": "tdeed/v1-finediving-big-seed2",
+      "method": "tdeed",
+      "experiment": "FineDiving_big",
+      "seed": 2,
+      "dataset": "finediving",
+      "recipe_scope": "historical released-code run; launch provenance incomplete",
+      "historical": true,
+      "task": "localization",
+      "status": "completed",
+      "results": {
+        "seed": 2,
+        "metrics": {
+          "none": {
+            "tolerances": {
+              "1": {
+                "mAP": 0.6218248396030801,
+                "AP": {
+                  "Entry": 0.645480465740778,
+                  "Som(s).Pike": 0.6407784079020371,
+                  "Som(s).Tuck": 0.6639370411077096,
+                  "Twist(s)": 0.537103443661796
+                }
+              },
+              "2": {
+                "mAP": 0.7243823412615563,
+                "AP": {
+                  "Entry": 0.7689993280913385,
+                  "Som(s).Pike": 0.7362001092261741,
+                  "Som(s).Tuck": 0.7433869669624529,
+                  "Twist(s)": 0.6489429607662598
+                }
+              },
+              "4": {
+                "mAP": 0.7914434958592728,
+                "AP": {
+                  "Entry": 0.8243419109147283,
+                  "Som(s).Pike": 0.783159749172991,
+                  "Som(s).Tuck": 0.8101977288232051,
+                  "Twist(s)": 0.7480745945261668
+                }
+              }
+            },
+            "mean_mAP": 0.7125502255746364,
+            "units": "frames",
+            "scale": "0..1",
+            "metric": "PES interpolated event AP"
+          },
+          "nms": {
+            "tolerances": {
+              "1": {
+                "mAP": 0.7274962970185027,
+                "AP": {
+                  "Entry": 0.7379803607517862,
+                  "Som(s).Pike": 0.7584432677726012,
+                  "Som(s).Tuck": 0.7806147222942176,
+                  "Twist(s)": 0.6329468372554058
+                }
+              },
+              "2": {
+                "mAP": 0.8728894412412935,
+                "AP": {
+                  "Entry": 0.8955011264263376,
+                  "Som(s).Pike": 0.9057708075906239,
+                  "Som(s).Tuck": 0.892013837191506,
+                  "Twist(s)": 0.7982719937567067
+                }
+              },
+              "4": {
+                "mAP": 0.9493137032188373,
+                "AP": {
+                  "Entry": 0.9643551044441464,
+                  "Som(s).Pike": 0.9571055057088088,
+                  "Som(s).Tuck": 0.9763081773912521,
+                  "Twist(s)": 0.899486025331142
+                }
+              }
+            },
+            "mean_mAP": 0.8498998138262112,
+            "units": "frames",
+            "scale": "0..1",
+            "metric": "PES interpolated event AP"
+          },
+          "soft_nms": {
+            "tolerances": {
+              "1": {
+                "mAP": 0.733517491104592,
+                "AP": {
+                  "Entry": 0.7422907900321107,
+                  "Som(s).Pike": 0.7682333320021486,
+                  "Som(s).Tuck": 0.7870239162276907,
+                  "Twist(s)": 0.6365219261564179
+                }
+              },
+              "2": {
+                "mAP": 0.8860481871818796,
+                "AP": {
+                  "Entry": 0.9038564515731907,
+                  "Som(s).Pike": 0.9178489909736245,
+                  "Som(s).Tuck": 0.905372827745214,
+                  "Twist(s)": 0.8171144784354892
+                }
+              },
+              "4": {
+                "mAP": 0.9641835195239066,
+                "AP": {
+                  "Entry": 0.977709340114351,
+                  "Som(s).Pike": 0.9713847324456061,
+                  "Som(s).Tuck": 0.9872069759119233,
+                  "Twist(s)": 0.9204330296237463
+                }
+              }
+            },
+            "mean_mAP": 0.8612497326034593,
+            "units": "frames",
+            "scale": "0..1",
+            "metric": "PES interpolated event AP"
+          }
+        },
+        "checkpoint_sha256": "fbd569e99ac76e43de60f32f14612271978799bb8903c8689915ce6f8fcd0dd4",
+        "paper_reproduced": false
+      },
+      "huggingface": {
+        "version_url": "https://huggingface.co/OpenSportsLab/OSL-loc-TDEED/blob/main/versions/v1-finediving-big-seed2/README.md",
+        "model_url": "https://huggingface.co/OpenSportsLab/OSL-loc-TDEED/resolve/0688e8a27a1086cd9efc1ec459a64edea581c453/model.pth",
+        "config_url": "https://huggingface.co/OpenSportsLab/OSL-loc-TDEED/resolve/0688e8a27a1086cd9efc1ec459a64edea581c453/config.yaml"
+      },
+      "entry": {}
+    }
+  ]
+}

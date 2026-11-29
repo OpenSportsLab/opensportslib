@@ -1,196 +1,51 @@
 # SLURM Guide: salloc and srun
 
-This guide shows practical SLURM patterns to run OpenSportsLib workloads on Ibex using `salloc`, `srun`, and `sbatch`.
+This page has moved to the [canonical documentation](../reproducibility/ibex/allocations.md).
 
----
+<span id="slurm-guide-salloc-and-srun"></span>
 
-## Quick mental model
+[Continue to the current page](../reproducibility/ibex/allocations.md).
 
-- `salloc`: reserve resources first, then run commands interactively inside the allocation.
-- `srun`: launch a command on allocated resources. It can be used either:
-  - inside an existing `salloc` session, or
-  - directly (one-shot job step).
+<span id="quick-mental-model"></span>
 
-Use `salloc` when you want interactive debugging and iteration.
-Use direct `srun` when you want a clean one-command run.
+[Continue to the current page](../reproducibility/ibex/allocations.md#quick-mental-model).
 
-Reference Ibex-style defaults used below:
+<span id="1-interactive-workflow-with-salloc"></span>
 
-- `--partition=batch`
-- `--gpus=v100:1`
-- `--cpus-per-task=6`
-- `--mem=90G`
-- `--time=3:59:00`
-- `--nodes=1`
-- `--ntasks=1`
+[Continue to the current page](../reproducibility/ibex/allocations.md).
 
----
+<span id="reserve-resources"></span>
 
-## 1. Interactive workflow with salloc
+[Continue to the current page](../reproducibility/ibex/allocations.md#reserve-resources).
 
-### Reserve resources
+<span id="prepare-environment-on-the-allocated-node"></span>
 
-```bash
-salloc \
-  --job-name=osl \
-  --partition=batch \
-  --nodes=1 \
-  --ntasks=1 \
-  --cpus-per-task=6 \
-  --gpus=v100:1 \
-  --mem=90G \
-  --time=3:59:00
-```
+[Continue to the current page](../reproducibility/ibex/allocations.md#prepare-environment-on-the-allocated-node).
 
-Once granted, you are inside an allocation.
+<span id="run-your-script-with-srun"></span>
 
-### Prepare environment on the allocated node
+[Continue to the current page](../reproducibility/ibex/allocations.md#run-your-script-with-srun).
 
-```bash
-cd /path/to/opensportslib
-source ~/miniconda3/etc/profile.d/conda.sh
-conda activate opensportslib
-```
+<span id="2-one-shot-workflow-with-direct-srun"></span>
 
-### Run your script with srun
+[Continue to the current page](../reproducibility/ibex/allocations.md).
 
-```bash
-srun --ntasks=1 nvidia-smi && python -c "import torch; print(torch.__version__); print(torch.cuda.is_available())"
-```
+<span id="3-batch-workflow-with-sbatch"></span>
 
-You can repeat `srun ...` multiple times during the same interactive allocation.
+[Continue to the current page](../reproducibility/ibex/allocations.md).
 
----
+<span id="4-multi-gpu-run-single-node"></span>
 
-## 2. One-shot workflow with direct srun
+[Continue to the current page](../reproducibility/ibex/allocations.md).
 
-Use this when you do not need an interactive shell.
+<span id="5-helpful-options"></span>
 
-```bash
-srun \
-  --partition=batch \
-  --nodes=1 \
-  --ntasks=1 \
-  --cpus-per-task=6 \
-  --gpus=v100:1 \
-  --mem=90G \
-  --time=3:59:00 \
-  --job-name=osl \
-  --output=ibex_logs/osl_%j.out \
-  --error=ibex_logs/osl_%j.err \
-  bash -lc 'source ~/miniconda3/etc/profile.d/conda.sh && conda activate opensportslib && nvidia-smi && python -c "import torch; print(torch.__version__); print(torch.cuda.is_available())"'
-```
+[Continue to the current page](../reproducibility/ibex/allocations.md).
 
-If your cluster requires account charging, append:
+<span id="6-monitoring-and-cleanup"></span>
 
-```bash
---account=conf-neurips-2026.05.15-ghanembs
-```
+[Continue to the current page](../reproducibility/ibex/allocations.md).
 
----
+<span id="7-common-issues"></span>
 
-## 3. Batch workflow with sbatch
-
-Use `sbatch` for queued, non-interactive runs.
-
-```bash
-#!/bin/bash
-#SBATCH --job-name=osl
-#SBATCH --output=ibex_logs/osl_%j.out
-#SBATCH --error=ibex_logs/osl_%j.err
-#SBATCH --partition=batch
-#SBATCH --gpus=v100:1
-#SBATCH --mem=90G
-#SBATCH --time=3:59:00
-#SBATCH --nodes=1
-#SBATCH --ntasks=1
-#SBATCH --cpus-per-task=6
-##SBATCH --account=conf-neurips-2026.05.15-ghanembs
-
-source ~/miniconda3/etc/profile.d/conda.sh
-conda activate opensportslib
-nvidia-smi
-python -c "import torch; print(torch.__version__); print(torch.cuda.is_available())"
-```
-
-Submit it:
-
-```bash
-sbatch tools/slurm/ibex_job.sbatch
-```
-
----
-
-## 4. Multi-GPU run (single node)
-
-If your script supports distributed execution, launch one process per GPU.
-
-```bash
-srun \
-  --partition=batch \
-  --nodes=1 \
-  --ntasks=4 \
-  --ntasks-per-node=4 \
-  --cpus-per-task=6 \
-  --gpus=v100:1 \
-  --mem=90G \
-  --time=3:59:00 \
-  bash -lc 'cd /path/to/opensportslib && source ~/miniconda3/etc/profile.d/conda.sh && conda activate opensportslib && torchrun --nproc_per_node=4 your_train_script.py'
-```
-
-Notes:
-
-- Keep `--ntasks` aligned with `--nproc_per_node`.
-- Start with single-GPU first, then scale up.
-
----
-
-## 5. Helpful options
-
-- `--output=slurm-%j.out`: save logs to a file.
-- `--error=slurm-%j.err`: separate stderr log.
-- `--chdir=/path/to/opensportslib`: set working directory.
-- `--account=<account>`: required on many clusters.
-- `--qos=<qos>`: required on some partitions.
-
-Example:
-
-```bash
-srun \
-  --partition=batch \
-  --account=conf-neurips-2026.05.15-ghanembs \
-  --gpus=v100:1 \
-  --cpus-per-task=6 \
-  --mem=90G \
-  --time=3:59:00 \
-  --job-name=osl \
-  --output=ibex_logs/osl_%j.out \
-  --error=ibex_logs/osl_%j.err \
-  --chdir=/path/to/opensportslib \
-  bash -lc 'source ~/miniconda3/etc/profile.d/conda.sh && conda activate opensportslib && nvidia-smi && python -c "import torch; print(torch.__version__); print(torch.cuda.is_available())"'
-```
-
----
-
-## 6. Monitoring and cleanup
-
-- `squeue -u $USER`: list your queued/running jobs.
-- `scontrol show job <job_id>`: inspect job details.
-- `scancel <job_id>`: cancel a running or queued job.
-
-For interactive sessions, `exit` releases the `salloc` allocation.
-
----
-
-## 7. Common issues
-
-- `Requested node configuration is not available`:
-  - reduce `--gpus`, `--cpus-per-task`, or `--mem`
-  - switch to another partition
-- Environment not found in `srun`:
-  - use `bash -lc 'source ~/miniconda3/etc/profile.d/conda.sh && conda activate ... && ...'`
-- CUDA mismatch:
-  - verify environment setup and run `opensportslib setup` in your env.
-  - for VQA, also install the matching backend profile with `--vqa_xvars` or `--vqa_qwen`.
-
-Cluster policies vary. If your site has required flags, treat them as mandatory defaults in all examples above.
+[Continue to the current page](../reproducibility/ibex/allocations.md).

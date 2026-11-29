@@ -1,0 +1,191 @@
+{
+  "version": 1,
+  "task": "localization",
+  "source_paper": "https://arxiv.org/abs/2104.06779",
+  "reference_code": {
+    "repo": "https://github.com/SoccerNet/sn-spotting",
+    "commit": "9842826f94e1419580a9d17219c11aca7225f7ce",
+    "path": "Benchmarks/TemporallyAwarePooling"
+  },
+  "scope": "SoccerNet-v2, 17 classes, standard train/valid/test; no private challenge jobs",
+  "seed_policy": "Author released-code seeds 0..4; paper ablation targets average five runs. Main-paper 53.4 is best-of-five raw ResNet, not the PCA target.",
+  "experiments": [
+    {
+      "id": "soccernet_netvlad_resnet_pca512",
+      "method": "netvlad",
+      "pooling": "NetVLAD",
+      "dataset": "soccernet_resnet_pca512",
+      "feature": "resnet_pca512",
+      "config": "opensportslib/configs/localization/feature-pooling/soccernet_netvlad_resnet_pca512.yaml",
+      "seeds": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "status": "planned",
+      "recipe_scope": "released-code PCA ablation",
+      "paper_target_loose": 48.4,
+      "paper_table": "2"
+    },
+    {
+      "id": "soccernet_netrvlad_resnet_pca512",
+      "method": "netvlad",
+      "pooling": "NetRVLAD",
+      "dataset": "soccernet_resnet_pca512",
+      "feature": "resnet_pca512",
+      "config": "opensportslib/configs/localization/feature-pooling/soccernet_netrvlad_resnet_pca512.yaml",
+      "seeds": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "status": "planned",
+      "recipe_scope": "controlled feature/pooling extension; no matched paper target",
+      "paper_target_loose": null,
+      "paper_table": null
+    },
+    {
+      "id": "soccernet_netvladpp_resnet_pca512",
+      "method": "netvladpp",
+      "pooling": "NetVLAD++",
+      "dataset": "soccernet_resnet_pca512",
+      "feature": "resnet_pca512",
+      "config": "opensportslib/configs/localization/feature-pooling/soccernet_netvladpp_resnet_pca512.yaml",
+      "seeds": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "status": "planned",
+      "recipe_scope": "released-code PCA ablation",
+      "paper_target_loose": 50.7,
+      "paper_table": "2"
+    },
+    {
+      "id": "soccernet_netrvladpp_resnet_pca512",
+      "method": "netvladpp",
+      "pooling": "NetRVLAD++",
+      "dataset": "soccernet_resnet_pca512",
+      "feature": "resnet_pca512",
+      "config": "opensportslib/configs/localization/feature-pooling/soccernet_netrvladpp_resnet_pca512.yaml",
+      "seeds": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "status": "planned",
+      "recipe_scope": "controlled feature/pooling extension; no matched paper target",
+      "paper_target_loose": null,
+      "paper_table": null
+    },
+    {
+      "id": "soccernet_netvlad_baidu",
+      "method": "netvlad",
+      "pooling": "NetVLAD",
+      "dataset": "soccernet_baidu",
+      "feature": "baidu",
+      "config": "opensportslib/configs/localization/feature-pooling/soccernet_netvlad_baidu.yaml",
+      "seeds": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "status": "planned",
+      "recipe_scope": "controlled feature/pooling extension; no matched paper target",
+      "paper_target_loose": null,
+      "paper_table": null
+    },
+    {
+      "id": "soccernet_netrvlad_baidu",
+      "method": "netvlad",
+      "pooling": "NetRVLAD",
+      "dataset": "soccernet_baidu",
+      "feature": "baidu",
+      "config": "opensportslib/configs/localization/feature-pooling/soccernet_netrvlad_baidu.yaml",
+      "seeds": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "status": "planned",
+      "recipe_scope": "controlled feature/pooling extension; no matched paper target",
+      "paper_target_loose": null,
+      "paper_table": null
+    },
+    {
+      "id": "soccernet_netvladpp_baidu",
+      "method": "netvladpp",
+      "pooling": "NetVLAD++",
+      "dataset": "soccernet_baidu",
+      "feature": "baidu",
+      "config": "opensportslib/configs/localization/feature-pooling/soccernet_netvladpp_baidu.yaml",
+      "seeds": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "status": "planned",
+      "recipe_scope": "controlled feature/pooling extension; no matched paper target",
+      "paper_target_loose": null,
+      "paper_table": null
+    },
+    {
+      "id": "soccernet_netrvladpp_baidu",
+      "method": "netvladpp",
+      "pooling": "NetRVLAD++",
+      "dataset": "soccernet_baidu",
+      "feature": "baidu",
+      "config": "opensportslib/configs/localization/feature-pooling/soccernet_netrvladpp_baidu.yaml",
+      "seeds": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "status": "planned",
+      "recipe_scope": "controlled feature/pooling extension; no matched paper target",
+      "paper_target_loose": null,
+      "paper_table": null
+    }
+  ],
+  "unregistered_variants": [
+    {
+      "feature": "raw ResNET_TF2 (2048D), 2 Hz",
+      "reason": "Not in the verified pinned HF releases; requires an independent pinned acquisition before enabling main 53.4 NetVLAD++ / 50.2 NetVLAD targets."
+    },
+    {
+      "feature": "C3D / I3D, raw and PCA512",
+      "reason": "Not in the verified pinned HF releases; do not substitute another encoder."
+    },
+    {
+      "dataset": "SoccerNet-v1, 3 classes",
+      "reason": "Requires its own original annotation protocol and pooling implementation; v2 labels are not silently remapped."
+    }
+  ],
+  "publication": {
+    "weights": "Not released",
+    "configs_huggingface": "Not released",
+    "logs_github": "Not published",
+    "paper_reproduced": false
+  },
+  "schedule": {
+    "training_recipes": 8,
+    "training_runs": 40,
+    "submitted": false
+  }
+}

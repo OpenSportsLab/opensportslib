@@ -1,0 +1,16 @@
+# Copy to reproduction/localization.local.yaml (ignored by Git).
+# Replace these paths with storage and environment locations you control.
+data_root: /path/to/persistent/data
+output_root: /path/to/persistent/experiments
+environment:
+  conda_sh: /path/to/miniconda3/etc/profile.d/conda.sh
+  conda_env: osl
+# Optional account/resource keys belong in this private profile.
+# resources:
+#   train:
+#     account: YOUR_ACCOUNT
+publication:
+  enabled: false
+  refresh_dataset_cards: false
+  github:
+    mode: archive

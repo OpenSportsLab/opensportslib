@@ -457,7 +457,7 @@ run are still spotted and written, just not scored.
 |---|---|---|
 | `--config` | none | Run this YAML config as written, instead of sweeping a directory |
 | `--combined` | off | Spot every game in one pass and save the spotter's own output |
-| `--data-root` | `/home/giancos/FIFA_data` | Directory holding one sub-directory per game |
+| `--data-root` | `./FIFA_data` | Directory holding one sub-directory per game |
 | `--games` | `all` | Comma-separated game directory names |
 | `--variants` | `skeleton_recall` | Comma-separated subset of the seven variants |
 | `--annotations` | none | Annotation JSON; when given, predictions are scored against it |

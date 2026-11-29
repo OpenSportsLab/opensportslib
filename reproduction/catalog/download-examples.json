@@ -1,0 +1,123 @@
+{
+  "audit_date": "2026-10-28",
+  "scope": "Real public OSL calls in annotations_only mode; signatures, pinned files, returned paths and nonempty records checked; no media downloaded",
+  "checks": [
+    {
+      "doc": "docs/datasets/figureskating/index.md",
+      "repo": "OpenSportsLab/OSL-loc-FigureSkating",
+      "revision": "36d1b7ee71da879b2129d6c30f409aaed7b688b9",
+      "split": "fs_comp_test",
+      "format": "json",
+      "status": "passed",
+      "records": 134
+    },
+    {
+      "doc": "docs/datasets/finediving/index.md",
+      "repo": "OpenSportsLab/OSL-loc-FineDiving",
+      "revision": "eb57d8ff662bd5c2fcdeb641870658259b03ea45",
+      "split": "test",
+      "format": "parquet",
+      "status": "passed",
+      "records": 749
+    },
+    {
+      "doc": "docs/datasets/mvfouls/index.md",
+      "repo": "OpenSportsLab/soccernetpro-classification-vars",
+      "revision": "e12265b748a085c6c729d39458683815442ebfe7",
+      "split": "annotations_test",
+      "format": "json",
+      "status": "passed",
+      "records": 301
+    },
+    {
+      "doc": "docs/datasets/sngar-spotting/index.md",
+      "repo": "OpenSportsLab/SNGAR-Action-Spotting-Tracking",
+      "revision": "97f244ce2889f6d696b2287d9efdba653fa62268",
+      "split": "test",
+      "format": "json",
+      "status": "passed",
+      "records": 10
+    },
+    {
+      "doc": "docs/datasets/soccernet/index.md",
+      "repo": "SoccerNet/SoccerNet_raw_HQ",
+      "revision": "56a8be6be6788ed65cce25f68780d55ff4544aa2",
+      "split": "test",
+      "format": "json",
+      "status": "passed",
+      "records": 200
+    },
+    {
+      "doc": "docs/datasets/soccernet/index.md",
+      "repo": "OpenSportsLab/OSL-SoccerNet",
+      "revision": "7e13feacc12827a7fae1a4fabf1296e0063fe71f",
+      "split": "test",
+      "format": "json",
+      "status": "passed",
+      "records": 200
+    },
+    {
+      "doc": "docs/datasets/soccernet-gar/index.md",
+      "repo": "OpenSportsLab/SoccerNet-GAR",
+      "revision": "589eba2aaa71da6c3fda7c2e6396e9fd6610a369",
+      "split": "test",
+      "format": "parquet",
+      "status": "passed",
+      "records": 13689
+    },
+    {
+      "doc": "docs/datasets/soccernetball/index.md",
+      "repo": "OpenSportsLab/OSL-SNBAS",
+      "revision": "e8859094c746ce2075f6a398e7f8de18939abcad",
+      "split": "test",
+      "format": "parquet",
+      "status": "passed",
+      "records": 2
+    },
+    {
+      "doc": "docs/datasets/tennis/index.md",
+      "repo": "OpenSportsLab/OSL-loc-tennis-public",
+      "revision": "194b68107bafaf30760aacbe82d9a1e356e18681",
+      "split": "test",
+      "format": "json",
+      "status": "passed",
+      "records": 1622
+    },
+    {
+      "doc": "docs/datasets/tennis/index.md",
+      "repo": "OpenSportsLab/OSL-cls-tennis-public",
+      "revision": "54fe0e195c21007fe481e868938e38dd17e0dcc6",
+      "split": "test",
+      "format": "parquet",
+      "status": "passed",
+      "records": 9858
+    },
+    {
+      "doc": "docs/datasets/tennis-dallas/index.md",
+      "repo": "OpenSportsLab/OSL-loc-tennis-dallas",
+      "revision": "bb35eb6d0b53bade6d885cc538ed05f13228ce73",
+      "split": "test",
+      "format": "json",
+      "status": "passed",
+      "records": 1
+    },
+    {
+      "doc": "docs/datasets/tennis-dallas/index.md",
+      "repo": "OpenSportsLab/OSL-cls-tennis-dallas",
+      "revision": "f266462fae1b72cbe58a4b4f9627cc8250979c5a",
+      "split": "test",
+      "format": "parquet",
+      "status": "passed",
+      "records": 1018
+    },
+    {
+      "doc": "docs/datasets/xfoul/index.md",
+      "repo": "OpenSportsLab/OSL-XFoul",
+      "revision": "4cbcb5bf9d1f8885aef1bc56361c73e89f17db78",
+      "split": "test",
+      "format": "parquet",
+      "status": "passed",
+      "records": 301
+    }
+  ]
+}

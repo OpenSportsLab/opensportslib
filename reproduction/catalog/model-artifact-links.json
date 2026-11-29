@@ -1,0 +1,85 @@
+{
+  "audit_date": "2026-10-28",
+  "scope": "Hub file availability only; no weights downloaded and no new reproduction measurement",
+  "artifacts": [
+    {
+      "repo": "OpenSportsLab/OSL-cls-action-mvitv2",
+      "revision": "2fe70be591dc26267af4067b72bde1a5aa8f3212",
+      "private": false,
+      "gated": false,
+      "files": [
+        ".gitattributes",
+        "README.md",
+        "config.yaml",
+        "model.pth.tar"
+      ]
+    },
+    {
+      "repo": "OpenSportsLab/OSL-VQA-XFOUL-XVARS-lora",
+      "revision": "52d5c6cb7890afa4cdd7a052345db25cf2d91bc0",
+      "private": false,
+      "gated": false,
+      "files": [
+        ".gitattributes",
+        "README.md",
+        "adapter_config.json",
+        "adapter_model.safetensors",
+        "adapter_model/README.txt",
+        "added_tokens.json",
+        "config.yaml",
+        "special_tokens_map.json",
+        "tokenizer.model",
+        "tokenizer_config.json",
+        "training_metadata.json"
+      ]
+    },
+    {
+      "repo": "OpenSportsLab/OSL-VQA-XFOUL-qwen2.5-7B-VL-lora",
+      "revision": "d985a735fce0914839dba32f9408d46a3ab39f36",
+      "private": false,
+      "gated": false,
+      "files": [
+        ".gitattributes",
+        "README.md",
+        "adapter_config.json",
+        "adapter_model.safetensors",
+        "adapter_model/README.txt",
+        "chat_template.jinja",
+        "config.yaml",
+        "processor_config.json",
+        "tokenizer.json",
+        "tokenizer_config.json",
+        "training_metadata.json"
+      ]
+    },
+    {
+      "repo": "OpenSportsLab/OSL-VQA-XFOUL-qwen3-8B-VL-lora",
+      "revision": "8c7721ff5fd74a1ad27f64203aa3218c5f9f5db1",
+      "private": false,
+      "gated": false,
+      "files": [
+        ".gitattributes",
+        "README.md",
+        "adapter_config.json",
+        "adapter_model.safetensors",
+        "adapter_model/README.txt",
+        "chat_template.jinja",
+        "config.yaml",
+        "processor_config.json",
+        "tokenizer.json",
+        "tokenizer_config.json",
+        "training_metadata.json"
+      ]
+    },
+    {
+      "repo": "OpenSportsLab/skeleton-header-max-recall",
+      "revision": "fdfa1273808618cc08890211cce523b7eb3d5577",
+      "private": false,
+      "gated": "manual",
+      "files": [
+        ".gitattributes",
+        "config.yaml"
+      ]
+    }
+  ]
+}

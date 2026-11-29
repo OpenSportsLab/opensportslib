@@ -1,6 +1,7 @@
 import __future__
 import json
 import logging
+import copy
 from typing import Any
 
 import torch
@@ -69,8 +70,10 @@ class LearnablePoolingModel(nn.Module):
     def load_weights(self, weights=None):
         if weights is not None:
             print("=> loading checkpoint '{}'".format(weights))
-            checkpoint = torch.load(weights)
-            self.load_state_dict(checkpoint["state_dict"])
+            checkpoint = torch.load(weights, map_location="cpu", weights_only=False)
+            state = checkpoint.get("model_state_dict", checkpoint.get("state_dict"))
+            state = {key.removeprefix("model."): value for key, value in state.items()}
+            self.load_state_dict(state)
             print(
                 "=> loaded checkpoint '{}' (epoch {})".format(
                     weights, checkpoint["epoch"]
@@ -141,6 +144,46 @@ class LiteLearnablePoolingModel(LiteBaseModel):
         feats, labels = batch
         output = self.model(feats)
         return self.criterion(labels, output), feats.size(0)
+
+    def predict_manifest(self, dataset, dataloader):
+        """Return all feature-half predictions in memory; saving is explicit."""
+        rows = {row["inputs"][0]["path"]: row for row in dataset.data_json[0]["data"]}
+        document = copy.deepcopy(dataset.data_json[0])
+        document["data"] = []
+        was_training = self.training
+        self.eval()
+        try:
+            with torch.inference_mode():
+                for names, features, _ in dataloader:
+                    # batch_size=None yields one filename and a (time, window,
+                    # feature) tensor. Automatic batching adds a leading axis.
+                    if isinstance(names, str):
+                        items = ((names, features),)
+                    else:
+                        if len(names) != features.shape[0]:
+                            raise ValueError("Feature batch names and tensors have different sizes")
+                        items = zip(names, features)
+                    for name, clips in items:
+                        if clips.ndim != 3:
+                            raise ValueError("Each feature video must have (time, window, feature) dimensions")
+                        scores = timestamp(self.model, clips.float(), 256)[:, 1:]
+                        row = copy.deepcopy(rows[name])
+                        row["events"] = []
+                        row["inputs"][0]["fps"] = dataset.framerate
+                        for index, label in enumerate(dataset.classes):
+                            spots = get_spot_from_NMS(
+                                scores[:, index], window=self.post_proc_cfg.NMS_window * dataset.framerate,
+                                thresh=self.post_proc_cfg.NMS_threshold,
+                            )
+                            for frame, confidence in spots:
+                                row["events"].append({"head": "action", "label": label,
+                                                      "position_ms": int(frame * 1000 / dataset.framerate),
+                                                      "confidence": float(confidence)})
+                        row["events"].sort(key=lambda event: event["position_ms"])
+                        document["data"].append(row)
+        finally:
+            self.train(was_training)
+        return document
 
     def training_step(self, batch, batch_idx):
         """Training step that defines the train loop."""

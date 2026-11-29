@@ -7,7 +7,7 @@ SYSTEM:
 DATA:
   common:
     dataset_name: SoccerNet-GAR-Spotting-Tracking
-    data_root: /home/karkid/PFF/sngar-spotting-tracking-dedup
+    data_root: /path/to/PFF/sngar-spotting-tracking-dedup
     classes:
       - PASS
       - HEADER
