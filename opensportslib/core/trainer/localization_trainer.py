@@ -36,7 +36,9 @@ from opensportslib.core.config.accessors import (
     get_system_path,
     get_train_epochs,
     get_train_execution,
+    get_train_selection,
     get_loader_backend,
+    get_data_sampling,
 )
 from opensportslib.core.optimizer.builder import build_optimizer
 from opensportslib.core.scheduler.builder import build_scheduler
@@ -139,7 +141,7 @@ class Trainer_pl(Trainer):
     """
 
     def __init__(self, cfg, work_dir):
-        from opensportslib.core.utils.lightning import CustomProgressBar, MyCallback
+        from opensportslib.core.utils.lightning import CustomProgressBar, MyCallback, EpochHistory
         from pytorch_lightning.callbacks import ModelCheckpoint
         import pytorch_lightning as pl
         from pytorch_lightning.loggers import WandbLogger
@@ -159,10 +161,10 @@ class Trainer_pl(Trainer):
         )
         self.trainer = pl.Trainer(
             logger=wandb_logger,
-            max_epochs=getattr(cfg.TRAIN, 'max_epochs', 200),
+            max_epochs=get_train_epochs(cfg),
             devices="auto",
             accelerator="auto",
-            callbacks=[call, CustomProgressBar(refresh_rate=1), checkpoint_callback],
+            callbacks=[call, EpochHistory(self.work_dir), CustomProgressBar(refresh_rate=1), checkpoint_callback],
             num_sanity_val_steps=0,
         )
         self.best_checkpoint_path = None
@@ -241,9 +243,17 @@ class Trainer_e2e(Trainer):
         self.losses = []
         self.best_epoch = 0
         execution = get_train_execution(args)
-        self.best_criterion_valid = 0 if execution.get("criterion_valid") == "map" else float("inf")
+        self.best_criterion_valid = -float("inf") if execution.get("criterion_valid") == "map" else float("inf")
+        selection = get_train_selection(args)
+        self.patience = selection.get("patience", 0)
+        self.min_delta = selection.get("min_delta", 0.0)
+        if not isinstance(self.patience, int) or self.patience < 0:
+            raise ValueError("Early-stopping patience must be a nonnegative integer")
+        if not math.isfinite(self.min_delta) or self.min_delta < 0:
+            raise ValueError("Early-stopping min_delta must be finite and nonnegative")
 
         self.num_epochs = get_train_epochs(args)
+        self.bounded = self.num_epochs < getattr(args.TRAIN.scheduler, "num_epochs", self.num_epochs)
         self.epoch = start_epoch
         self.model = model
 
@@ -256,6 +266,10 @@ class Trainer_e2e(Trainer):
         self.start_valid_epoch = execution.get("start_valid_epoch")
         self.criterion_valid = execution.get("criterion_valid")
         self.valid_map_every = execution.get("valid_map_every")
+        if self.criterion_valid not in {"loss", "map"}:
+            raise ValueError("E2E criterion_valid must be loss or map")
+        if self.criterion_valid == "map" and (not self.valid_map_every or self.valid_map_every < 1):
+            raise ValueError("valid_map_every must be positive for mAP selection")
         #self.save_dir = work_dir
         self.dali = dali
 
@@ -326,6 +340,10 @@ class Trainer_e2e(Trainer):
             
     def train(self, train_loader, valid_loader, classes):
         """Training loop with checkpoint management."""
+        convergence_best = self.best_criterion_valid
+        bad_checks = 0
+        self.epochs_completed = self.epoch
+        self.stop_reason = "max_epochs"
         if self.criterion_valid == "map":
             data_obj_valid = build_dataset(self.config, split="valid_data_frames")
             dataset_Valid_Frames =  data_obj_valid.building_dataset(
@@ -356,13 +374,10 @@ class Trainer_e2e(Trainer):
 
             valid_mAP = 0
             is_best = False
+            current = None
 
             if self.criterion_valid == "loss":
-                if valid_loss < self.best_criterion_valid:
-                    self.best_criterion_valid = valid_loss
-                    self.best_epoch = epoch
-                    is_best = True
-                    print("New best epoch!")
+                current = float(valid_loss)
             elif self.criterion_valid == "map":
                 if epoch >= self.start_valid_epoch and epoch % self.valid_map_every == 0:
                     pred_file = None
@@ -379,14 +394,28 @@ class Trainer_e2e(Trainer):
                         classes,
                         pred_file,
                         dataloader_params=self.cfg_valid_data_frames.dataloader,
+                        frame_tolerances=([0, 1, 2, 4] if getattr(self.cfg_valid_data_frames, "metric", None) == "precise" else None),
                     )
-                    if valid_mAP > self.best_criterion_valid:
-                        self.best_criterion_valid = valid_mAP
-                        self.best_epoch = epoch
-                        is_best = True
-                        print("New best epoch!")
-            else:
-                print("Unknown criterion:", self.criterion_valid)
+                    current = float(valid_mAP)
+
+            # Only real validation measurements consume patience. In mAP mode
+            # the unmeasured epochs between full-video evaluations do not count.
+            if current is not None:
+                if not math.isfinite(current):
+                    raise ValueError(f"Validation {self.criterion_valid} is not finite at epoch {epoch+1}")
+                maximize = self.criterion_valid == "map"
+                is_best = (current > self.best_criterion_valid if maximize
+                           else current < self.best_criterion_valid)
+                if is_best:
+                    self.best_criterion_valid = current
+                    self.best_epoch = epoch
+                    logging.info("New best epoch: %s", epoch + 1)
+                significant = (current > convergence_best + self.min_delta if maximize
+                               else current < convergence_best - self.min_delta)
+                if significant:
+                    convergence_best, bad_checks = current, 0
+                else:
+                    bad_checks += 1
 
             self.losses.append(
                 {
@@ -394,6 +423,7 @@ class Trainer_e2e(Trainer):
                     "train": train_loss,
                     "valid": valid_loss,
                     "valid_mAP": valid_mAP,
+                    "validation_measured": current is not None,
                 }
             )
 
@@ -411,7 +441,7 @@ class Trainer_e2e(Trainer):
                 # Logging a placeholder 0 on the other epochs drew a sawtooth
                 # collapsing to zero between real measurements; omit the key
                 # instead so the chart connects the points that exist.
-                if valid_mAP:
+                if self.criterion_valid == "map" and current is not None:
                     payload["valid/mAP"] = valid_mAP
                 wandb.log(payload)
 
@@ -424,7 +454,22 @@ class Trainer_e2e(Trainer):
                 )
                 self.save_checkpoint(epoch, is_best)
 
+            self.epochs_completed = epoch + 1
+            if current is not None and self.patience and bad_checks >= self.patience:
+                self.stop_reason = "validation_plateau"
+                logging.info("Early stopping at epoch %s: validation %s did not improve by more than %g for %s checks",
+                             epoch + 1, self.criterion_valid, self.min_delta, self.patience)
+                break
+
         logging.info(f"Training completed. Best epoch: {self.best_epoch}")
+        store_json(os.path.join(self.save_dir, "training_summary.json"), {
+            "epochs_completed": self.epochs_completed, "stop_reason": self.stop_reason,
+            "selected_epoch": self.best_epoch + 1 if self.best_checkpoint_path else None,
+            "best_metric": self.best_criterion_valid if self.best_checkpoint_path else None,
+            "monitor": "validation_mAP" if self.criterion_valid == "map" else "validation_loss",
+            "patience": self.patience, "min_delta": self.min_delta,
+            "history": [{**row, "epoch": row["epoch"] + 1} for row in self.losses],
+        }, pretty=True)
 
         if self.dali:
             train_loader.delete()
@@ -432,7 +477,12 @@ class Trainer_e2e(Trainer):
             if self.criterion_valid == "map":
                 dataset_Valid_Frames.delete()
 
-        if self.save_dir is not None:
+        if self.save_dir is not None and (self.bounded or self.best_checkpoint_path is None):
+            # An execution limit can precede the first scheduled mAP selection.
+            # Return the latest state without advancing validation or evaluating
+            # the complete benchmark a second time.
+            self.best_checkpoint_path = os.path.join(self.save_dir, "latest_checkpoint.pt")
+        elif self.save_dir is not None:
             self._run_final_evaluation(classes, eval_splits=["valid"])
 
     def _run_final_evaluation(self, classes, eval_splits=["valid", "test"]):
@@ -444,6 +494,7 @@ class Trainer_e2e(Trainer):
         )
         self.model._model, _, _, _, epoch, _ = load_checkpoint(model=self.model._model,
                                         path=best_checkpoint_path,
+                                        device=next(self.model._model.parameters()).device,
                                         key_remap_fn=localization_remap)
         logging.info(f"Loaded best model from epoch {self.best_epoch}")
 
@@ -600,6 +651,9 @@ class Inferer:
         Returns:
             Dict containing predictions
         """
+        from opensportslib.models.base.learnablepooling import LiteLearnablePoolingModel
+        if isinstance(model, LiteLearnablePoolingModel):
+            return model.predict_manifest(data, dataloader)
         return self.infer_common(cfg, model, data, dataloader)
 
 
@@ -631,7 +685,7 @@ class Inferer:
         pred_file = None
         work_dir = get_system_path(cfg, "work_dir")
         cfg_testset = get_split_cfg(cfg, "test")
-        if work_dir is not None:
+        if work_dir is not None and getattr(cfg_testset, "results", None):
             pred_file = os.path.join(work_dir, cfg_testset.results)
 
         predictions = infer_and_process_predictions_e2e(
@@ -697,7 +751,7 @@ class Evaluator:
 
     def __init__(self, cfg, evaluate_Spotting):
         self.cfg = cfg
-        self.extract_fps = getattr(cfg.DATA, "extract_fps", 2)
+        self.extract_fps = get_data_sampling(cfg).get("framerate", getattr(cfg.DATA, "extract_fps", 2))
         self.evaluate_Spotting = evaluate_Spotting
 
     def evaluate(self, cfg_testset, json_gz_file=None):
@@ -826,10 +880,10 @@ class Evaluator:
         # --------------------------------------------------
         # LOAD PRED FILE (json / json.gz / folder)
         # --------------------------------------------------
-        pred_data = None
-        pred_path_is_file = results.endswith(".json") or results.endswith(".json.gz")
+        pred_data = results if isinstance(results, dict) else None
+        pred_path_is_file = isinstance(results, dict) or results.endswith(".json") or results.endswith(".json.gz")
 
-        if pred_path_is_file:
+        if pred_path_is_file and not isinstance(results, dict):
             pred_data = load_gz_json(results) if results.endswith(".gz") else load_json(results)
 
         # detect v2 prediction
@@ -905,6 +959,7 @@ class Evaluator:
                     {
                         "label": event.get("label"),
                         "gameTime": event.get("gameTime"),
+                        "visibility": event.get("visibility", "visible"),
                         "position": int(
                             event.get("position_ms", event.get("position"))
                         ),
@@ -1026,6 +1081,7 @@ class Evaluator:
                 closests_numpy,
                 INVERSE_EVENT_DICTIONARY,
                 framerate=eval_framerate,
+                return_metrics=getattr(cfg, "return_metrics", False),
             )
         else:
             logging.warning("No predictions found.")
@@ -1047,6 +1103,27 @@ class Evaluator:
         Returns
             The different mAPs computed.
         """
+
+        if metric == "precise":
+            from opensportslib.core.utils.load_annotations import annotationstoe2eformat
+            from opensportslib.metrics.localization_metric import precise_event_metrics
+            sampling = get_data_sampling(self.cfg)
+            if sampling.get("extract_fps", 0) > 0:
+                raise ValueError("Precise E2E evaluation requires native frames (extract_fps <= 0)")
+            truth, _ = annotationstoe2eformat(
+                cfg.annotation_path, cfg.source_path,
+                sampling.get("input_fps", 25), sampling.get("extract_fps", -1), False,
+            )
+            document = pred_path
+            if isinstance(document, (str, os.PathLike)):
+                path = str(document)
+                document = (load_gz_json if path.endswith(".gz") else load_json)(path)
+            if not isinstance(document, dict) or not isinstance(document.get("data"), list):
+                raise ValueError("Precise E2E evaluation requires an OSL prediction manifest")
+            rows = [{"video": row["inputs"][0]["path"], "events": [
+                {"frame": e["frame"], "label": e["label"], "confidence": e["confidence"]}
+                for e in row.get("events", [])]} for row in document["data"]]
+            return precise_event_metrics(truth, rows)
 
         results = pred_path
 
@@ -1112,7 +1189,8 @@ class Evaluator:
         Returns
             The different mAPs computed.
         """
-        return self.evaluate_common_JSON(cfg, os.path.join(work_dir, pred_path), metric)
+        source = pred_path if isinstance(pred_path, dict) else os.path.join(work_dir, pred_path)
+        return self.evaluate_common_JSON(cfg, source, metric)
 
 
     def evaluate_pred_SN(self, cfg, work_dir, pred_path, metric="loose"):

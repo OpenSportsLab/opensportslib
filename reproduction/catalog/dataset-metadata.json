@@ -1,0 +1,2239 @@
+{
+  "audit_date": "2026-10-28",
+  "scope": "Hub file metadata and JSON/Parquet annotations only; no media downloaded or decoded by this audit",
+  "datasets": [
+    {
+      "repo": "OpenSportsLab/OSL-XFoul",
+      "requested": "224p",
+      "sha": "4cbcb5bf9d1f8885aef1bc56361c73e89f17db78",
+      "gated": false,
+      "bytes": 3587891285,
+      "splits": [
+        {
+          "file": "test/metadata.parquet",
+          "sha256": "4f8d3953fc9c38a2b8d96f08a5197a6918f60c3f5838a65f2253af11e581963d",
+          "records": 301,
+          "events": 0,
+          "unique_input_paths": 706,
+          "question_groups": 1204,
+          "input_types": [
+            "video"
+          ],
+          "labels": {
+            "action": {
+              "type": "single_label",
+              "labels": [
+                "Challenge",
+                "Dive",
+                "Elbowing",
+                "High leg",
+                "Holding",
+                "Pushing",
+                "Standing tackling",
+                "Tackling",
+                "Unknown"
+              ]
+            },
+            "contact": {
+              "type": "single_label",
+              "labels": [
+                "With contact",
+                "Without contact"
+              ]
+            },
+            "bodypart": {
+              "type": "single_label",
+              "labels": [
+                "Under body",
+                "Unknown",
+                "Upper body"
+              ]
+            },
+            "upper_body_part": {
+              "type": "single_label",
+              "labels": [
+                "Unknown",
+                "Use of arms",
+                "Use of shoulder",
+                "Use of shoulders"
+              ]
+            },
+            "multiple_fouls": {
+              "type": "single_label",
+              "labels": [
+                "No",
+                "Unknown",
+                "Yes"
+              ]
+            },
+            "try_to_play": {
+              "type": "single_label",
+              "labels": [
+                "No",
+                "Unknown",
+                "Yes"
+              ]
+            },
+            "touch_ball": {
+              "type": "single_label",
+              "labels": [
+                "Maybe",
+                "No",
+                "Unknown",
+                "Yes"
+              ]
+            },
+            "handball": {
+              "type": "single_label",
+              "labels": [
+                "Handball",
+                "No handball",
+                "Unknown"
+              ]
+            },
+            "handball_offence": {
+              "type": "single_label",
+              "labels": [
+                "Offence",
+                "Unknown"
+              ]
+            },
+            "offence": {
+              "type": "single_label",
+              "labels": [
+                "No offence",
+                "No offence/Offence",
+                "Offence: No card",
+                "Offence: No card/Yellow card",
+                "Offence: Yellow card",
+                "Offence: Yellow card/Red card",
+                "Offence: Red card",
+                "Unknown"
+              ]
+            }
+          }
+        },
+        {
+          "file": "train/metadata.parquet",
+          "sha256": "25e252512124d8710476a0e5b8838558c84be3f38ece6c83f04d8c3e0c53396c",
+          "records": 2915,
+          "events": 0,
+          "unique_input_paths": 6451,
+          "question_groups": 11655,
+          "input_types": [
+            "video"
+          ],
+          "labels": {
+            "action": {
+              "type": "single_label",
+              "labels": [
+                "Challenge",
+                "Dive",
+                "Dont know",
+                "Elbowing",
+                "High leg",
+                "Holding",
+                "Pushing",
+                "Standing tackling",
+                "Tackling",
+                "Unknown"
+              ]
+            },
+            "contact": {
+              "type": "single_label",
+              "labels": [
+                "With contact",
+                "Without contact"
+              ]
+            },
+            "bodypart": {
+              "type": "single_label",
+              "labels": [
+                "Under body",
+                "Unknown",
+                "Upper body"
+              ]
+            },
+            "upper_body_part": {
+              "type": "single_label",
+              "labels": [
+                "Unknown",
+                "Use of arms",
+                "Use of shoulder",
+                "Use of shoulders"
+              ]
+            },
+            "multiple_fouls": {
+              "type": "single_label",
+              "labels": [
+                "No",
+                "Unknown",
+                "Yes",
+                "yes"
+              ]
+            },
+            "try_to_play": {
+              "type": "single_label",
+              "labels": [
+                "No",
+                "Unknown",
+                "Yes"
+              ]
+            },
+            "touch_ball": {
+              "type": "single_label",
+              "labels": [
+                "Maybe",
+                "No",
+                "Unknown",
+                "Yes"
+              ]
+            },
+            "handball": {
+              "type": "single_label",
+              "labels": [
+                "Handball",
+                "No handball"
+              ]
+            },
+            "handball_offence": {
+              "type": "single_label",
+              "labels": [
+                "No offence",
+                "Offence",
+                "Unknown"
+              ]
+            },
+            "offence": {
+              "type": "single_label",
+              "labels": [
+                "No offence",
+                "No offence/Offence",
+                "Offence: No card",
+                "Offence: No card/Yellow card",
+                "Offence: Yellow card",
+                "Offence: Yellow card/Red card",
+                "Offence: Red card",
+                "Unknown"
+              ]
+            }
+          }
+        },
+        {
+          "file": "valid/metadata.parquet",
+          "sha256": "00473a499cec40be27d5d8d78c764565122be196ab884dfe52c6a2a0bfe92152",
+          "records": 405,
+          "events": 0,
+          "unique_input_paths": 860,
+          "question_groups": 1620,
+          "input_types": [
+            "video"
+          ],
+          "labels": {
+            "action": {
+              "type": "single_label",
+              "labels": [
+                "Challenge",
+                "Dive",
+                "Dont know",
+                "Elbowing",
+                "High leg",
+                "Holding",
+                "Pushing",
+                "Standing tackling",
+                "Tackling",
+                "Unknown"
+              ]
+            },
+            "contact": {
+              "type": "single_label",
+              "labels": [
+                "With contact",
+                "Without contact"
+              ]
+            },
+            "bodypart": {
+              "type": "single_label",
+              "labels": [
+                "Under body",
+                "Unknown",
+                "Upper body"
+              ]
+            },
+            "upper_body_part": {
+              "type": "single_label",
+              "labels": [
+                "Unknown",
+                "Use of arms",
+                "Use of shoulder",
+                "Use of shoulders"
+              ]
+            },
+            "multiple_fouls": {
+              "type": "single_label",
+              "labels": [
+                "No",
+                "Unknown",
+                "Yes"
+              ]
+            },
+            "try_to_play": {
+              "type": "single_label",
+              "labels": [
+                "No",
+                "Unknown",
+                "Yes"
+              ]
+            },
+            "touch_ball": {
+              "type": "single_label",
+              "labels": [
+                "Maybe",
+                "No",
+                "Unknown",
+                "Yes"
+              ]
+            },
+            "handball": {
+              "type": "single_label",
+              "labels": [
+                "Handball",
+                "No handball"
+              ]
+            },
+            "handball_offence": {
+              "type": "single_label",
+              "labels": [
+                "Offence",
+                "Unknown"
+              ]
+            },
+            "offence": {
+              "type": "single_label",
+              "labels": [
+                "No offence",
+                "No offence/Offence",
+                "Offence: No card",
+                "Offence: No card/Yellow card",
+                "Offence: Yellow card",
+                "Offence: Yellow card/Red card",
+                "Offence: Red card",
+                "Unknown"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "repo": "OpenSportsLab/OSL-XFoul",
+      "requested": "720p",
+      "sha": "07539cb2c51a50bfa1ec49906b735426ff567246",
+      "gated": false,
+      "bytes": 22293954817,
+      "splits": [
+        {
+          "file": "test/metadata.parquet",
+          "sha256": "eff7c259ff80d37af379ca5d091fa452eb347cdde4a79dc01977c1f9a7f74741",
+          "records": 301,
+          "events": 0,
+          "unique_input_paths": 706,
+          "question_groups": 1204,
+          "input_types": [
+            "video"
+          ],
+          "labels": {
+            "action": {
+              "type": "single_label",
+              "labels": [
+                "Challenge",
+                "Dive",
+                "Elbowing",
+                "High leg",
+                "Holding",
+                "Pushing",
+                "Standing tackling",
+                "Tackling",
+                "Unknown"
+              ]
+            },
+            "contact": {
+              "type": "single_label",
+              "labels": [
+                "With contact",
+                "Without contact"
+              ]
+            },
+            "bodypart": {
+              "type": "single_label",
+              "labels": [
+                "Under body",
+                "Unknown",
+                "Upper body"
+              ]
+            },
+            "upper_body_part": {
+              "type": "single_label",
+              "labels": [
+                "Unknown",
+                "Use of arms",
+                "Use of shoulder",
+                "Use of shoulders"
+              ]
+            },
+            "multiple_fouls": {
+              "type": "single_label",
+              "labels": [
+                "No",
+                "Unknown",
+                "Yes"
+              ]
+            },
+            "try_to_play": {
+              "type": "single_label",
+              "labels": [
+                "No",
+                "Unknown",
+                "Yes"
+              ]
+            },
+            "touch_ball": {
+              "type": "single_label",
+              "labels": [
+                "Maybe",
+                "No",
+                "Unknown",
+                "Yes"
+              ]
+            },
+            "handball": {
+              "type": "single_label",
+              "labels": [
+                "Handball",
+                "No handball",
+                "Unknown"
+              ]
+            },
+            "handball_offence": {
+              "type": "single_label",
+              "labels": [
+                "Offence",
+                "Unknown"
+              ]
+            },
+            "offence": {
+              "type": "single_label",
+              "labels": [
+                "No offence",
+                "No offence/Offence",
+                "Offence: No card",
+                "Offence: No card/Yellow card",
+                "Offence: Yellow card",
+                "Offence: Yellow card/Red card",
+                "Offence: Red card",
+                "Unknown"
+              ]
+            }
+          }
+        },
+        {
+          "file": "train/metadata.parquet",
+          "sha256": "40b1d4c5d2350a3f38024ced35eb13e2c2dd368e909bfd60f1d07f5fab771a7e",
+          "records": 2915,
+          "events": 0,
+          "unique_input_paths": 6451,
+          "question_groups": 11655,
+          "input_types": [
+            "video"
+          ],
+          "labels": {
+            "action": {
+              "type": "single_label",
+              "labels": [
+                "Challenge",
+                "Dive",
+                "Dont know",
+                "Elbowing",
+                "High leg",
+                "Holding",
+                "Pushing",
+                "Standing tackling",
+                "Tackling",
+                "Unknown"
+              ]
+            },
+            "contact": {
+              "type": "single_label",
+              "labels": [
+                "With contact",
+                "Without contact"
+              ]
+            },
+            "bodypart": {
+              "type": "single_label",
+              "labels": [
+                "Under body",
+                "Unknown",
+                "Upper body"
+              ]
+            },
+            "upper_body_part": {
+              "type": "single_label",
+              "labels": [
+                "Unknown",
+                "Use of arms",
+                "Use of shoulder",
+                "Use of shoulders"
+              ]
+            },
+            "multiple_fouls": {
+              "type": "single_label",
+              "labels": [
+                "No",
+                "Unknown",
+                "Yes",
+                "yes"
+              ]
+            },
+            "try_to_play": {
+              "type": "single_label",
+              "labels": [
+                "No",
+                "Unknown",
+                "Yes"
+              ]
+            },
+            "touch_ball": {
+              "type": "single_label",
+              "labels": [
+                "Maybe",
+                "No",
+                "Unknown",
+                "Yes"
+              ]
+            },
+            "handball": {
+              "type": "single_label",
+              "labels": [
+                "Handball",
+                "No handball"
+              ]
+            },
+            "handball_offence": {
+              "type": "single_label",
+              "labels": [
+                "No offence",
+                "Offence",
+                "Unknown"
+              ]
+            },
+            "offence": {
+              "type": "single_label",
+              "labels": [
+                "No offence",
+                "No offence/Offence",
+                "Offence: No card",
+                "Offence: No card/Yellow card",
+                "Offence: Yellow card",
+                "Offence: Yellow card/Red card",
+                "Offence: Red card",
+                "Unknown"
+              ]
+            }
+          }
+        },
+        {
+          "file": "valid/metadata.parquet",
+          "sha256": "47bd4f35ddaa671f7df51292475f0b62b769f70d0d85b19d90468e36caea1ba1",
+          "records": 405,
+          "events": 0,
+          "unique_input_paths": 860,
+          "question_groups": 1620,
+          "input_types": [
+            "video"
+          ],
+          "labels": {
+            "action": {
+              "type": "single_label",
+              "labels": [
+                "Challenge",
+                "Dive",
+                "Dont know",
+                "Elbowing",
+                "High leg",
+                "Holding",
+                "Pushing",
+                "Standing tackling",
+                "Tackling",
+                "Unknown"
+              ]
+            },
+            "contact": {
+              "type": "single_label",
+              "labels": [
+                "With contact",
+                "Without contact"
+              ]
+            },
+            "bodypart": {
+              "type": "single_label",
+              "labels": [
+                "Under body",
+                "Unknown",
+                "Upper body"
+              ]
+            },
+            "upper_body_part": {
+              "type": "single_label",
+              "labels": [
+                "Unknown",
+                "Use of arms",
+                "Use of shoulder",
+                "Use of shoulders"
+              ]
+            },
+            "multiple_fouls": {
+              "type": "single_label",
+              "labels": [
+                "No",
+                "Unknown",
+                "Yes"
+              ]
+            },
+            "try_to_play": {
+              "type": "single_label",
+              "labels": [
+                "No",
+                "Unknown",
+                "Yes"
+              ]
+            },
+            "touch_ball": {
+              "type": "single_label",
+              "labels": [
+                "Maybe",
+                "No",
+                "Unknown",
+                "Yes"
+              ]
+            },
+            "handball": {
+              "type": "single_label",
+              "labels": [
+                "Handball",
+                "No handball"
+              ]
+            },
+            "handball_offence": {
+              "type": "single_label",
+              "labels": [
+                "Offence",
+                "Unknown"
+              ]
+            },
+            "offence": {
+              "type": "single_label",
+              "labels": [
+                "No offence",
+                "No offence/Offence",
+                "Offence: No card",
+                "Offence: No card/Yellow card",
+                "Offence: Yellow card",
+                "Offence: Yellow card/Red card",
+                "Offence: Red card",
+                "Unknown"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "repo": "OpenSportsLab/SoccerNet-GAR",
+      "requested": "tracking",
+      "sha": "589eba2aaa71da6c3fda7c2e6396e9fd6610a369",
+      "gated": "manual",
+      "bytes": 4925762743,
+      "splits": [
+        {
+          "file": "test/metadata.parquet",
+          "sha256": "2ae48fadfa6a63c9abd8c187d3803eb0c1df7ef318e05338262f3d5915df9d3c",
+          "records": 13689,
+          "events": 0,
+          "unique_input_paths": 13689,
+          "question_groups": 0,
+          "input_types": [
+            "tracking_parquet"
+          ],
+          "labels": {
+            "action": {
+              "type": "single_label",
+              "labels": [
+                "PASS",
+                "HEADER",
+                "HIGH PASS",
+                "OUT",
+                "CROSS",
+                "THROW IN",
+                "SHOT",
+                "PLAYER SUCCESSFUL TACKLE",
+                "FREE KICK",
+                "GOAL"
+              ]
+            }
+          }
+        },
+        {
+          "file": "train/metadata.parquet",
+          "sha256": "2abb5084cde4484d4803885a853752f99411a5f020b081ea41414a56ef09e94c",
+          "records": 62159,
+          "events": 0,
+          "unique_input_paths": 62159,
+          "question_groups": 0,
+          "input_types": [
+            "tracking_parquet"
+          ],
+          "labels": {
+            "action": {
+              "type": "single_label",
+              "labels": [
+                "PASS",
+                "HEADER",
+                "HIGH PASS",
+                "OUT",
+                "CROSS",
+                "THROW IN",
+                "SHOT",
+                "PLAYER SUCCESSFUL TACKLE",
+                "FREE KICK",
+                "GOAL"
+              ]
+            }
+          }
+        },
+        {
+          "file": "valid/metadata.parquet",
+          "sha256": "b97191eec10603452bdc23bde4c0b142cf07bafba67cd55d8dead007fb7ccba1",
+          "records": 12091,
+          "events": 0,
+          "unique_input_paths": 12091,
+          "question_groups": 0,
+          "input_types": [
+            "tracking_parquet"
+          ],
+          "labels": {
+            "action": {
+              "type": "single_label",
+              "labels": [
+                "PASS",
+                "HEADER",
+                "HIGH PASS",
+                "OUT",
+                "CROSS",
+                "THROW IN",
+                "SHOT",
+                "PLAYER SUCCESSFUL TACKLE",
+                "FREE KICK",
+                "GOAL"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "repo": "OpenSportsLab/SoccerNet-GAR",
+      "requested": "frames",
+      "sha": "629043a5f3fe74e53095c7b8d3c0b489ff0d0269",
+      "gated": "manual",
+      "bytes": 212070947272,
+      "splits": [
+        {
+          "file": "test/metadata.parquet",
+          "sha256": "dee08e2fe1f4b5447d498c7adf8aea068d1c7ab9242b1cfef6b8076b0a523566",
+          "records": 13689,
+          "events": 0,
+          "unique_input_paths": 13689,
+          "question_groups": 0,
+          "input_types": [
+            "frames_npy"
+          ],
+          "labels": {
+            "action": {
+              "type": "single_label",
+              "labels": [
+                "PASS",
+                "HEADER",
+                "HIGH PASS",
+                "OUT",
+                "CROSS",
+                "THROW IN",
+                "SHOT",
+                "PLAYER SUCCESSFUL TACKLE",
+                "FREE KICK",
+                "GOAL"
+              ]
+            }
+          }
+        },
+        {
+          "file": "train/metadata.parquet",
+          "sha256": "c168635e5778b70c34493938312bdac5e0ab059db283172a432142615a7a9810",
+          "records": 62159,
+          "events": 0,
+          "unique_input_paths": 62159,
+          "question_groups": 0,
+          "input_types": [
+            "frames_npy"
+          ],
+          "labels": {
+            "action": {
+              "type": "single_label",
+              "labels": [
+                "PASS",
+                "HEADER",
+                "HIGH PASS",
+                "OUT",
+                "CROSS",
+                "THROW IN",
+                "SHOT",
+                "PLAYER SUCCESSFUL TACKLE",
+                "FREE KICK",
+                "GOAL"
+              ]
+            }
+          }
+        },
+        {
+          "file": "valid/metadata.parquet",
+          "sha256": "99ebbc32f477d5480bef3376bbf164d1a1d3a423297a7d41b3db160ea47c76b2",
+          "records": 12091,
+          "events": 0,
+          "unique_input_paths": 12091,
+          "question_groups": 0,
+          "input_types": [
+            "frames_npy"
+          ],
+          "labels": {
+            "action": {
+              "type": "single_label",
+              "labels": [
+                "PASS",
+                "HEADER",
+                "HIGH PASS",
+                "OUT",
+                "CROSS",
+                "THROW IN",
+                "SHOT",
+                "PLAYER SUCCESSFUL TACKLE",
+                "FREE KICK",
+                "GOAL"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "repo": "OpenSportsLab/SoccerNet-GAR",
+      "requested": "videos",
+      "sha": "f277480ea5fc1f7bc24270af1656edf60a8d2b36",
+      "gated": "manual",
+      "bytes": 245495196029,
+      "splits": [
+        {
+          "file": "test/metadata.parquet",
+          "sha256": "3e8d002caf6aaa2bdcc506eea75673393c2fed3ee0da087a9519f6f499dadc3b",
+          "records": 13689,
+          "events": 0,
+          "unique_input_paths": 13689,
+          "question_groups": 0,
+          "input_types": [
+            "video"
+          ],
+          "labels": {
+            "action": {
+              "type": "single_label",
+              "labels": [
+                "PASS",
+                "HEADER",
+                "HIGH PASS",
+                "OUT",
+                "CROSS",
+                "THROW IN",
+                "SHOT",
+                "PLAYER SUCCESSFUL TACKLE",
+                "FREE KICK",
+                "GOAL"
+              ]
+            }
+          }
+        },
+        {
+          "file": "train/metadata.parquet",
+          "sha256": "06e9647e005e2e401b22f76a2c988c706946fa3db9d09db9e1b4b03df438ee67",
+          "records": 62159,
+          "events": 0,
+          "unique_input_paths": 62159,
+          "question_groups": 0,
+          "input_types": [
+            "video"
+          ],
+          "labels": {
+            "action": {
+              "type": "single_label",
+              "labels": [
+                "PASS",
+                "HEADER",
+                "HIGH PASS",
+                "OUT",
+                "CROSS",
+                "THROW IN",
+                "SHOT",
+                "PLAYER SUCCESSFUL TACKLE",
+                "FREE KICK",
+                "GOAL"
+              ]
+            }
+          }
+        },
+        {
+          "file": "valid/metadata.parquet",
+          "sha256": "4eaa5da1839c590e07f79d32c9b1e0f237666daa8eccdc13c482da766f2f629d",
+          "records": 12091,
+          "events": 0,
+          "unique_input_paths": 12091,
+          "question_groups": 0,
+          "input_types": [
+            "video"
+          ],
+          "labels": {
+            "action": {
+              "type": "single_label",
+              "labels": [
+                "PASS",
+                "HEADER",
+                "HIGH PASS",
+                "OUT",
+                "CROSS",
+                "THROW IN",
+                "SHOT",
+                "PLAYER SUCCESSFUL TACKLE",
+                "FREE KICK",
+                "GOAL"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "repo": "OpenSportsLab/SoccerNet-GAR",
+      "requested": "tracking-full",
+      "sha": "32c840210b7d08d06976e7f9457dfff79fb2da99",
+      "gated": "manual",
+      "bytes": 7106323265,
+      "splits": [
+        {
+          "file": "test/metadata.parquet",
+          "sha256": "d2c570bcc7cd508eaceab3bef72579b5882b825295ddcfb5e69ddc70df750359",
+          "records": 13689,
+          "events": 0,
+          "unique_input_paths": 13689,
+          "question_groups": 0,
+          "input_types": [
+            "tracking_parquet"
+          ],
+          "labels": {
+            "action": {
+              "type": "single_label",
+              "labels": [
+                "PASS",
+                "HEADER",
+                "HIGH PASS",
+                "OUT",
+                "CROSS",
+                "THROW IN",
+                "SHOT",
+                "PLAYER SUCCESSFUL TACKLE",
+                "FREE KICK",
+                "GOAL"
+              ]
+            }
+          }
+        },
+        {
+          "file": "train/metadata.parquet",
+          "sha256": "bc534defde936b2ebba3a7fd84f625560f15a55b30d816c6f27401aaa6f5320d",
+          "records": 62159,
+          "events": 0,
+          "unique_input_paths": 62159,
+          "question_groups": 0,
+          "input_types": [
+            "tracking_parquet"
+          ],
+          "labels": {
+            "action": {
+              "type": "single_label",
+              "labels": [
+                "PASS",
+                "HEADER",
+                "HIGH PASS",
+                "OUT",
+                "CROSS",
+                "THROW IN",
+                "SHOT",
+                "PLAYER SUCCESSFUL TACKLE",
+                "FREE KICK",
+                "GOAL"
+              ]
+            }
+          }
+        },
+        {
+          "file": "valid/metadata.parquet",
+          "sha256": "38fce1638a36772fce042b314acc83b800a42feb3cf3238b1494aaf7937a2627",
+          "records": 12091,
+          "events": 0,
+          "unique_input_paths": 12091,
+          "question_groups": 0,
+          "input_types": [
+            "tracking_parquet"
+          ],
+          "labels": {
+            "action": {
+              "type": "single_label",
+              "labels": [
+                "PASS",
+                "HEADER",
+                "HIGH PASS",
+                "OUT",
+                "CROSS",
+                "THROW IN",
+                "SHOT",
+                "PLAYER SUCCESSFUL TACKLE",
+                "FREE KICK",
+                "GOAL"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "repo": "OpenSportsLab/OSL-cls-tennis-public",
+      "requested": "main",
+      "sha": "54fe0e195c21007fe481e868938e38dd17e0dcc6",
+      "gated": false,
+      "bytes": 391999998,
+      "splits": [
+        {
+          "file": "test/metadata.parquet",
+          "sha256": "f4c5b68e3db4eb195bca24b865abd568e52216df2e38ec2126fb8e102c5590c3",
+          "records": 9858,
+          "events": 0,
+          "unique_input_paths": 9858,
+          "question_groups": 0,
+          "input_types": [
+            "video"
+          ],
+          "labels": {
+            "action": {
+              "type": "single_label",
+              "labels": [
+                "far_court_serve",
+                "far_court_swing",
+                "near_court_serve",
+                "near_court_swing"
+              ]
+            }
+          }
+        },
+        {
+          "file": "train/metadata.parquet",
+          "sha256": "4ae03be2d827fb24972487622d1765223ae508a24ed74630f1e1718f4512ccbd",
+          "records": 6719,
+          "events": 0,
+          "unique_input_paths": 6719,
+          "question_groups": 0,
+          "input_types": [
+            "video"
+          ],
+          "labels": {
+            "action": {
+              "type": "single_label",
+              "labels": [
+                "far_court_serve",
+                "far_court_swing",
+                "near_court_serve",
+                "near_court_swing"
+              ]
+            }
+          }
+        },
+        {
+          "file": "valid/metadata.parquet",
+          "sha256": "96faf07a8ef6ec8a65c6cf0d469718d0ce31b9c2eb1943f8df06c6dad44ad931",
+          "records": 934,
+          "events": 0,
+          "unique_input_paths": 934,
+          "question_groups": 0,
+          "input_types": [
+            "video"
+          ],
+          "labels": {
+            "action": {
+              "type": "single_label",
+              "labels": [
+                "far_court_serve",
+                "far_court_swing",
+                "near_court_serve",
+                "near_court_swing"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "repo": "OpenSportsLab/OSL-cls-tennis-dallas",
+      "requested": "main",
+      "sha": "f266462fae1b72cbe58a4b4f9627cc8250979c5a",
+      "gated": "manual",
+      "bytes": 1187143808,
+      "splits": [
+        {
+          "file": "test/metadata.parquet",
+          "sha256": "9b1a40e07e41685435a75c93a0f74753d650ae740f5243851631da4f15f7f5ea",
+          "records": 1018,
+          "events": 0,
+          "unique_input_paths": 1018,
+          "question_groups": 0,
+          "input_types": [
+            "video"
+          ],
+          "labels": {
+            "action": {
+              "type": "single_label",
+              "labels": [
+                "background",
+                "swing"
+              ]
+            }
+          }
+        },
+        {
+          "file": "train/metadata.parquet",
+          "sha256": "77c7f45c98b7f53d4e49ed453f72abfe71cbb7d7ab294b60e95dadb3081dc4b7",
+          "records": 4176,
+          "events": 0,
+          "unique_input_paths": 4176,
+          "question_groups": 0,
+          "input_types": [
+            "video"
+          ],
+          "labels": {
+            "action": {
+              "type": "single_label",
+              "labels": [
+                "background",
+                "swing"
+              ]
+            }
+          }
+        },
+        {
+          "file": "valid/metadata.parquet",
+          "sha256": "4c7fd669e1c7667a532375acc44e1d0a89e8d968033466ace86cb479768a0b70",
+          "records": 1080,
+          "events": 0,
+          "unique_input_paths": 1080,
+          "question_groups": 0,
+          "input_types": [
+            "video"
+          ],
+          "labels": {
+            "action": {
+              "type": "single_label",
+              "labels": [
+                "background",
+                "swing"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "repo": "OpenSportsLab/soccernetpro-classification-vars",
+      "requested": "mvfouls",
+      "sha": "e12265b748a085c6c729d39458683815442ebfe7",
+      "gated": "manual",
+      "bytes": 3363947632,
+      "splits": [
+        {
+          "file": "annotations_test.json",
+          "sha256": "dd1dc40a0f3e25c63c21363dff44c0cb7e279128c12377b219a092e82c2ca957",
+          "records": 301,
+          "events": 0,
+          "unique_input_paths": 706,
+          "question_groups": 0,
+          "input_types": [
+            "video"
+          ],
+          "labels": {
+            "action": {
+              "type": "single_label",
+              "labels": [
+                "Challenge",
+                "Dive",
+                "Elbowing",
+                "High leg",
+                "Holding",
+                "Pushing",
+                "Standing tackling",
+                "Tackling",
+                "Unknown"
+              ]
+            },
+            "contact": {
+              "type": "single_label",
+              "labels": [
+                "With contact",
+                "Without contact"
+              ]
+            },
+            "bodypart": {
+              "type": "single_label",
+              "labels": [
+                "Under body",
+                "Unknown",
+                "Upper body"
+              ]
+            },
+            "upper_body_part": {
+              "type": "single_label",
+              "labels": [
+                "Unknown",
+                "Use of arms",
+                "Use of shoulder",
+                "Use of shoulders"
+              ]
+            },
+            "multiple_fouls": {
+              "type": "single_label",
+              "labels": [
+                "No",
+                "Unknown",
+                "Yes"
+              ]
+            },
+            "try_to_play": {
+              "type": "single_label",
+              "labels": [
+                "No",
+                "Unknown",
+                "Yes"
+              ]
+            },
+            "touch_ball": {
+              "type": "single_label",
+              "labels": [
+                "Maybe",
+                "No",
+                "Unknown",
+                "Yes"
+              ]
+            },
+            "handball": {
+              "type": "single_label",
+              "labels": [
+                "Handball",
+                "No handball",
+                "Unknown"
+              ]
+            },
+            "handball_offence": {
+              "type": "single_label",
+              "labels": [
+                "Offence",
+                "Unknown"
+              ]
+            },
+            "offence": {
+              "type": "single_label",
+              "labels": [
+                "No offence",
+                "No offence/Offence",
+                "Offence: No card",
+                "Offence: No card/Yellow card",
+                "Offence: Yellow card",
+                "Offence: Yellow card/Red card",
+                "Offence: Red card",
+                "Unknown"
+              ]
+            }
+          }
+        },
+        {
+          "file": "annotations_train.json",
+          "sha256": "585fb0c1686b30ecf96f3f80ac896f2165038e976546d3221826f6c4c785d7ab",
+          "records": 2916,
+          "events": 0,
+          "unique_input_paths": 6621,
+          "question_groups": 0,
+          "input_types": [
+            "video"
+          ],
+          "labels": {
+            "action": {
+              "type": "single_label",
+              "labels": [
+                "Challenge",
+                "Dive",
+                "Dont know",
+                "Elbowing",
+                "High leg",
+                "Holding",
+                "Pushing",
+                "Standing tackling",
+                "Tackling",
+                "Unknown"
+              ]
+            },
+            "contact": {
+              "type": "single_label",
+              "labels": [
+                "With contact",
+                "Without contact"
+              ]
+            },
+            "bodypart": {
+              "type": "single_label",
+              "labels": [
+                "Under body",
+                "Unknown",
+                "Upper body"
+              ]
+            },
+            "upper_body_part": {
+              "type": "single_label",
+              "labels": [
+                "Unknown",
+                "Use of arms",
+                "Use of shoulder",
+                "Use of shoulders"
+              ]
+            },
+            "multiple_fouls": {
+              "type": "single_label",
+              "labels": [
+                "No",
+                "Unknown",
+                "Yes",
+                "yes"
+              ]
+            },
+            "try_to_play": {
+              "type": "single_label",
+              "labels": [
+                "No",
+                "Unknown",
+                "Yes"
+              ]
+            },
+            "touch_ball": {
+              "type": "single_label",
+              "labels": [
+                "Maybe",
+                "No",
+                "Unknown",
+                "Yes"
+              ]
+            },
+            "handball": {
+              "type": "single_label",
+              "labels": [
+                "Handball",
+                "No handball"
+              ]
+            },
+            "handball_offence": {
+              "type": "single_label",
+              "labels": [
+                "No offence",
+                "Offence",
+                "Unknown"
+              ]
+            },
+            "offence": {
+              "type": "single_label",
+              "labels": [
+                "No offence",
+                "No offence/Offence",
+                "Offence: No card",
+                "Offence: No card/Yellow card",
+                "Offence: Yellow card",
+                "Offence: Yellow card/Red card",
+                "Offence: Red card",
+                "Unknown"
+              ]
+            }
+          }
+        },
+        {
+          "file": "annotations_valid.json",
+          "sha256": "3ff240e59d812669c9e72858f3076949025ed6a00ba09f9baba781a99050e821",
+          "records": 411,
+          "events": 0,
+          "unique_input_paths": 970,
+          "question_groups": 0,
+          "input_types": [
+            "video"
+          ],
+          "labels": {
+            "action": {
+              "type": "single_label",
+              "labels": [
+                "Challenge",
+                "Dive",
+                "Dont know",
+                "Elbowing",
+                "High leg",
+                "Holding",
+                "Pushing",
+                "Standing tackling",
+                "Tackling",
+                "Unknown"
+              ]
+            },
+            "contact": {
+              "type": "single_label",
+              "labels": [
+                "With contact",
+                "Without contact"
+              ]
+            },
+            "bodypart": {
+              "type": "single_label",
+              "labels": [
+                "Under body",
+                "Unknown",
+                "Upper body"
+              ]
+            },
+            "upper_body_part": {
+              "type": "single_label",
+              "labels": [
+                "Unknown",
+                "Use of arms",
+                "Use of shoulder",
+                "Use of shoulders"
+              ]
+            },
+            "multiple_fouls": {
+              "type": "single_label",
+              "labels": [
+                "No",
+                "Unknown",
+                "Yes"
+              ]
+            },
+            "try_to_play": {
+              "type": "single_label",
+              "labels": [
+                "No",
+                "Unknown",
+                "Yes"
+              ]
+            },
+            "touch_ball": {
+              "type": "single_label",
+              "labels": [
+                "Maybe",
+                "No",
+                "Unknown",
+                "Yes"
+              ]
+            },
+            "handball": {
+              "type": "single_label",
+              "labels": [
+                "Handball",
+                "No handball"
+              ]
+            },
+            "handball_offence": {
+              "type": "single_label",
+              "labels": [
+                "Offence",
+                "Unknown"
+              ]
+            },
+            "offence": {
+              "type": "single_label",
+              "labels": [
+                "No offence",
+                "No offence/Offence",
+                "Offence: No card",
+                "Offence: No card/Yellow card",
+                "Offence: Yellow card",
+                "Offence: Yellow card/Red card",
+                "Offence: Red card",
+                "Unknown"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "repo": "OpenSportsLab/soccernetpro-classification-vars",
+      "requested": "svfouls",
+      "sha": "1a6fa1063203a3c1d09072ef769bea3646b51367",
+      "gated": "manual",
+      "bytes": 3368237402,
+      "splits": [
+        {
+          "file": "annotations_test.json",
+          "sha256": "2692478af6eda2306f4d5507c38bfcee52ffeb02a69fa4245aa3af1d8457eeff",
+          "records": 706,
+          "events": 0,
+          "unique_input_paths": 706,
+          "question_groups": 0,
+          "input_types": [
+            "video"
+          ],
+          "labels": {
+            "action": {
+              "type": "single_label",
+              "labels": [
+                "Challenge",
+                "Dive",
+                "Elbowing",
+                "High leg",
+                "Holding",
+                "Pushing",
+                "Standing tackling",
+                "Tackling",
+                "Unknown"
+              ]
+            },
+            "contact": {
+              "type": "single_label",
+              "labels": [
+                "With contact",
+                "Without contact"
+              ]
+            },
+            "bodypart": {
+              "type": "single_label",
+              "labels": [
+                "Under body",
+                "Unknown",
+                "Upper body"
+              ]
+            },
+            "upper_body_part": {
+              "type": "single_label",
+              "labels": [
+                "Unknown",
+                "Use of arms",
+                "Use of shoulder",
+                "Use of shoulders"
+              ]
+            },
+            "multiple_fouls": {
+              "type": "single_label",
+              "labels": [
+                "No",
+                "Unknown",
+                "Yes"
+              ]
+            },
+            "try_to_play": {
+              "type": "single_label",
+              "labels": [
+                "No",
+                "Unknown",
+                "Yes"
+              ]
+            },
+            "touch_ball": {
+              "type": "single_label",
+              "labels": [
+                "Maybe",
+                "No",
+                "Unknown",
+                "Yes"
+              ]
+            },
+            "handball": {
+              "type": "single_label",
+              "labels": [
+                "Handball",
+                "No handball",
+                "Unknown"
+              ]
+            },
+            "handball_offence": {
+              "type": "single_label",
+              "labels": [
+                "Offence",
+                "Unknown"
+              ]
+            },
+            "camera_type": {
+              "type": "single_label",
+              "labels": [
+                "Close-up behind the goal",
+                "Close-up player or field referee",
+                "Close-up side staff",
+                "Inside the goal",
+                "Main behind the goal",
+                "Main camera center",
+                "Main camera left",
+                "Main camera right",
+                "Spider camera"
+              ]
+            },
+            "offence": {
+              "type": "single_label",
+              "labels": [
+                "No offence",
+                "No offence/Offence",
+                "Offence: No card",
+                "Offence: No card/Yellow card",
+                "Offence: Yellow card",
+                "Offence: Yellow card/Red card",
+                "Offence: Red card",
+                "Unknown"
+              ]
+            }
+          }
+        },
+        {
+          "file": "annotations_train.json",
+          "sha256": "211ec8ae966bea951cb3b65bf52575175a288f130c9b6a85e43d8c6e170fe755",
+          "records": 6621,
+          "events": 0,
+          "unique_input_paths": 6621,
+          "question_groups": 0,
+          "input_types": [
+            "video"
+          ],
+          "labels": {
+            "action": {
+              "type": "single_label",
+              "labels": [
+                "Challenge",
+                "Dive",
+                "Dont know",
+                "Elbowing",
+                "High leg",
+                "Holding",
+                "Pushing",
+                "Standing tackling",
+                "Tackling",
+                "Unknown"
+              ]
+            },
+            "contact": {
+              "type": "single_label",
+              "labels": [
+                "With contact",
+                "Without contact"
+              ]
+            },
+            "bodypart": {
+              "type": "single_label",
+              "labels": [
+                "Under body",
+                "Unknown",
+                "Upper body"
+              ]
+            },
+            "upper_body_part": {
+              "type": "single_label",
+              "labels": [
+                "Unknown",
+                "Use of arms",
+                "Use of shoulder",
+                "Use of shoulders"
+              ]
+            },
+            "multiple_fouls": {
+              "type": "single_label",
+              "labels": [
+                "No",
+                "Unknown",
+                "Yes",
+                "yes"
+              ]
+            },
+            "try_to_play": {
+              "type": "single_label",
+              "labels": [
+                "No",
+                "Unknown",
+                "Yes"
+              ]
+            },
+            "touch_ball": {
+              "type": "single_label",
+              "labels": [
+                "Maybe",
+                "No",
+                "Unknown",
+                "Yes"
+              ]
+            },
+            "handball": {
+              "type": "single_label",
+              "labels": [
+                "Handball",
+                "No handball"
+              ]
+            },
+            "handball_offence": {
+              "type": "single_label",
+              "labels": [
+                "No offence",
+                "Offence",
+                "Unknown"
+              ]
+            },
+            "camera_type": {
+              "type": "single_label",
+              "labels": [
+                "Close-up behind the goal",
+                "Close-up corner",
+                "Close-up player or field referee",
+                "Close-up side staff",
+                "Goal line technology camera",
+                "Inside the goal",
+                "Main behind the goal",
+                "Main camera center",
+                "Main camera left",
+                "Main camera right",
+                "Other",
+                "Spider camera"
+              ]
+            },
+            "offence": {
+              "type": "single_label",
+              "labels": [
+                "No offence",
+                "No offence/Offence",
+                "Offence: No card",
+                "Offence: No card/Yellow card",
+                "Offence: Yellow card",
+                "Offence: Yellow card/Red card",
+                "Offence: Red card",
+                "Unknown"
+              ]
+            }
+          }
+        },
+        {
+          "file": "annotations_valid.json",
+          "sha256": "da5915157e5b729a1984bd3678b8899ed26f4bb50ad00a37e7b6c22287f45cb6",
+          "records": 970,
+          "events": 0,
+          "unique_input_paths": 970,
+          "question_groups": 0,
+          "input_types": [
+            "video"
+          ],
+          "labels": {
+            "action": {
+              "type": "single_label",
+              "labels": [
+                "Challenge",
+                "Dive",
+                "Dont know",
+                "Elbowing",
+                "High leg",
+                "Holding",
+                "Pushing",
+                "Standing tackling",
+                "Tackling",
+                "Unknown"
+              ]
+            },
+            "contact": {
+              "type": "single_label",
+              "labels": [
+                "With contact",
+                "Without contact"
+              ]
+            },
+            "bodypart": {
+              "type": "single_label",
+              "labels": [
+                "Under body",
+                "Unknown",
+                "Upper body"
+              ]
+            },
+            "upper_body_part": {
+              "type": "single_label",
+              "labels": [
+                "Unknown",
+                "Use of arms",
+                "Use of shoulder",
+                "Use of shoulders"
+              ]
+            },
+            "multiple_fouls": {
+              "type": "single_label",
+              "labels": [
+                "No",
+                "Unknown",
+                "Yes"
+              ]
+            },
+            "try_to_play": {
+              "type": "single_label",
+              "labels": [
+                "No",
+                "Unknown",
+                "Yes"
+              ]
+            },
+            "touch_ball": {
+              "type": "single_label",
+              "labels": [
+                "Maybe",
+                "No",
+                "Unknown",
+                "Yes"
+              ]
+            },
+            "handball": {
+              "type": "single_label",
+              "labels": [
+                "Handball",
+                "No handball"
+              ]
+            },
+            "handball_offence": {
+              "type": "single_label",
+              "labels": [
+                "Offence",
+                "Unknown"
+              ]
+            },
+            "camera_type": {
+              "type": "single_label",
+              "labels": [
+                "Close-up behind the goal",
+                "Close-up player or field referee",
+                "Main behind the goal",
+                "Main camera center",
+                "Main camera left",
+                "Main camera right",
+                "Other",
+                "Spider camera"
+              ]
+            },
+            "offence": {
+              "type": "single_label",
+              "labels": [
+                "No offence",
+                "No offence/Offence",
+                "Offence: No card",
+                "Offence: No card/Yellow card",
+                "Offence: Yellow card",
+                "Offence: Yellow card/Red card",
+                "Offence: Red card",
+                "Unknown"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "repo": "OpenSportsLab/OSL-loc-tennis-dallas",
+      "requested": "swing",
+      "sha": "bb35eb6d0b53bade6d885cc538ed05f13228ce73",
+      "gated": "manual",
+      "bytes": 2815396643,
+      "splits": [
+        {
+          "file": "test.json",
+          "sha256": "1563a20b96c87a4aef69a440fba31af623959b8aa66b4d62bc2eb00fa467e4ed",
+          "records": 1,
+          "events": 509,
+          "unique_input_paths": 1,
+          "question_groups": 0,
+          "input_types": [
+            "video"
+          ],
+          "labels": {
+            "swing": {
+              "type": "single_label",
+              "labels": [
+                "swing"
+              ]
+            }
+          }
+        },
+        {
+          "file": "train.json",
+          "sha256": "cfa4e499c76183ce775d53543ac1a5b0b2cb33d2c63a5e76090d72d126071fc8",
+          "records": 3,
+          "events": 2088,
+          "unique_input_paths": 3,
+          "question_groups": 0,
+          "input_types": [
+            "video"
+          ],
+          "labels": {
+            "swing": {
+              "type": "single_label",
+              "labels": [
+                "swing"
+              ]
+            }
+          }
+        },
+        {
+          "file": "valid.json",
+          "sha256": "fe50b840120d25fa78751b58851f783b8b6afb8600f132b8e367d98c4571e498",
+          "records": 1,
+          "events": 540,
+          "unique_input_paths": 1,
+          "question_groups": 0,
+          "input_types": [
+            "video"
+          ],
+          "labels": {
+            "swing": {
+              "type": "single_label",
+              "labels": [
+                "swing"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "repo": "OpenSportsLab/SNGAR-Action-Spotting-Tracking",
+      "requested": "main",
+      "sha": "97f244ce2889f6d696b2287d9efdba653fa62268",
+      "gated": "manual",
+      "bytes": 3005359413,
+      "splits": [
+        {
+          "file": "test.json",
+          "sha256": "a259256e56dc38f8570dbeaf202f6f9d74930d8f9950e1ea07bb8172b132c639",
+          "records": 10,
+          "events": 13689,
+          "unique_input_paths": 10,
+          "question_groups": 0,
+          "input_types": [
+            "tracking_parquet"
+          ],
+          "labels": {
+            "action": {
+              "type": "single_label",
+              "labels": [
+                "PASS",
+                "HEADER",
+                "HIGH PASS",
+                "OUT",
+                "CROSS",
+                "THROW IN",
+                "SHOT",
+                "PLAYER SUCCESSFUL TACKLE",
+                "FREE KICK",
+                "GOAL"
+              ]
+            }
+          }
+        },
+        {
+          "file": "train.json",
+          "sha256": "093a1c4d133f3ad2af0a4d147035945bd1f0c0b1b8ed03ac24e54e8501299f96",
+          "records": 45,
+          "events": 62159,
+          "unique_input_paths": 45,
+          "question_groups": 0,
+          "input_types": [
+            "tracking_parquet"
+          ],
+          "labels": {
+            "action": {
+              "type": "single_label",
+              "labels": [
+                "PASS",
+                "HEADER",
+                "HIGH PASS",
+                "OUT",
+                "CROSS",
+                "THROW IN",
+                "SHOT",
+                "PLAYER SUCCESSFUL TACKLE",
+                "FREE KICK",
+                "GOAL"
+              ]
+            }
+          }
+        },
+        {
+          "file": "valid.json",
+          "sha256": "d97d32b0a5d3afa711f787f6646f232504f7bf5239b32a9f5c6f89ed4ce3a0e8",
+          "records": 9,
+          "events": 12091,
+          "unique_input_paths": 9,
+          "question_groups": 0,
+          "input_types": [
+            "tracking_parquet"
+          ],
+          "labels": {
+            "action": {
+              "type": "single_label",
+              "labels": [
+                "PASS",
+                "HEADER",
+                "HIGH PASS",
+                "OUT",
+                "CROSS",
+                "THROW IN",
+                "SHOT",
+                "PLAYER SUCCESSFUL TACKLE",
+                "FREE KICK",
+                "GOAL"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "repo": "OpenSportsLab/SNGAR-Action-Spotting-Video",
+      "requested": "main",
+      "sha": "353e441e01d2e17299e8dc26e398a2eec121ec65",
+      "gated": "manual",
+      "bytes": 28175771037,
+      "splits": [
+        {
+          "file": "test.json",
+          "sha256": "b80b7e4621fb8b97af2790c6c5d54f7ab12acbc907cb16e1125335de8f9ec605",
+          "records": 10,
+          "events": 13689,
+          "unique_input_paths": 10,
+          "question_groups": 0,
+          "input_types": [
+            "video_mp4"
+          ],
+          "labels": {
+            "action": {
+              "type": "single_label",
+              "labels": [
+                "PASS",
+                "HEADER",
+                "HIGH PASS",
+                "OUT",
+                "CROSS",
+                "THROW IN",
+                "SHOT",
+                "PLAYER SUCCESSFUL TACKLE",
+                "FREE KICK",
+                "GOAL"
+              ]
+            }
+          }
+        },
+        {
+          "file": "train.json",
+          "sha256": "3bd8ca3fbd91d19a9e64e8715dbdeed63c7574bc79eb56aabeee52cfc1a5cbe8",
+          "records": 45,
+          "events": 62159,
+          "unique_input_paths": 45,
+          "question_groups": 0,
+          "input_types": [
+            "video_mp4"
+          ],
+          "labels": {
+            "action": {
+              "type": "single_label",
+              "labels": [
+                "PASS",
+                "HEADER",
+                "HIGH PASS",
+                "OUT",
+                "CROSS",
+                "THROW IN",
+                "SHOT",
+                "PLAYER SUCCESSFUL TACKLE",
+                "FREE KICK",
+                "GOAL"
+              ]
+            }
+          }
+        },
+        {
+          "file": "valid.json",
+          "sha256": "be67c801a2f15472f462bb8c66272ca42610826fbdb6bd6f9e25c442f9604382",
+          "records": 9,
+          "events": 12091,
+          "unique_input_paths": 9,
+          "question_groups": 0,
+          "input_types": [
+            "video_mp4"
+          ],
+          "labels": {
+            "action": {
+              "type": "single_label",
+              "labels": [
+                "PASS",
+                "HEADER",
+                "HIGH PASS",
+                "OUT",
+                "CROSS",
+                "THROW IN",
+                "SHOT",
+                "PLAYER SUCCESSFUL TACKLE",
+                "FREE KICK",
+                "GOAL"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "repo": "OpenSportsLab/OSL-SNBAS",
+      "requested": "e8859094c746ce2075f6a398e7f8de18939abcad",
+      "sha": "e8859094c746ce2075f6a398e7f8de18939abcad",
+      "gated": "manual",
+      "bytes": 17070358367,
+      "splits": [
+        {
+          "file": "challenge/metadata.parquet",
+          "sha256": "801f9afde1aa55c6ae6298eb3c80c2e4bbde88d3926132d5353bfaf92f063749",
+          "records": 2,
+          "events": 0,
+          "unique_input_paths": 2,
+          "question_groups": 0,
+          "input_types": [
+            "video"
+          ],
+          "labels": {
+            "ball_action": {
+              "type": "single_label",
+              "labels": [
+                "PASS",
+                "DRIVE",
+                "HEADER",
+                "HIGH PASS",
+                "OUT",
+                "CROSS",
+                "THROW IN",
+                "SHOT",
+                "BALL PLAYER BLOCK",
+                "PLAYER SUCCESSFUL TACKLE",
+                "FREE KICK",
+                "GOAL"
+              ]
+            }
+          }
+        },
+        {
+          "file": "test/metadata.parquet",
+          "sha256": "1e47905264acd71cbeca914eef5eaeadadbf2f16c16ac089000da8bd39e90da6",
+          "records": 2,
+          "events": 3980,
+          "unique_input_paths": 2,
+          "question_groups": 0,
+          "input_types": [
+            "video"
+          ],
+          "labels": {
+            "ball_action": {
+              "type": "single_label",
+              "labels": [
+                "PASS",
+                "DRIVE",
+                "HEADER",
+                "HIGH PASS",
+                "OUT",
+                "CROSS",
+                "THROW IN",
+                "SHOT",
+                "BALL PLAYER BLOCK",
+                "PLAYER SUCCESSFUL TACKLE",
+                "FREE KICK",
+                "GOAL"
+              ]
+            }
+          }
+        },
+        {
+          "file": "train/metadata.parquet",
+          "sha256": "bd9fee347c07499b557fad550d9f0eb33d19a5e5d0d8738ad910f790377f3bf3",
+          "records": 4,
+          "events": 6849,
+          "unique_input_paths": 4,
+          "question_groups": 0,
+          "input_types": [
+            "video"
+          ],
+          "labels": {
+            "ball_action": {
+              "type": "single_label",
+              "labels": [
+                "PASS",
+                "DRIVE",
+                "HEADER",
+                "HIGH PASS",
+                "OUT",
+                "CROSS",
+                "THROW IN",
+                "SHOT",
+                "BALL PLAYER BLOCK",
+                "PLAYER SUCCESSFUL TACKLE",
+                "FREE KICK",
+                "GOAL"
+              ]
+            }
+          }
+        },
+        {
+          "file": "valid/metadata.parquet",
+          "sha256": "5f57058ac6c340509289b7f7ade5cacba0147dff36c307062276773036e491dc",
+          "records": 1,
+          "events": 1604,
+          "unique_input_paths": 1,
+          "question_groups": 0,
+          "input_types": [
+            "video"
+          ],
+          "labels": {
+            "ball_action": {
+              "type": "single_label",
+              "labels": [
+                "PASS",
+                "DRIVE",
+                "HEADER",
+                "HIGH PASS",
+                "OUT",
+                "CROSS",
+                "THROW IN",
+                "SHOT",
+                "BALL PLAYER BLOCK",
+                "PLAYER SUCCESSFUL TACKLE",
+                "FREE KICK",
+                "GOAL"
+              ]
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

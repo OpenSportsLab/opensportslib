@@ -22,7 +22,7 @@ from opensportslib.tools.osl_json_to_parquet import parse_shard_size
 
 BRANCH = "videos"
 COUNTS = {"train": 62159, "valid": 12091, "test": 13689}
-DEFAULT_ROOT = Path("/home/giancos/OSLdata/sngar_classification_rebuilt/video")
+DEFAULT_ROOT = Path("./OSLdata/sngar_classification_rebuilt/video")
 
 
 def preflight(root: Path) -> dict:

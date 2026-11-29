@@ -10,4 +10,4 @@ salloc \
   --mem=90G \
   --time=3:59:00
 # Optional account flag:
-# --account=conf-neurips-2026.05.15-ghanembs
+# --account=YOUR_ACCOUNT

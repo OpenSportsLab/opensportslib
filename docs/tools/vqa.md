@@ -1,9 +1,11 @@
 # X-VARS Setup and Artifact Flow
 
+[Datasets for this task](../datasets/vqa/index.md) · [Methods for this task](../methods/vqa/index.md)
+
 Date: July 6, 2026
-Canonical dataset: `/home/vorajv/dataset/OSL-XFoul`
-Canonical config: `/home/vorajv/opensportslib/opensportslib/configs/vqa/xvars.yaml`
-X-VARS reference root: `/home/vorajv/X-VARS/X-VARS`
+Canonical dataset: `data/OSL-XFoul`
+Canonical config: `./opensportslib/configs/vqa/xvars.yaml`
+X-VARS reference root: `external/X-VARS/X-VARS`
 
 This page is the source of truth for using the OpenSportsLib `vqa-xvars`
 backend. It covers the required weights, how to download them, how to extract
@@ -46,9 +48,9 @@ artifacts:
 - Shared drive folder:
   `https://drive.google.com/drive/folders/1UbMAQVFrTB-DtEFUSmv8tBXuurrBfMUJ?usp=sharing`
 - X-VARS training reference:
-  `/home/vorajv/X-VARS/X-VARS/training.md`
+  `external/X-VARS/X-VARS/training.md`
 - X-VARS demo reference:
-  `/home/vorajv/X-VARS/X-VARS/demo.md`
+  `external/X-VARS/X-VARS/demo.md`
 
 Download these artifacts from that drive:
 
@@ -68,7 +70,7 @@ final result is a directory containing files such as:
 The OpenSportsLib X-VARS config currently expects the following local layout:
 
 ```text
-/home/vorajv/X-VARS/weights/
+external/X-VARS/weights/
 ├── 14_model.pth.tar
 └── base_model_videoChatGPT/
     ├── config.json
@@ -103,17 +105,17 @@ In the current local config, those values are:
 ```yaml
 DATA:
   common:
-    feature_index: /home/vorajv/dataset/OSL-XFoul/feature_index.json
-    prediction_index: /home/vorajv/dataset/OSL-XFoul/prediction_index.json
+    feature_index: data/OSL-XFoul/feature_index.json
+    prediction_index: data/OSL-XFoul/prediction_index.json
 
 MODEL:
   components:
     video_encoder:
       load:
-        weights_path: /home/vorajv/X-VARS/weights/14_model.pth.tar
+        weights_path: external/X-VARS/weights/14_model.pth.tar
     llm_decoder:
       params:
-        repo_id: /home/vorajv/X-VARS/weights/base_model_videoChatGPT
+        repo_id: external/X-VARS/weights/base_model_videoChatGPT
 ```
 
 ## Artifact Flow
@@ -180,9 +182,9 @@ under split and sample-id directories.
 ```bash
 python tools/convert/extract_xvars_clip_features.py \
   --mode strict_xvars \
-  --weights-path /home/vorajv/X-VARS/weights/14_model.pth.tar \
-  --dataset-root /home/vorajv/dataset/OSL-XFoul \
-  --dataset-output-root /home/vorajv/dataset/OSL-XFoul \
+  --weights-path external/X-VARS/weights/14_model.pth.tar \
+  --dataset-root data/OSL-XFoul \
+  --dataset-output-root data/OSL-XFoul \
   --splits train valid test \
   --start-frame 63 \
   --end-frame 87 \
@@ -243,9 +245,9 @@ writes:
 
 ```bash
 python tools/convert/build_xvars_indexes.py \
-  --dataset-root /home/vorajv/dataset/OSL-XFoul \
-  --features-root /home/vorajv/dataset/OSL-XFoul \
-  --output-dir /home/vorajv/dataset/OSL-XFoul
+  --dataset-root data/OSL-XFoul \
+  --features-root data/OSL-XFoul \
+  --output-dir data/OSL-XFoul
 ```
 
 ### Generic placeholder example

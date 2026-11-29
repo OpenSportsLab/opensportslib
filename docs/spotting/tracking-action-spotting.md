@@ -1,5 +1,7 @@
 # Action spotting from tracking data
 
+[Datasets for this task](../datasets/localization/index.md) · [Methods for this task](../methods/localization/index.md)
+
 Spot the ten SN-GAR actions across a whole match from player and ball
 coordinates instead of pixels, scored with the same tight mAP as the video
 baseline.

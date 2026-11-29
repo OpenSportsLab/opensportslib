@@ -277,7 +277,7 @@ def test_vqa_infer_indexed_or_raw_clip_ignores_stale_feature_index_path(vqa_conf
     )
 
     api = VQAModel(config=vqa_config_path)
-    _configure_vqa(api, {"SYSTEM": {"device": "cpu", "gpu": {"count": 0, "id": 0}}, "DATA": {"common": {"feature_index": "/home/vorajv/dataset/OSL-XFoul/feature_index.json", "prediction_index": "", "splits": {"test": {"annotation_path": str(dataset_path), "source_path": str(tmp_path), "dataloader": {"batch_size": 1, "shuffle": False}}}}}, "MODEL": {"components": {"video_encoder": {"params": {"feature_source": "indexed_or_raw_clip"}}}}, "TRAIN": {"execution": {"xvars": {"feature_source": "indexed_or_raw_clip"}}}})
+    _configure_vqa(api, {"SYSTEM": {"device": "cpu", "gpu": {"count": 0, "id": 0}}, "DATA": {"common": {"feature_index": "data/OSL-XFoul/feature_index.json", "prediction_index": "", "splits": {"test": {"annotation_path": str(dataset_path), "source_path": str(tmp_path), "dataloader": {"batch_size": 1, "shuffle": False}}}}}, "MODEL": {"components": {"video_encoder": {"params": {"feature_source": "indexed_or_raw_clip"}}}}, "TRAIN": {"execution": {"xvars": {"feature_source": "indexed_or_raw_clip"}}}})
     fake_model = object()
     monkeypatch.setattr("opensportslib.apis.vqa.resolve_config_omega", lambda cfg, weights=None: cfg)
     monkeypatch.setattr("opensportslib.apis.vqa.get_vqa_backend", lambda cfg: "xvars_videochatgpt")

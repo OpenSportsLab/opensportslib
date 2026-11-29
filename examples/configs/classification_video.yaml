@@ -16,7 +16,7 @@ SYSTEM:
 DATA:
   common:
     dataset_name: mvfouls
-    data_root: /home/vorajv/dataset/OSL-XFoul
+    data_root: data/OSL-XFoul
     runtime:
       loader_backend: opencv
     splits:

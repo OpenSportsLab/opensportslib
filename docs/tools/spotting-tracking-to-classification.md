@@ -8,9 +8,9 @@ it does not change an MP4 build or write into either supplied dataset.
 
 The supplied YAML uses:
 
-- Reference: `/home/giancos/OSLdata/sngar/tracking`.
-- Source: `/home/giancos/OSLdata/PFF/SNGAR-Action-Spotting-Merged/main`.
-- Output: `/home/giancos/OSLdata/sngar_tracking_classification_full_fps`.
+- Reference: `./OSLdata/sngar/tracking`.
+- Source: `./OSLdata/PFF/SNGAR-Action-Spotting-Merged/main`.
+- Output: `./OSLdata/sngar_tracking_classification_full_fps`.
 
 ## Run it
 

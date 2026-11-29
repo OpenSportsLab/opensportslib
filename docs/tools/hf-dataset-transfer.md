@@ -1,5 +1,10 @@
 # Download Tools
 
+For verified release layouts, access requirements and immutable downloads, start
+with the [dataset catalog](../datasets/index.md). The examples below describe
+generic transfer workflows; only registered OSL formats support split retrieval.
+
+
 Scripts to download and upload OSL datasets via Hugging Face Hub. These tools
 read file references from OSL JSON `data[].inputs[]`; see
 `docs/data/osl-json-format.md` for the dataset schema.
@@ -26,7 +31,7 @@ Basic usage:
 python tools/download/download_hf_repo.py \
 	--repo-id OpenSportsLab/OSL-XFoul \
 	--revision main-parquet \
-	--output-dir /ibex/project/c2134/opensportslab/datasets/OSL-XFoul/main-parquet
+	--output-dir data/OSL-XFoul/main-parquet
 ```
 
 Examples for all repos mentioned so far:
@@ -36,60 +41,53 @@ Examples for all repos mentioned so far:
 python tools/download/download_hf_repo.py \
 	--repo-id OpenSportsLab/OSL-XFoul \
 	--revision 224p \
-	--output-dir /ibex/project/c2134/opensportslab/datasets/OSL-XFoul/224p
+	--output-dir data/OSL-XFoul/224p
 
 # SoccerNet localization SNAS (224p)
 python tools/download/download_hf_repo.py \
 	--repo-id OpenSportsLab/soccernetpro-localization-snas \
 	--revision 224p \
-	--output-dir /ibex/project/c2134/opensportslab/datasets/soccernetpro-localization-snas/224p
+	--output-dir data/soccernetpro-localization-snas/224p
 
 python tools/download/download_hf_repo.py \
 	--repo-id OpenSportsLab/soccernetpro-localization-snas \
 	--revision 720p \
-	--output-dir /ibex/project/c2134/opensportslab/datasets/soccernetpro-localization-snas/720p
+	--output-dir data/soccernetpro-localization-snas/720p
 
 # SoccerNet localization SNAS (ResNET_PCA512)
 python tools/download/download_hf_repo.py \
 	--repo-id OpenSportsLab/soccernetpro-localization-snas \
 	--revision ResNET_PCA512 \
-	--output-dir /ibex/project/c2134/opensportslab/datasets/soccernetpro-localization-snas/ResNET_PCA512
+	--output-dir data/soccernetpro-localization-snas/ResNET_PCA512
 
 # SoccerNet localization SNBAS (224p-2023)
 python tools/download/download_hf_repo.py \
 	--repo-id OpenSportsLab/soccernetpro-localization-snbas \
 	--revision 224p-2023 \
-	--output-dir /ibex/project/c2134/opensportslab/datasets/soccernetpro-localization-snbas/224p-2023
+	--output-dir data/soccernetpro-localization-snbas/224p-2023
 
 # SoccerNet classification VARS (mvfouls)
 python tools/download/download_hf_repo.py \
 	--repo-id OpenSportsLab/soccernetpro-classification-vars \
 	--revision mvfouls \
-	--output-dir /ibex/project/c2134/opensportslab/datasets/soccernetpro-classification-vars/mvfouls
+	--output-dir data/soccernetpro-classification-vars/mvfouls
 
 # SoccerNet classification GAR (tracking-parquet, gated)
 python tools/download/download_hf_repo.py \
 	--repo-id OpenSportsLab/soccernetpro-classification-GAR \
 	--revision tracking-parquet \
-	--output-dir /ibex/project/c2134/opensportslab/datasets/soccernetpro-classification-GAR/tracking-parquet \
+	--output-dir data/soccernetpro-classification-GAR/tracking-parquet \
 	--token hf_xxx
 
 # SoccerNet classification GAR (frames-parquet, gated)
 python tools/download/download_hf_repo.py \
 	--repo-id OpenSportsLab/soccernetpro-classification-GAR \
 	--revision frames-parquet \
-	--output-dir /ibex/project/c2134/opensportslab/datasets/soccernetpro-classification-GAR/frames-parquet \
+	--output-dir data/soccernetpro-classification-GAR/frames-parquet \
 	--token hf_xxx
 ```
 
-SLURM equivalent using positional args:
-
-```bash
-sbatch tools/slurm/datasets/download_hf_repo.sbatch \
-	OpenSportsLab/soccernetpro-localization-snas \
-	224p \
-	/ibex/project/c2134/opensportslab/datasets/soccernetpro-localization-snas/224p
-```
+For cluster execution, use the [Ibex dataset guide](../reproducibility/ibex/datasets.md).
 
 ## Targeted download from OSL JSON or folder URL
 
@@ -98,7 +96,7 @@ for revision in 224p 720p; do
 for split in test valid train; do
 python tools/download/download_osl_hf.py \
 	--repo-id OpenSportsLab/OSL-XFoul --revision $revision --split $split --format parquet \
-	--output-dir /ibex/project/c2134/opensportslab/datasets/OSL-XFoul \
+	--output-dir data/OSL-XFoul \
 	--annotations-only
 done
 done
@@ -234,7 +232,7 @@ esac
 for split in test valid train challenge; do
 python tools/download/upload_osl_hf.py \
 	--repo-id OpenSportsLab/OSL-SoccerNet --revision $revision --split $split --format parquet --shard-size $shard_size \
-	--json-path /ibex/project/c2134/opensportslab/datasets/soccernetpro-localization-snas/$revision/$split.json
+	--json-path data/soccernetpro-localization-snas/$revision/$split.json
 done
 done
 ```

@@ -1,0 +1,1680 @@
+{
+  "paper": "https://www.ecva.net/papers/eccv_2022/papers_ECCV/papers/136950033.pdf",
+  "supplement": "https://www.ecva.net/papers/eccv_2022/papers_ECCV/papers/136950033-supp.pdf",
+  "reference_code": {
+    "repo": "https://github.com/jhong93/spot",
+    "commit": "edec4201471beed631bed374bd0b95fcdc8a2f4f"
+  },
+  "reference_models": {
+    "repo": "https://github.com/jhong93/e2e-spot-models",
+    "commit": "10d07a4fb01f2eb76785e15552e5648bf0793509"
+  },
+  "scope": "Registered RGB Table 3a-d ablations; no numerical parity or paper reproduction claim.",
+  "common_recipe": {
+    "epoch_num_frames": 500000,
+    "batch_size": 8,
+    "learning_rate": 0.001,
+    "warm_up_epochs": 3,
+    "optimizer": "AdamW with AMP (AdamWithScaler)",
+    "author_training_seed": "not established",
+    "campaign_seed": 1
+  },
+  "notes": [
+    "Full standalone YAMLs preserve the prepared-data adapters and class ordering from the existing main configs.",
+    "Precise spotting retains native frame indices (extract_fps=-1) and validates at frame tolerances 0/1/2/4.",
+    "OpenCV loader workers remain at the main configs' four; author train_e2e defaults to eight training workers.",
+    "Clip-length variants retain the 500,000-frame budget, so step counts vary; scheduler horizons remain full length.",
+    "FineDiving clip length 500 is unreported in Table 3 and remains absent.",
+    "Configs alone do not satisfy the existing model/data/metric/repeatability gates."
+  ],
+  "recipes": [
+    {
+      "experiment": "tennis_length_8",
+      "paper_table": "3a",
+      "recipe_scope": "paper-reconstructed-config",
+      "base_config": "opensportslib/configs/localization/e2espot/tennis_small_rgb.yaml",
+      "base_sha256": "e61f8c064ee7a8efee181cc6b5c3fc3050814ccfb2af274ef485f8a584f2356e",
+      "reference_config": "reproduction/e2espot/reference_configs/tennis_rny002gsm_gru_rgb.json",
+      "reference_sha256": "a858940f44ec5263b1af320f0f6454f113b818e229f77a31916f0bbdc6027e1e",
+      "changes": {
+        "clip_len": 8
+      },
+      "paper_postprocessing_delta1": "nms_1",
+      "verification_required": [
+        "model_parity",
+        "dataset_alignment",
+        "metric_parity",
+        "repeatability"
+      ],
+      "unresolved": [],
+      "canonical_config": "opensportslib/configs/localization/e2espot/tennis_length_8.yaml",
+      "config_sha256": "a77e36de4476e66f1429eca0a3e812179dfd8ddab57377810513d4fb98a01e0e"
+    },
+    {
+      "experiment": "tennis_length_16",
+      "paper_table": "3a",
+      "recipe_scope": "paper-reconstructed-config",
+      "base_config": "opensportslib/configs/localization/e2espot/tennis_small_rgb.yaml",
+      "base_sha256": "e61f8c064ee7a8efee181cc6b5c3fc3050814ccfb2af274ef485f8a584f2356e",
+      "reference_config": "reproduction/e2espot/reference_configs/tennis_rny002gsm_gru_rgb.json",
+      "reference_sha256": "a858940f44ec5263b1af320f0f6454f113b818e229f77a31916f0bbdc6027e1e",
+      "changes": {
+        "clip_len": 16
+      },
+      "paper_postprocessing_delta1": "nms_1",
+      "verification_required": [
+        "model_parity",
+        "dataset_alignment",
+        "metric_parity",
+        "repeatability"
+      ],
+      "unresolved": [],
+      "canonical_config": "opensportslib/configs/localization/e2espot/tennis_length_16.yaml",
+      "config_sha256": "f7a9a3222882c930d110ddacd531882e085806bc018cfebbb0447adb1e61e2e2"
+    },
+    {
+      "experiment": "tennis_length_25",
+      "paper_table": "3a",
+      "recipe_scope": "paper-reconstructed-config",
+      "base_config": "opensportslib/configs/localization/e2espot/tennis_small_rgb.yaml",
+      "base_sha256": "e61f8c064ee7a8efee181cc6b5c3fc3050814ccfb2af274ef485f8a584f2356e",
+      "reference_config": "reproduction/e2espot/reference_configs/tennis_rny002gsm_gru_rgb.json",
+      "reference_sha256": "a858940f44ec5263b1af320f0f6454f113b818e229f77a31916f0bbdc6027e1e",
+      "changes": {
+        "clip_len": 25
+      },
+      "paper_postprocessing_delta1": "nms_1",
+      "verification_required": [
+        "model_parity",
+        "dataset_alignment",
+        "metric_parity",
+        "repeatability"
+      ],
+      "unresolved": [],
+      "canonical_config": "opensportslib/configs/localization/e2espot/tennis_length_25.yaml",
+      "config_sha256": "ebeabe68655ab4f0ce531d6db56351ffa0f387dd284cac0f46abcbb4cc61125d"
+    },
+    {
+      "experiment": "tennis_length_50",
+      "paper_table": "3a",
+      "recipe_scope": "paper-reconstructed-config",
+      "base_config": "opensportslib/configs/localization/e2espot/tennis_small_rgb.yaml",
+      "base_sha256": "e61f8c064ee7a8efee181cc6b5c3fc3050814ccfb2af274ef485f8a584f2356e",
+      "reference_config": "reproduction/e2espot/reference_configs/tennis_rny002gsm_gru_rgb.json",
+      "reference_sha256": "a858940f44ec5263b1af320f0f6454f113b818e229f77a31916f0bbdc6027e1e",
+      "changes": {
+        "clip_len": 50
+      },
+      "paper_postprocessing_delta1": "nms_1",
+      "verification_required": [
+        "model_parity",
+        "dataset_alignment",
+        "metric_parity",
+        "repeatability"
+      ],
+      "unresolved": [],
+      "canonical_config": "opensportslib/configs/localization/e2espot/tennis_length_50.yaml",
+      "config_sha256": "8742ed29b709d7844e9b7b701cc4d2ab4bade9b45c3c7cf60a2f9280f45d0292"
+    },
+    {
+      "experiment": "tennis_length_250",
+      "paper_table": "3a",
+      "recipe_scope": "paper-reconstructed-config",
+      "base_config": "opensportslib/configs/localization/e2espot/tennis_small_rgb.yaml",
+      "base_sha256": "e61f8c064ee7a8efee181cc6b5c3fc3050814ccfb2af274ef485f8a584f2356e",
+      "reference_config": "reproduction/e2espot/reference_configs/tennis_rny002gsm_gru_rgb.json",
+      "reference_sha256": "a858940f44ec5263b1af320f0f6454f113b818e229f77a31916f0bbdc6027e1e",
+      "changes": {
+        "clip_len": 250
+      },
+      "paper_postprocessing_delta1": "none",
+      "verification_required": [
+        "model_parity",
+        "dataset_alignment",
+        "metric_parity",
+        "repeatability"
+      ],
+      "unresolved": [],
+      "canonical_config": "opensportslib/configs/localization/e2espot/tennis_length_250.yaml",
+      "config_sha256": "7cb3f869a6200c8c9bf2e653e4703b11b35bbe463347437add6875af8a6dcfdd"
+    },
+    {
+      "experiment": "tennis_length_500",
+      "paper_table": "3a",
+      "recipe_scope": "paper-reconstructed-config",
+      "base_config": "opensportslib/configs/localization/e2espot/tennis_small_rgb.yaml",
+      "base_sha256": "e61f8c064ee7a8efee181cc6b5c3fc3050814ccfb2af274ef485f8a584f2356e",
+      "reference_config": "reproduction/e2espot/reference_configs/tennis_rny002gsm_gru_rgb.json",
+      "reference_sha256": "a858940f44ec5263b1af320f0f6454f113b818e229f77a31916f0bbdc6027e1e",
+      "changes": {
+        "clip_len": 500
+      },
+      "paper_postprocessing_delta1": "none",
+      "verification_required": [
+        "model_parity",
+        "dataset_alignment",
+        "metric_parity",
+        "repeatability"
+      ],
+      "unresolved": [],
+      "canonical_config": "opensportslib/configs/localization/e2espot/tennis_length_500.yaml",
+      "config_sha256": "2ca5a82894f77f5305782225ef3934259ad0c774b0926ce55d1bf3a8134da5f1"
+    },
+    {
+      "experiment": "tennis_no_gru",
+      "paper_table": "3b",
+      "recipe_scope": "paper-reconstructed-config",
+      "base_config": "opensportslib/configs/localization/e2espot/tennis_small_rgb.yaml",
+      "base_sha256": "e61f8c064ee7a8efee181cc6b5c3fc3050814ccfb2af274ef485f8a584f2356e",
+      "reference_config": "reproduction/e2espot/reference_configs/tennis_rny002gsm_gru_rgb.json",
+      "reference_sha256": "a858940f44ec5263b1af320f0f6454f113b818e229f77a31916f0bbdc6027e1e",
+      "changes": {
+        "temporal_arch": ""
+      },
+      "paper_postprocessing_delta1": "nms_1",
+      "verification_required": [
+        "model_parity",
+        "dataset_alignment",
+        "metric_parity",
+        "repeatability"
+      ],
+      "unresolved": [],
+      "canonical_config": "opensportslib/configs/localization/e2espot/tennis_no_gru.yaml",
+      "config_sha256": "026da2e06e228a481d2da21de0b1e4befa5d7a4a5b1f8c326f0a4975c5fb1153"
+    },
+    {
+      "experiment": "tennis_tsm",
+      "paper_table": "3b",
+      "recipe_scope": "paper-reconstructed-config",
+      "base_config": "opensportslib/configs/localization/e2espot/tennis_small_rgb.yaml",
+      "base_sha256": "e61f8c064ee7a8efee181cc6b5c3fc3050814ccfb2af274ef485f8a584f2356e",
+      "reference_config": "reproduction/e2espot/reference_configs/tennis_rny002gsm_gru_rgb.json",
+      "reference_sha256": "a858940f44ec5263b1af320f0f6454f113b818e229f77a31916f0bbdc6027e1e",
+      "changes": {
+        "feature_arch": "rny002_tsm"
+      },
+      "paper_postprocessing_delta1": "none",
+      "verification_required": [
+        "model_parity",
+        "dataset_alignment",
+        "metric_parity",
+        "repeatability"
+      ],
+      "unresolved": [],
+      "canonical_config": "opensportslib/configs/localization/e2espot/tennis_tsm.yaml",
+      "config_sha256": "b2561b315224344693cf904380ad3c0de3650cb3938a1073366310a1597ff651"
+    },
+    {
+      "experiment": "tennis_no_gsm",
+      "paper_table": "3b",
+      "recipe_scope": "paper-reconstructed-config",
+      "base_config": "opensportslib/configs/localization/e2espot/tennis_small_rgb.yaml",
+      "base_sha256": "e61f8c064ee7a8efee181cc6b5c3fc3050814ccfb2af274ef485f8a584f2356e",
+      "reference_config": "reproduction/e2espot/reference_configs/tennis_rny002gsm_gru_rgb.json",
+      "reference_sha256": "a858940f44ec5263b1af320f0f6454f113b818e229f77a31916f0bbdc6027e1e",
+      "changes": {
+        "feature_arch": "rny002"
+      },
+      "paper_postprocessing_delta1": "nms_1",
+      "verification_required": [
+        "model_parity",
+        "dataset_alignment",
+        "metric_parity",
+        "repeatability"
+      ],
+      "unresolved": [],
+      "canonical_config": "opensportslib/configs/localization/e2espot/tennis_no_gsm.yaml",
+      "config_sha256": "52be24a426d9cbad8d6b53d40609f81a2fda3c4d53ac070336953c26771be5e9"
+    },
+    {
+      "experiment": "tennis_no_gsm_no_gru",
+      "paper_table": "3b",
+      "recipe_scope": "paper-reconstructed-config",
+      "base_config": "opensportslib/configs/localization/e2espot/tennis_small_rgb.yaml",
+      "base_sha256": "e61f8c064ee7a8efee181cc6b5c3fc3050814ccfb2af274ef485f8a584f2356e",
+      "reference_config": "reproduction/e2espot/reference_configs/tennis_rny002gsm_gru_rgb.json",
+      "reference_sha256": "a858940f44ec5263b1af320f0f6454f113b818e229f77a31916f0bbdc6027e1e",
+      "changes": {
+        "feature_arch": "rny002",
+        "temporal_arch": ""
+      },
+      "paper_postprocessing_delta1": "nms_1",
+      "verification_required": [
+        "model_parity",
+        "dataset_alignment",
+        "metric_parity",
+        "repeatability"
+      ],
+      "unresolved": [],
+      "canonical_config": "opensportslib/configs/localization/e2espot/tennis_no_gsm_no_gru.yaml",
+      "config_sha256": "464f004b99fca13ca3ad28207b153d4b3e0f3079e0262e4761db29f8f905d20c"
+    },
+    {
+      "experiment": "tennis_resolution_112",
+      "paper_table": "3c",
+      "recipe_scope": "paper-reconstructed-config",
+      "base_config": "opensportslib/configs/localization/e2espot/tennis_small_rgb.yaml",
+      "base_sha256": "e61f8c064ee7a8efee181cc6b5c3fc3050814ccfb2af274ef485f8a584f2356e",
+      "reference_config": "reproduction/e2espot/reference_configs/tennis_rny002gsm_gru_rgb.json",
+      "reference_sha256": "a858940f44ec5263b1af320f0f6454f113b818e229f77a31916f0bbdc6027e1e",
+      "changes": {
+        "resize_height": 112,
+        "crop_dim": 112
+      },
+      "paper_postprocessing_delta1": "nms_1",
+      "verification_required": [
+        "model_parity",
+        "dataset_alignment",
+        "metric_parity",
+        "repeatability"
+      ],
+      "unresolved": [],
+      "canonical_config": "opensportslib/configs/localization/e2espot/tennis_resolution_112.yaml",
+      "config_sha256": "7fc142c2fb1df805becece4908a09ad88064a9ee02f03046ddc0b54658d53702"
+    },
+    {
+      "experiment": "tennis_head_mstcn",
+      "paper_table": "3d",
+      "recipe_scope": "paper-reconstructed-config",
+      "base_config": "opensportslib/configs/localization/e2espot/tennis_small_rgb.yaml",
+      "base_sha256": "e61f8c064ee7a8efee181cc6b5c3fc3050814ccfb2af274ef485f8a584f2356e",
+      "reference_config": "reproduction/e2espot/reference_configs/tennis_rny002gsm_gru_rgb.json",
+      "reference_sha256": "a858940f44ec5263b1af320f0f6454f113b818e229f77a31916f0bbdc6027e1e",
+      "changes": {
+        "temporal_arch": "mstcn"
+      },
+      "paper_postprocessing_delta1": "none",
+      "verification_required": [
+        "model_parity",
+        "dataset_alignment",
+        "metric_parity",
+        "repeatability"
+      ],
+      "unresolved": [],
+      "canonical_config": "opensportslib/configs/localization/e2espot/tennis_head_mstcn.yaml",
+      "config_sha256": "661e961aaba66346884e459975552135a34d98a1025ccd818985c1917e41a281"
+    },
+    {
+      "experiment": "tennis_head_asformer",
+      "paper_table": "3d",
+      "recipe_scope": "paper-reconstructed-config",
+      "base_config": "opensportslib/configs/localization/e2espot/tennis_small_rgb.yaml",
+      "base_sha256": "e61f8c064ee7a8efee181cc6b5c3fc3050814ccfb2af274ef485f8a584f2356e",
+      "reference_config": "reproduction/e2espot/reference_configs/tennis_rny002gsm_gru_rgb.json",
+      "reference_sha256": "a858940f44ec5263b1af320f0f6454f113b818e229f77a31916f0bbdc6027e1e",
+      "changes": {
+        "temporal_arch": "asformer"
+      },
+      "paper_postprocessing_delta1": "none",
+      "verification_required": [
+        "model_parity",
+        "dataset_alignment",
+        "metric_parity",
+        "repeatability"
+      ],
+      "unresolved": [],
+      "canonical_config": "opensportslib/configs/localization/e2espot/tennis_head_asformer.yaml",
+      "config_sha256": "6b23069b597edf592ee0e34f36e11a1355cae4c86ae0681c29023ecdbe0872c9"
+    },
+    {
+      "experiment": "tennis_head_deeper_gru",
+      "paper_table": "3d",
+      "recipe_scope": "paper-reconstructed-config",
+      "base_config": "opensportslib/configs/localization/e2espot/tennis_small_rgb.yaml",
+      "base_sha256": "e61f8c064ee7a8efee181cc6b5c3fc3050814ccfb2af274ef485f8a584f2356e",
+      "reference_config": "reproduction/e2espot/reference_configs/tennis_rny002gsm_gru_rgb.json",
+      "reference_sha256": "a858940f44ec5263b1af320f0f6454f113b818e229f77a31916f0bbdc6027e1e",
+      "changes": {
+        "temporal_arch": "deeper_gru"
+      },
+      "paper_postprocessing_delta1": "none",
+      "verification_required": [
+        "model_parity",
+        "dataset_alignment",
+        "metric_parity",
+        "repeatability"
+      ],
+      "unresolved": [],
+      "canonical_config": "opensportslib/configs/localization/e2espot/tennis_head_deeper_gru.yaml",
+      "config_sha256": "4dbf6da45a05e08d809bca463fb21be43109abd89e4329a957dcaf606e00a540"
+    },
+    {
+      "experiment": "tennis_head_multiscale_gru",
+      "paper_table": "3d",
+      "recipe_scope": "paper-reconstructed-head",
+      "base_config": "opensportslib/configs/localization/e2espot/tennis_small_rgb.yaml",
+      "base_sha256": "e61f8c064ee7a8efee181cc6b5c3fc3050814ccfb2af274ef485f8a584f2356e",
+      "reference_config": "reproduction/e2espot/reference_configs/tennis_rny002gsm_gru_rgb.json",
+      "reference_sha256": "a858940f44ec5263b1af320f0f6454f113b818e229f77a31916f0bbdc6027e1e",
+      "changes": {
+        "temporal_arch": "gru_star"
+      },
+      "paper_postprocessing_delta1": "none",
+      "verification_required": [
+        "model_parity",
+        "dataset_alignment",
+        "metric_parity",
+        "repeatability"
+      ],
+      "unresolved": [
+        "GRU* is absent from the pinned author code. Feature-width projections, bidirectionality, hidden width and output dropout follow the released GRU conventions; these choices are not all specified in supplement A.2."
+      ],
+      "canonical_config": "opensportslib/configs/localization/e2espot/tennis_head_multiscale_gru.yaml",
+      "config_sha256": "cf8aceb57ba853178eaf87359cf7f03d7e8e839c23f746ea851b10cd5f8d17b2"
+    },
+    {
+      "experiment": "fs_comp_length_8",
+      "paper_table": "3a",
+      "recipe_scope": "paper-reconstructed-config",
+      "base_config": "opensportslib/configs/localization/e2espot/fs_comp_small_rgb.yaml",
+      "base_sha256": "35375c1eb1b1da1ba5cabe29d54924ae7d0748c106a2d4c2daf099883574f383",
+      "reference_config": "reproduction/e2espot/reference_configs/fs_comp_rny002gsm_gru_rgb.json",
+      "reference_sha256": "20b8374bd42fbc68793de9c2cca7430ed5d8459349958aedca31a8ec1cee4da2",
+      "changes": {
+        "clip_len": 8
+      },
+      "paper_postprocessing_delta1": "nms_1",
+      "verification_required": [
+        "model_parity",
+        "dataset_alignment",
+        "metric_parity",
+        "repeatability"
+      ],
+      "unresolved": [],
+      "canonical_config": "opensportslib/configs/localization/e2espot/fs_comp_length_8.yaml",
+      "config_sha256": "fa129fa123ea0f93ae2a551f96188cdbcc2829bb182e86ef66927a2f12c8ad2e"
+    },
+    {
+      "experiment": "fs_comp_length_16",
+      "paper_table": "3a",
+      "recipe_scope": "paper-reconstructed-config",
+      "base_config": "opensportslib/configs/localization/e2espot/fs_comp_small_rgb.yaml",
+      "base_sha256": "35375c1eb1b1da1ba5cabe29d54924ae7d0748c106a2d4c2daf099883574f383",
+      "reference_config": "reproduction/e2espot/reference_configs/fs_comp_rny002gsm_gru_rgb.json",
+      "reference_sha256": "20b8374bd42fbc68793de9c2cca7430ed5d8459349958aedca31a8ec1cee4da2",
+      "changes": {
+        "clip_len": 16
+      },
+      "paper_postprocessing_delta1": "nms_1",
+      "verification_required": [
+        "model_parity",
+        "dataset_alignment",
+        "metric_parity",
+        "repeatability"
+      ],
+      "unresolved": [],
+      "canonical_config": "opensportslib/configs/localization/e2espot/fs_comp_length_16.yaml",
+      "config_sha256": "f8daf393ebf08325809c06db3124265d9b0ecac1d6ae7d1659902a016acdbb02"
+    },
+    {
+      "experiment": "fs_comp_length_25",
+      "paper_table": "3a",
+      "recipe_scope": "paper-reconstructed-config",
+      "base_config": "opensportslib/configs/localization/e2espot/fs_comp_small_rgb.yaml",
+      "base_sha256": "35375c1eb1b1da1ba5cabe29d54924ae7d0748c106a2d4c2daf099883574f383",
+      "reference_config": "reproduction/e2espot/reference_configs/fs_comp_rny002gsm_gru_rgb.json",
+      "reference_sha256": "20b8374bd42fbc68793de9c2cca7430ed5d8459349958aedca31a8ec1cee4da2",
+      "changes": {
+        "clip_len": 25
+      },
+      "paper_postprocessing_delta1": "nms_1",
+      "verification_required": [
+        "model_parity",
+        "dataset_alignment",
+        "metric_parity",
+        "repeatability"
+      ],
+      "unresolved": [],
+      "canonical_config": "opensportslib/configs/localization/e2espot/fs_comp_length_25.yaml",
+      "config_sha256": "dfa78a5b2ba370ecf8bf63bab1dea937847bd11899564d99b0e7634faa98c56e"
+    },
+    {
+      "experiment": "fs_comp_length_50",
+      "paper_table": "3a",
+      "recipe_scope": "paper-reconstructed-config",
+      "base_config": "opensportslib/configs/localization/e2espot/fs_comp_small_rgb.yaml",
+      "base_sha256": "35375c1eb1b1da1ba5cabe29d54924ae7d0748c106a2d4c2daf099883574f383",
+      "reference_config": "reproduction/e2espot/reference_configs/fs_comp_rny002gsm_gru_rgb.json",
+      "reference_sha256": "20b8374bd42fbc68793de9c2cca7430ed5d8459349958aedca31a8ec1cee4da2",
+      "changes": {
+        "clip_len": 50
+      },
+      "paper_postprocessing_delta1": "nms_1",
+      "verification_required": [
+        "model_parity",
+        "dataset_alignment",
+        "metric_parity",
+        "repeatability"
+      ],
+      "unresolved": [],
+      "canonical_config": "opensportslib/configs/localization/e2espot/fs_comp_length_50.yaml",
+      "config_sha256": "68e848569b71097bd1d21abcf55b56fff2aacf278737841c38bf26842f00ed17"
+    },
+    {
+      "experiment": "fs_comp_length_250",
+      "paper_table": "3a",
+      "recipe_scope": "paper-reconstructed-config",
+      "base_config": "opensportslib/configs/localization/e2espot/fs_comp_small_rgb.yaml",
+      "base_sha256": "35375c1eb1b1da1ba5cabe29d54924ae7d0748c106a2d4c2daf099883574f383",
+      "reference_config": "reproduction/e2espot/reference_configs/fs_comp_rny002gsm_gru_rgb.json",
+      "reference_sha256": "20b8374bd42fbc68793de9c2cca7430ed5d8459349958aedca31a8ec1cee4da2",
+      "changes": {
+        "clip_len": 250
+      },
+      "paper_postprocessing_delta1": "nms_1",
+      "verification_required": [
+        "model_parity",
+        "dataset_alignment",
+        "metric_parity",
+        "repeatability"
+      ],
+      "unresolved": [],
+      "canonical_config": "opensportslib/configs/localization/e2espot/fs_comp_length_250.yaml",
+      "config_sha256": "a3941e07d7bba53eacb9fde664a5014ff95eb4692e00ffd0d4cbadc2e9c6f844"
+    },
+    {
+      "experiment": "fs_comp_length_500",
+      "paper_table": "3a",
+      "recipe_scope": "paper-reconstructed-config",
+      "base_config": "opensportslib/configs/localization/e2espot/fs_comp_small_rgb.yaml",
+      "base_sha256": "35375c1eb1b1da1ba5cabe29d54924ae7d0748c106a2d4c2daf099883574f383",
+      "reference_config": "reproduction/e2espot/reference_configs/fs_comp_rny002gsm_gru_rgb.json",
+      "reference_sha256": "20b8374bd42fbc68793de9c2cca7430ed5d8459349958aedca31a8ec1cee4da2",
+      "changes": {
+        "clip_len": 500
+      },
+      "paper_postprocessing_delta1": "nms_1",
+      "verification_required": [
+        "model_parity",
+        "dataset_alignment",
+        "metric_parity",
+        "repeatability"
+      ],
+      "unresolved": [],
+      "canonical_config": "opensportslib/configs/localization/e2espot/fs_comp_length_500.yaml",
+      "config_sha256": "c175141b8b4c544560029049fa8489782eeb5fbc3e664317525e9161bd481f31"
+    },
+    {
+      "experiment": "fs_comp_no_gru",
+      "paper_table": "3b",
+      "recipe_scope": "paper-reconstructed-config",
+      "base_config": "opensportslib/configs/localization/e2espot/fs_comp_small_rgb.yaml",
+      "base_sha256": "35375c1eb1b1da1ba5cabe29d54924ae7d0748c106a2d4c2daf099883574f383",
+      "reference_config": "reproduction/e2espot/reference_configs/fs_comp_rny002gsm_gru_rgb.json",
+      "reference_sha256": "20b8374bd42fbc68793de9c2cca7430ed5d8459349958aedca31a8ec1cee4da2",
+      "changes": {
+        "temporal_arch": ""
+      },
+      "paper_postprocessing_delta1": "nms_1",
+      "verification_required": [
+        "model_parity",
+        "dataset_alignment",
+        "metric_parity",
+        "repeatability"
+      ],
+      "unresolved": [],
+      "canonical_config": "opensportslib/configs/localization/e2espot/fs_comp_no_gru.yaml",
+      "config_sha256": "b4db303e8c44b4bf5f79c8f6f4f6657be933b6c3e56e63df4001e109e3f71702"
+    },
+    {
+      "experiment": "fs_comp_tsm",
+      "paper_table": "3b",
+      "recipe_scope": "paper-reconstructed-config",
+      "base_config": "opensportslib/configs/localization/e2espot/fs_comp_small_rgb.yaml",
+      "base_sha256": "35375c1eb1b1da1ba5cabe29d54924ae7d0748c106a2d4c2daf099883574f383",
+      "reference_config": "reproduction/e2espot/reference_configs/fs_comp_rny002gsm_gru_rgb.json",
+      "reference_sha256": "20b8374bd42fbc68793de9c2cca7430ed5d8459349958aedca31a8ec1cee4da2",
+      "changes": {
+        "feature_arch": "rny002_tsm"
+      },
+      "paper_postprocessing_delta1": "nms_1",
+      "verification_required": [
+        "model_parity",
+        "dataset_alignment",
+        "metric_parity",
+        "repeatability"
+      ],
+      "unresolved": [],
+      "canonical_config": "opensportslib/configs/localization/e2espot/fs_comp_tsm.yaml",
+      "config_sha256": "528de2be246187b28ec8e7356967bffc5b0929839bab0372957527bf286cb6d6"
+    },
+    {
+      "experiment": "fs_comp_no_gsm",
+      "paper_table": "3b",
+      "recipe_scope": "paper-reconstructed-config",
+      "base_config": "opensportslib/configs/localization/e2espot/fs_comp_small_rgb.yaml",
+      "base_sha256": "35375c1eb1b1da1ba5cabe29d54924ae7d0748c106a2d4c2daf099883574f383",
+      "reference_config": "reproduction/e2espot/reference_configs/fs_comp_rny002gsm_gru_rgb.json",
+      "reference_sha256": "20b8374bd42fbc68793de9c2cca7430ed5d8459349958aedca31a8ec1cee4da2",
+      "changes": {
+        "feature_arch": "rny002"
+      },
+      "paper_postprocessing_delta1": "nms_1",
+      "verification_required": [
+        "model_parity",
+        "dataset_alignment",
+        "metric_parity",
+        "repeatability"
+      ],
+      "unresolved": [],
+      "canonical_config": "opensportslib/configs/localization/e2espot/fs_comp_no_gsm.yaml",
+      "config_sha256": "403d17aab0a5e5a79dd5708126059dedf901477435d97d8165707cdd1c687a85"
+    },
+    {
+      "experiment": "fs_comp_no_gsm_no_gru",
+      "paper_table": "3b",
+      "recipe_scope": "paper-reconstructed-config",
+      "base_config": "opensportslib/configs/localization/e2espot/fs_comp_small_rgb.yaml",
+      "base_sha256": "35375c1eb1b1da1ba5cabe29d54924ae7d0748c106a2d4c2daf099883574f383",
+      "reference_config": "reproduction/e2espot/reference_configs/fs_comp_rny002gsm_gru_rgb.json",
+      "reference_sha256": "20b8374bd42fbc68793de9c2cca7430ed5d8459349958aedca31a8ec1cee4da2",
+      "changes": {
+        "feature_arch": "rny002",
+        "temporal_arch": ""
+      },
+      "paper_postprocessing_delta1": "nms_1",
+      "verification_required": [
+        "model_parity",
+        "dataset_alignment",
+        "metric_parity",
+        "repeatability"
+      ],
+      "unresolved": [],
+      "canonical_config": "opensportslib/configs/localization/e2espot/fs_comp_no_gsm_no_gru.yaml",
+      "config_sha256": "4dfcfd02e4bce250d161c9709242b06dd85a5c65473baf211d1f48c65cf27cf0"
+    },
+    {
+      "experiment": "fs_comp_resolution_112",
+      "paper_table": "3c",
+      "recipe_scope": "paper-reconstructed-config",
+      "base_config": "opensportslib/configs/localization/e2espot/fs_comp_small_rgb.yaml",
+      "base_sha256": "35375c1eb1b1da1ba5cabe29d54924ae7d0748c106a2d4c2daf099883574f383",
+      "reference_config": "reproduction/e2espot/reference_configs/fs_comp_rny002gsm_gru_rgb.json",
+      "reference_sha256": "20b8374bd42fbc68793de9c2cca7430ed5d8459349958aedca31a8ec1cee4da2",
+      "changes": {
+        "resize_height": 112,
+        "crop_dim": 112
+      },
+      "paper_postprocessing_delta1": "nms_1",
+      "verification_required": [
+        "model_parity",
+        "dataset_alignment",
+        "metric_parity",
+        "repeatability"
+      ],
+      "unresolved": [],
+      "canonical_config": "opensportslib/configs/localization/e2espot/fs_comp_resolution_112.yaml",
+      "config_sha256": "3ac3cac02bd7f90369ae0b66fc42aaf7a5d93112d8f7d511f0909f7444e089a2"
+    },
+    {
+      "experiment": "fs_comp_head_mstcn",
+      "paper_table": "3d",
+      "recipe_scope": "paper-reconstructed-config",
+      "base_config": "opensportslib/configs/localization/e2espot/fs_comp_small_rgb.yaml",
+      "base_sha256": "35375c1eb1b1da1ba5cabe29d54924ae7d0748c106a2d4c2daf099883574f383",
+      "reference_config": "reproduction/e2espot/reference_configs/fs_comp_rny002gsm_gru_rgb.json",
+      "reference_sha256": "20b8374bd42fbc68793de9c2cca7430ed5d8459349958aedca31a8ec1cee4da2",
+      "changes": {
+        "temporal_arch": "mstcn"
+      },
+      "paper_postprocessing_delta1": "nms_1",
+      "verification_required": [
+        "model_parity",
+        "dataset_alignment",
+        "metric_parity",
+        "repeatability"
+      ],
+      "unresolved": [],
+      "canonical_config": "opensportslib/configs/localization/e2espot/fs_comp_head_mstcn.yaml",
+      "config_sha256": "2054a60b6f005bef713c8d1085ae1257e866206acb89d3c3a88311a0ec3ba16a"
+    },
+    {
+      "experiment": "fs_comp_head_asformer",
+      "paper_table": "3d",
+      "recipe_scope": "paper-reconstructed-config",
+      "base_config": "opensportslib/configs/localization/e2espot/fs_comp_small_rgb.yaml",
+      "base_sha256": "35375c1eb1b1da1ba5cabe29d54924ae7d0748c106a2d4c2daf099883574f383",
+      "reference_config": "reproduction/e2espot/reference_configs/fs_comp_rny002gsm_gru_rgb.json",
+      "reference_sha256": "20b8374bd42fbc68793de9c2cca7430ed5d8459349958aedca31a8ec1cee4da2",
+      "changes": {
+        "temporal_arch": "asformer"
+      },
+      "paper_postprocessing_delta1": "nms_1",
+      "verification_required": [
+        "model_parity",
+        "dataset_alignment",
+        "metric_parity",
+        "repeatability"
+      ],
+      "unresolved": [],
+      "canonical_config": "opensportslib/configs/localization/e2espot/fs_comp_head_asformer.yaml",
+      "config_sha256": "d0decb370833f4f45197e9cf3ef13318c9b8d5e5ef7bf65e4e479c9a0ee09ee1"
+    },
+    {
+      "experiment": "fs_comp_head_deeper_gru",
+      "paper_table": "3d",
+      "recipe_scope": "paper-reconstructed-config",
+      "base_config": "opensportslib/configs/localization/e2espot/fs_comp_small_rgb.yaml",
+      "base_sha256": "35375c1eb1b1da1ba5cabe29d54924ae7d0748c106a2d4c2daf099883574f383",
+      "reference_config": "reproduction/e2espot/reference_configs/fs_comp_rny002gsm_gru_rgb.json",
+      "reference_sha256": "20b8374bd42fbc68793de9c2cca7430ed5d8459349958aedca31a8ec1cee4da2",
+      "changes": {
+        "temporal_arch": "deeper_gru"
+      },
+      "paper_postprocessing_delta1": "nms_1",
+      "verification_required": [
+        "model_parity",
+        "dataset_alignment",
+        "metric_parity",
+        "repeatability"
+      ],
+      "unresolved": [],
+      "canonical_config": "opensportslib/configs/localization/e2espot/fs_comp_head_deeper_gru.yaml",
+      "config_sha256": "f1da0bd7d9723145d125d0f3ead103c79196b8e330396d617f844209cabfe118"
+    },
+    {
+      "experiment": "fs_comp_head_multiscale_gru",
+      "paper_table": "3d",
+      "recipe_scope": "paper-reconstructed-head",
+      "base_config": "opensportslib/configs/localization/e2espot/fs_comp_small_rgb.yaml",
+      "base_sha256": "35375c1eb1b1da1ba5cabe29d54924ae7d0748c106a2d4c2daf099883574f383",
+      "reference_config": "reproduction/e2espot/reference_configs/fs_comp_rny002gsm_gru_rgb.json",
+      "reference_sha256": "20b8374bd42fbc68793de9c2cca7430ed5d8459349958aedca31a8ec1cee4da2",
+      "changes": {
+        "temporal_arch": "gru_star"
+      },
+      "paper_postprocessing_delta1": "nms_1",
+      "verification_required": [
+        "model_parity",
+        "dataset_alignment",
+        "metric_parity",
+        "repeatability"
+      ],
+      "unresolved": [
+        "GRU* is absent from the pinned author code. Feature-width projections, bidirectionality, hidden width and output dropout follow the released GRU conventions; these choices are not all specified in supplement A.2."
+      ],
+      "canonical_config": "opensportslib/configs/localization/e2espot/fs_comp_head_multiscale_gru.yaml",
+      "config_sha256": "3f9b4fec0da36830a9ef854278ed4b597187386a7ef1de207079f8cf9543c1c7"
+    },
+    {
+      "experiment": "fs_perf_length_8",
+      "paper_table": "3a",
+      "recipe_scope": "paper-reconstructed-config",
+      "base_config": "opensportslib/configs/localization/e2espot/fs_perf_small_rgb.yaml",
+      "base_sha256": "dc6c3ae60cf2fee3f09fa2e914299a25183246ef9f4a9e845f84e58724869e4d",
+      "reference_config": "reproduction/e2espot/reference_configs/fs_perf_rny002gsm_gru_rgb.json",
+      "reference_sha256": "2d36feadb0fbcda1b5a0b37776bf96a6159b981f55029b50c3bea34ece60bc21",
+      "changes": {
+        "clip_len": 8
+      },
+      "paper_postprocessing_delta1": "nms_1",
+      "verification_required": [
+        "model_parity",
+        "dataset_alignment",
+        "metric_parity",
+        "repeatability"
+      ],
+      "unresolved": [],
+      "canonical_config": "opensportslib/configs/localization/e2espot/fs_perf_length_8.yaml",
+      "config_sha256": "508b9abb29de45dab0531850bae206e686c8309acee9007141572d6703b96114"
+    },
+    {
+      "experiment": "fs_perf_length_16",
+      "paper_table": "3a",
+      "recipe_scope": "paper-reconstructed-config",
+      "base_config": "opensportslib/configs/localization/e2espot/fs_perf_small_rgb.yaml",
+      "base_sha256": "dc6c3ae60cf2fee3f09fa2e914299a25183246ef9f4a9e845f84e58724869e4d",
+      "reference_config": "reproduction/e2espot/reference_configs/fs_perf_rny002gsm_gru_rgb.json",
+      "reference_sha256": "2d36feadb0fbcda1b5a0b37776bf96a6159b981f55029b50c3bea34ece60bc21",
+      "changes": {
+        "clip_len": 16
+      },
+      "paper_postprocessing_delta1": "nms_1",
+      "verification_required": [
+        "model_parity",
+        "dataset_alignment",
+        "metric_parity",
+        "repeatability"
+      ],
+      "unresolved": [],
+      "canonical_config": "opensportslib/configs/localization/e2espot/fs_perf_length_16.yaml",
+      "config_sha256": "d6fa0fbcc0c565e020fff9bb06f0358d34ae7cac857099b2826bbbd6a232d9ee"
+    },
+    {
+      "experiment": "fs_perf_length_25",
+      "paper_table": "3a",
+      "recipe_scope": "paper-reconstructed-config",
+      "base_config": "opensportslib/configs/localization/e2espot/fs_perf_small_rgb.yaml",
+      "base_sha256": "dc6c3ae60cf2fee3f09fa2e914299a25183246ef9f4a9e845f84e58724869e4d",
+      "reference_config": "reproduction/e2espot/reference_configs/fs_perf_rny002gsm_gru_rgb.json",
+      "reference_sha256": "2d36feadb0fbcda1b5a0b37776bf96a6159b981f55029b50c3bea34ece60bc21",
+      "changes": {
+        "clip_len": 25
+      },
+      "paper_postprocessing_delta1": "nms_1",
+      "verification_required": [
+        "model_parity",
+        "dataset_alignment",
+        "metric_parity",
+        "repeatability"
+      ],
+      "unresolved": [],
+      "canonical_config": "opensportslib/configs/localization/e2espot/fs_perf_length_25.yaml",
+      "config_sha256": "194931bffdb3dce988cee1568ab0a52711e5662f7558a81ab45712f52ec6b4ea"
+    },
+    {
+      "experiment": "fs_perf_length_50",
+      "paper_table": "3a",
+      "recipe_scope": "paper-reconstructed-config",
+      "base_config": "opensportslib/configs/localization/e2espot/fs_perf_small_rgb.yaml",
+      "base_sha256": "dc6c3ae60cf2fee3f09fa2e914299a25183246ef9f4a9e845f84e58724869e4d",
+      "reference_config": "reproduction/e2espot/reference_configs/fs_perf_rny002gsm_gru_rgb.json",
+      "reference_sha256": "2d36feadb0fbcda1b5a0b37776bf96a6159b981f55029b50c3bea34ece60bc21",
+      "changes": {
+        "clip_len": 50
+      },
+      "paper_postprocessing_delta1": "nms_1",
+      "verification_required": [
+        "model_parity",
+        "dataset_alignment",
+        "metric_parity",
+        "repeatability"
+      ],
+      "unresolved": [],
+      "canonical_config": "opensportslib/configs/localization/e2espot/fs_perf_length_50.yaml",
+      "config_sha256": "d110a0475498d62c6a7d7fdaee25ff4309ccb2276c09bd423ee6038a6d7c728d"
+    },
+    {
+      "experiment": "fs_perf_length_250",
+      "paper_table": "3a",
+      "recipe_scope": "paper-reconstructed-config",
+      "base_config": "opensportslib/configs/localization/e2espot/fs_perf_small_rgb.yaml",
+      "base_sha256": "dc6c3ae60cf2fee3f09fa2e914299a25183246ef9f4a9e845f84e58724869e4d",
+      "reference_config": "reproduction/e2espot/reference_configs/fs_perf_rny002gsm_gru_rgb.json",
+      "reference_sha256": "2d36feadb0fbcda1b5a0b37776bf96a6159b981f55029b50c3bea34ece60bc21",
+      "changes": {
+        "clip_len": 250
+      },
+      "paper_postprocessing_delta1": "nms_1",
+      "verification_required": [
+        "model_parity",
+        "dataset_alignment",
+        "metric_parity",
+        "repeatability"
+      ],
+      "unresolved": [],
+      "canonical_config": "opensportslib/configs/localization/e2espot/fs_perf_length_250.yaml",
+      "config_sha256": "142ee3d3b83439c850cf6ba23a447876b3762172707327ec3d7039c579ae80a7"
+    },
+    {
+      "experiment": "fs_perf_length_500",
+      "paper_table": "3a",
+      "recipe_scope": "paper-reconstructed-config",
+      "base_config": "opensportslib/configs/localization/e2espot/fs_perf_small_rgb.yaml",
+      "base_sha256": "dc6c3ae60cf2fee3f09fa2e914299a25183246ef9f4a9e845f84e58724869e4d",
+      "reference_config": "reproduction/e2espot/reference_configs/fs_perf_rny002gsm_gru_rgb.json",
+      "reference_sha256": "2d36feadb0fbcda1b5a0b37776bf96a6159b981f55029b50c3bea34ece60bc21",
+      "changes": {
+        "clip_len": 500
+      },
+      "paper_postprocessing_delta1": "nms_1",
+      "verification_required": [
+        "model_parity",
+        "dataset_alignment",
+        "metric_parity",
+        "repeatability"
+      ],
+      "unresolved": [],
+      "canonical_config": "opensportslib/configs/localization/e2espot/fs_perf_length_500.yaml",
+      "config_sha256": "443d85078a943f022f5412da5bd42662b1d21d3a007c7469593b4cfb632ef8bb"
+    },
+    {
+      "experiment": "fs_perf_no_gru",
+      "paper_table": "3b",
+      "recipe_scope": "paper-reconstructed-config",
+      "base_config": "opensportslib/configs/localization/e2espot/fs_perf_small_rgb.yaml",
+      "base_sha256": "dc6c3ae60cf2fee3f09fa2e914299a25183246ef9f4a9e845f84e58724869e4d",
+      "reference_config": "reproduction/e2espot/reference_configs/fs_perf_rny002gsm_gru_rgb.json",
+      "reference_sha256": "2d36feadb0fbcda1b5a0b37776bf96a6159b981f55029b50c3bea34ece60bc21",
+      "changes": {
+        "temporal_arch": ""
+      },
+      "paper_postprocessing_delta1": "nms_1",
+      "verification_required": [
+        "model_parity",
+        "dataset_alignment",
+        "metric_parity",
+        "repeatability"
+      ],
+      "unresolved": [],
+      "canonical_config": "opensportslib/configs/localization/e2espot/fs_perf_no_gru.yaml",
+      "config_sha256": "296dcc9a3c0806caf258d9c21ba788c9b1eff6f6d4b949583664d7eed33003fa"
+    },
+    {
+      "experiment": "fs_perf_tsm",
+      "paper_table": "3b",
+      "recipe_scope": "paper-reconstructed-config",
+      "base_config": "opensportslib/configs/localization/e2espot/fs_perf_small_rgb.yaml",
+      "base_sha256": "dc6c3ae60cf2fee3f09fa2e914299a25183246ef9f4a9e845f84e58724869e4d",
+      "reference_config": "reproduction/e2espot/reference_configs/fs_perf_rny002gsm_gru_rgb.json",
+      "reference_sha256": "2d36feadb0fbcda1b5a0b37776bf96a6159b981f55029b50c3bea34ece60bc21",
+      "changes": {
+        "feature_arch": "rny002_tsm"
+      },
+      "paper_postprocessing_delta1": "nms_1",
+      "verification_required": [
+        "model_parity",
+        "dataset_alignment",
+        "metric_parity",
+        "repeatability"
+      ],
+      "unresolved": [],
+      "canonical_config": "opensportslib/configs/localization/e2espot/fs_perf_tsm.yaml",
+      "config_sha256": "0b3bbb5c59b2870e61b0edce7e675c1d651a3975b43fc3fe63bee40684fc3f8e"
+    },
+    {
+      "experiment": "fs_perf_no_gsm",
+      "paper_table": "3b",
+      "recipe_scope": "paper-reconstructed-config",
+      "base_config": "opensportslib/configs/localization/e2espot/fs_perf_small_rgb.yaml",
+      "base_sha256": "dc6c3ae60cf2fee3f09fa2e914299a25183246ef9f4a9e845f84e58724869e4d",
+      "reference_config": "reproduction/e2espot/reference_configs/fs_perf_rny002gsm_gru_rgb.json",
+      "reference_sha256": "2d36feadb0fbcda1b5a0b37776bf96a6159b981f55029b50c3bea34ece60bc21",
+      "changes": {
+        "feature_arch": "rny002"
+      },
+      "paper_postprocessing_delta1": "nms_1",
+      "verification_required": [
+        "model_parity",
+        "dataset_alignment",
+        "metric_parity",
+        "repeatability"
+      ],
+      "unresolved": [],
+      "canonical_config": "opensportslib/configs/localization/e2espot/fs_perf_no_gsm.yaml",
+      "config_sha256": "9ce033d1d606c9abd128dd74c7854aaa97b71f93670e46d092e39873ba313df2"
+    },
+    {
+      "experiment": "fs_perf_no_gsm_no_gru",
+      "paper_table": "3b",
+      "recipe_scope": "paper-reconstructed-config",
+      "base_config": "opensportslib/configs/localization/e2espot/fs_perf_small_rgb.yaml",
+      "base_sha256": "dc6c3ae60cf2fee3f09fa2e914299a25183246ef9f4a9e845f84e58724869e4d",
+      "reference_config": "reproduction/e2espot/reference_configs/fs_perf_rny002gsm_gru_rgb.json",
+      "reference_sha256": "2d36feadb0fbcda1b5a0b37776bf96a6159b981f55029b50c3bea34ece60bc21",
+      "changes": {
+        "feature_arch": "rny002",
+        "temporal_arch": ""
+      },
+      "paper_postprocessing_delta1": "nms_1",
+      "verification_required": [
+        "model_parity",
+        "dataset_alignment",
+        "metric_parity",
+        "repeatability"
+      ],
+      "unresolved": [],
+      "canonical_config": "opensportslib/configs/localization/e2espot/fs_perf_no_gsm_no_gru.yaml",
+      "config_sha256": "ec17df3c318a6263cce6147ca6d1cc509b90ffd1ecd1caf2a1c5f90fbaabe38c"
+    },
+    {
+      "experiment": "fs_perf_resolution_112",
+      "paper_table": "3c",
+      "recipe_scope": "paper-reconstructed-config",
+      "base_config": "opensportslib/configs/localization/e2espot/fs_perf_small_rgb.yaml",
+      "base_sha256": "dc6c3ae60cf2fee3f09fa2e914299a25183246ef9f4a9e845f84e58724869e4d",
+      "reference_config": "reproduction/e2espot/reference_configs/fs_perf_rny002gsm_gru_rgb.json",
+      "reference_sha256": "2d36feadb0fbcda1b5a0b37776bf96a6159b981f55029b50c3bea34ece60bc21",
+      "changes": {
+        "resize_height": 112,
+        "crop_dim": 112
+      },
+      "paper_postprocessing_delta1": "nms_1",
+      "verification_required": [
+        "model_parity",
+        "dataset_alignment",
+        "metric_parity",
+        "repeatability"
+      ],
+      "unresolved": [],
+      "canonical_config": "opensportslib/configs/localization/e2espot/fs_perf_resolution_112.yaml",
+      "config_sha256": "53472c3ceb9c10526a0c57f6fa826f08f9c1ca268509366318ee72ca79ece55a"
+    },
+    {
+      "experiment": "fs_perf_head_mstcn",
+      "paper_table": "3d",
+      "recipe_scope": "paper-reconstructed-config",
+      "base_config": "opensportslib/configs/localization/e2espot/fs_perf_small_rgb.yaml",
+      "base_sha256": "dc6c3ae60cf2fee3f09fa2e914299a25183246ef9f4a9e845f84e58724869e4d",
+      "reference_config": "reproduction/e2espot/reference_configs/fs_perf_rny002gsm_gru_rgb.json",
+      "reference_sha256": "2d36feadb0fbcda1b5a0b37776bf96a6159b981f55029b50c3bea34ece60bc21",
+      "changes": {
+        "temporal_arch": "mstcn"
+      },
+      "paper_postprocessing_delta1": "nms_1",
+      "verification_required": [
+        "model_parity",
+        "dataset_alignment",
+        "metric_parity",
+        "repeatability"
+      ],
+      "unresolved": [],
+      "canonical_config": "opensportslib/configs/localization/e2espot/fs_perf_head_mstcn.yaml",
+      "config_sha256": "0ec36084cb86ed87e2a41dafeea756d788267a16c5cef7337caf025f658632ba"
+    },
+    {
+      "experiment": "fs_perf_head_asformer",
+      "paper_table": "3d",
+      "recipe_scope": "paper-reconstructed-config",
+      "base_config": "opensportslib/configs/localization/e2espot/fs_perf_small_rgb.yaml",
+      "base_sha256": "dc6c3ae60cf2fee3f09fa2e914299a25183246ef9f4a9e845f84e58724869e4d",
+      "reference_config": "reproduction/e2espot/reference_configs/fs_perf_rny002gsm_gru_rgb.json",
+      "reference_sha256": "2d36feadb0fbcda1b5a0b37776bf96a6159b981f55029b50c3bea34ece60bc21",
+      "changes": {
+        "temporal_arch": "asformer"
+      },
+      "paper_postprocessing_delta1": "nms_1",
+      "verification_required": [
+        "model_parity",
+        "dataset_alignment",
+        "metric_parity",
+        "repeatability"
+      ],
+      "unresolved": [],
+      "canonical_config": "opensportslib/configs/localization/e2espot/fs_perf_head_asformer.yaml",
+      "config_sha256": "efdc9a13d6163d8f18587d16fa39f8d13474d65e76f8403257bf8340f59c6db6"
+    },
+    {
+      "experiment": "fs_perf_head_deeper_gru",
+      "paper_table": "3d",
+      "recipe_scope": "paper-reconstructed-config",
+      "base_config": "opensportslib/configs/localization/e2espot/fs_perf_small_rgb.yaml",
+      "base_sha256": "dc6c3ae60cf2fee3f09fa2e914299a25183246ef9f4a9e845f84e58724869e4d",
+      "reference_config": "reproduction/e2espot/reference_configs/fs_perf_rny002gsm_gru_rgb.json",
+      "reference_sha256": "2d36feadb0fbcda1b5a0b37776bf96a6159b981f55029b50c3bea34ece60bc21",
+      "changes": {
+        "temporal_arch": "deeper_gru"
+      },
+      "paper_postprocessing_delta1": "nms_1",
+      "verification_required": [
+        "model_parity",
+        "dataset_alignment",
+        "metric_parity",
+        "repeatability"
+      ],
+      "unresolved": [],
+      "canonical_config": "opensportslib/configs/localization/e2espot/fs_perf_head_deeper_gru.yaml",
+      "config_sha256": "f16fe1bed92184496f37e82b9e0eefdcb26a3fb06ef0524ce771fcaccedc9eb5"
+    },
+    {
+      "experiment": "fs_perf_head_multiscale_gru",
+      "paper_table": "3d",
+      "recipe_scope": "paper-reconstructed-head",
+      "base_config": "opensportslib/configs/localization/e2espot/fs_perf_small_rgb.yaml",
+      "base_sha256": "dc6c3ae60cf2fee3f09fa2e914299a25183246ef9f4a9e845f84e58724869e4d",
+      "reference_config": "reproduction/e2espot/reference_configs/fs_perf_rny002gsm_gru_rgb.json",
+      "reference_sha256": "2d36feadb0fbcda1b5a0b37776bf96a6159b981f55029b50c3bea34ece60bc21",
+      "changes": {
+        "temporal_arch": "gru_star"
+      },
+      "paper_postprocessing_delta1": "nms_1",
+      "verification_required": [
+        "model_parity",
+        "dataset_alignment",
+        "metric_parity",
+        "repeatability"
+      ],
+      "unresolved": [
+        "GRU* is absent from the pinned author code. Feature-width projections, bidirectionality, hidden width and output dropout follow the released GRU conventions; these choices are not all specified in supplement A.2."
+      ],
+      "canonical_config": "opensportslib/configs/localization/e2espot/fs_perf_head_multiscale_gru.yaml",
+      "config_sha256": "0ae135801c7458bc07619dc83727eda01b45d8ddeba48ee7a8be5c260a9d6bc4"
+    },
+    {
+      "experiment": "finediving_length_8",
+      "paper_table": "3a",
+      "recipe_scope": "paper-reconstructed-config",
+      "base_config": "opensportslib/configs/localization/e2espot/finediving_small_rgb.yaml",
+      "base_sha256": "6b0c0f4334915ec999d67262603a54deda56af2f54edca5feb9e7c95ca2eacca",
+      "reference_config": "reproduction/e2espot/reference_configs/finediving_rny002gsm_gru_rgb.json",
+      "reference_sha256": "ede7411ebf9edb6ce171d278d08d6518f7edf314e3aef83a0f91c92c1572c17c",
+      "changes": {
+        "clip_len": 8
+      },
+      "paper_postprocessing_delta1": "nms_1",
+      "verification_required": [
+        "model_parity",
+        "dataset_alignment",
+        "metric_parity",
+        "repeatability"
+      ],
+      "unresolved": [],
+      "canonical_config": "opensportslib/configs/localization/e2espot/finediving_length_8.yaml",
+      "config_sha256": "613049b7b327064860bebee30c83f98ac286a73355eb4c4d0287411cab456761"
+    },
+    {
+      "experiment": "finediving_length_16",
+      "paper_table": "3a",
+      "recipe_scope": "paper-reconstructed-config",
+      "base_config": "opensportslib/configs/localization/e2espot/finediving_small_rgb.yaml",
+      "base_sha256": "6b0c0f4334915ec999d67262603a54deda56af2f54edca5feb9e7c95ca2eacca",
+      "reference_config": "reproduction/e2espot/reference_configs/finediving_rny002gsm_gru_rgb.json",
+      "reference_sha256": "ede7411ebf9edb6ce171d278d08d6518f7edf314e3aef83a0f91c92c1572c17c",
+      "changes": {
+        "clip_len": 16
+      },
+      "paper_postprocessing_delta1": "nms_1",
+      "verification_required": [
+        "model_parity",
+        "dataset_alignment",
+        "metric_parity",
+        "repeatability"
+      ],
+      "unresolved": [],
+      "canonical_config": "opensportslib/configs/localization/e2espot/finediving_length_16.yaml",
+      "config_sha256": "b9a6c304e55de8b1df387f0586d88e150c432031f49904a68f06e9704b32a576"
+    },
+    {
+      "experiment": "finediving_length_25",
+      "paper_table": "3a",
+      "recipe_scope": "paper-reconstructed-config",
+      "base_config": "opensportslib/configs/localization/e2espot/finediving_small_rgb.yaml",
+      "base_sha256": "6b0c0f4334915ec999d67262603a54deda56af2f54edca5feb9e7c95ca2eacca",
+      "reference_config": "reproduction/e2espot/reference_configs/finediving_rny002gsm_gru_rgb.json",
+      "reference_sha256": "ede7411ebf9edb6ce171d278d08d6518f7edf314e3aef83a0f91c92c1572c17c",
+      "changes": {
+        "clip_len": 25
+      },
+      "paper_postprocessing_delta1": "nms_1",
+      "verification_required": [
+        "model_parity",
+        "dataset_alignment",
+        "metric_parity",
+        "repeatability"
+      ],
+      "unresolved": [],
+      "canonical_config": "opensportslib/configs/localization/e2espot/finediving_length_25.yaml",
+      "config_sha256": "e392538e4398916ed7581ff03acb38e515f1482cc88d3b2d07f40a1a231a1ae8"
+    },
+    {
+      "experiment": "finediving_length_50",
+      "paper_table": "3a",
+      "recipe_scope": "paper-reconstructed-config",
+      "base_config": "opensportslib/configs/localization/e2espot/finediving_small_rgb.yaml",
+      "base_sha256": "6b0c0f4334915ec999d67262603a54deda56af2f54edca5feb9e7c95ca2eacca",
+      "reference_config": "reproduction/e2espot/reference_configs/finediving_rny002gsm_gru_rgb.json",
+      "reference_sha256": "ede7411ebf9edb6ce171d278d08d6518f7edf314e3aef83a0f91c92c1572c17c",
+      "changes": {
+        "clip_len": 50
+      },
+      "paper_postprocessing_delta1": "none",
+      "verification_required": [
+        "model_parity",
+        "dataset_alignment",
+        "metric_parity",
+        "repeatability"
+      ],
+      "unresolved": [],
+      "canonical_config": "opensportslib/configs/localization/e2espot/finediving_length_50.yaml",
+      "config_sha256": "ad6c95d8995155aca6a51cd5bf588b79599d49598ea25a2e15db9c0748d0ef88"
+    },
+    {
+      "experiment": "finediving_length_250",
+      "paper_table": "3a",
+      "recipe_scope": "paper-reconstructed-config",
+      "base_config": "opensportslib/configs/localization/e2espot/finediving_small_rgb.yaml",
+      "base_sha256": "6b0c0f4334915ec999d67262603a54deda56af2f54edca5feb9e7c95ca2eacca",
+      "reference_config": "reproduction/e2espot/reference_configs/finediving_rny002gsm_gru_rgb.json",
+      "reference_sha256": "ede7411ebf9edb6ce171d278d08d6518f7edf314e3aef83a0f91c92c1572c17c",
+      "changes": {
+        "clip_len": 250
+      },
+      "paper_postprocessing_delta1": "none",
+      "verification_required": [
+        "model_parity",
+        "dataset_alignment",
+        "metric_parity",
+        "repeatability"
+      ],
+      "unresolved": [],
+      "canonical_config": "opensportslib/configs/localization/e2espot/finediving_length_250.yaml",
+      "config_sha256": "e68db1d5469ea776fac099b4b9cfd1562a9c845f26b1c5982f411b1adc8b9855"
+    },
+    {
+      "experiment": "finediving_no_gru",
+      "paper_table": "3b",
+      "recipe_scope": "paper-reconstructed-config",
+      "base_config": "opensportslib/configs/localization/e2espot/finediving_small_rgb.yaml",
+      "base_sha256": "6b0c0f4334915ec999d67262603a54deda56af2f54edca5feb9e7c95ca2eacca",
+      "reference_config": "reproduction/e2espot/reference_configs/finediving_rny002gsm_gru_rgb.json",
+      "reference_sha256": "ede7411ebf9edb6ce171d278d08d6518f7edf314e3aef83a0f91c92c1572c17c",
+      "changes": {
+        "temporal_arch": ""
+      },
+      "paper_postprocessing_delta1": "none",
+      "verification_required": [
+        "model_parity",
+        "dataset_alignment",
+        "metric_parity",
+        "repeatability"
+      ],
+      "unresolved": [],
+      "canonical_config": "opensportslib/configs/localization/e2espot/finediving_no_gru.yaml",
+      "config_sha256": "eeb7dbcb0b0202d4c5cec1ffb4526751ceefd43e43d3f34a1cf547cae37e05b8"
+    },
+    {
+      "experiment": "finediving_tsm",
+      "paper_table": "3b",
+      "recipe_scope": "paper-reconstructed-config",
+      "base_config": "opensportslib/configs/localization/e2espot/finediving_small_rgb.yaml",
+      "base_sha256": "6b0c0f4334915ec999d67262603a54deda56af2f54edca5feb9e7c95ca2eacca",
+      "reference_config": "reproduction/e2espot/reference_configs/finediving_rny002gsm_gru_rgb.json",
+      "reference_sha256": "ede7411ebf9edb6ce171d278d08d6518f7edf314e3aef83a0f91c92c1572c17c",
+      "changes": {
+        "feature_arch": "rny002_tsm"
+      },
+      "paper_postprocessing_delta1": "nms_1",
+      "verification_required": [
+        "model_parity",
+        "dataset_alignment",
+        "metric_parity",
+        "repeatability"
+      ],
+      "unresolved": [],
+      "canonical_config": "opensportslib/configs/localization/e2espot/finediving_tsm.yaml",
+      "config_sha256": "d396f68ce767855f1b8da7f08ea2e25bad7cb083afa3edad93659d457923641c"
+    },
+    {
+      "experiment": "finediving_no_gsm",
+      "paper_table": "3b",
+      "recipe_scope": "paper-reconstructed-config",
+      "base_config": "opensportslib/configs/localization/e2espot/finediving_small_rgb.yaml",
+      "base_sha256": "6b0c0f4334915ec999d67262603a54deda56af2f54edca5feb9e7c95ca2eacca",
+      "reference_config": "reproduction/e2espot/reference_configs/finediving_rny002gsm_gru_rgb.json",
+      "reference_sha256": "ede7411ebf9edb6ce171d278d08d6518f7edf314e3aef83a0f91c92c1572c17c",
+      "changes": {
+        "feature_arch": "rny002"
+      },
+      "paper_postprocessing_delta1": "none",
+      "verification_required": [
+        "model_parity",
+        "dataset_alignment",
+        "metric_parity",
+        "repeatability"
+      ],
+      "unresolved": [],
+      "canonical_config": "opensportslib/configs/localization/e2espot/finediving_no_gsm.yaml",
+      "config_sha256": "a41b2cac633df2a680e23964a0eb5525206d0eed651cb40b9b9afe88d77bdb29"
+    },
+    {
+      "experiment": "finediving_no_gsm_no_gru",
+      "paper_table": "3b",
+      "recipe_scope": "paper-reconstructed-config",
+      "base_config": "opensportslib/configs/localization/e2espot/finediving_small_rgb.yaml",
+      "base_sha256": "6b0c0f4334915ec999d67262603a54deda56af2f54edca5feb9e7c95ca2eacca",
+      "reference_config": "reproduction/e2espot/reference_configs/finediving_rny002gsm_gru_rgb.json",
+      "reference_sha256": "ede7411ebf9edb6ce171d278d08d6518f7edf314e3aef83a0f91c92c1572c17c",
+      "changes": {
+        "feature_arch": "rny002",
+        "temporal_arch": ""
+      },
+      "paper_postprocessing_delta1": "nms_1",
+      "verification_required": [
+        "model_parity",
+        "dataset_alignment",
+        "metric_parity",
+        "repeatability"
+      ],
+      "unresolved": [],
+      "canonical_config": "opensportslib/configs/localization/e2espot/finediving_no_gsm_no_gru.yaml",
+      "config_sha256": "b65aa6333510a087409680304906a5b8c95d37ca6a90afa827c817ccf2b90763"
+    },
+    {
+      "experiment": "finediving_resolution_112",
+      "paper_table": "3c",
+      "recipe_scope": "paper-reconstructed-config",
+      "base_config": "opensportslib/configs/localization/e2espot/finediving_small_rgb.yaml",
+      "base_sha256": "6b0c0f4334915ec999d67262603a54deda56af2f54edca5feb9e7c95ca2eacca",
+      "reference_config": "reproduction/e2espot/reference_configs/finediving_rny002gsm_gru_rgb.json",
+      "reference_sha256": "ede7411ebf9edb6ce171d278d08d6518f7edf314e3aef83a0f91c92c1572c17c",
+      "changes": {
+        "resize_height": 112,
+        "crop_dim": 112
+      },
+      "paper_postprocessing_delta1": "nms_1",
+      "verification_required": [
+        "model_parity",
+        "dataset_alignment",
+        "metric_parity",
+        "repeatability"
+      ],
+      "unresolved": [],
+      "canonical_config": "opensportslib/configs/localization/e2espot/finediving_resolution_112.yaml",
+      "config_sha256": "f44773ce7703ceba102335ae753a24029f6a8bdecb0f55fc93381b359a6c6490"
+    },
+    {
+      "experiment": "finediving_head_mstcn",
+      "paper_table": "3d",
+      "recipe_scope": "paper-reconstructed-config",
+      "base_config": "opensportslib/configs/localization/e2espot/finediving_small_rgb.yaml",
+      "base_sha256": "6b0c0f4334915ec999d67262603a54deda56af2f54edca5feb9e7c95ca2eacca",
+      "reference_config": "reproduction/e2espot/reference_configs/finediving_rny002gsm_gru_rgb.json",
+      "reference_sha256": "ede7411ebf9edb6ce171d278d08d6518f7edf314e3aef83a0f91c92c1572c17c",
+      "changes": {
+        "temporal_arch": "mstcn"
+      },
+      "paper_postprocessing_delta1": "none",
+      "verification_required": [
+        "model_parity",
+        "dataset_alignment",
+        "metric_parity",
+        "repeatability"
+      ],
+      "unresolved": [],
+      "canonical_config": "opensportslib/configs/localization/e2espot/finediving_head_mstcn.yaml",
+      "config_sha256": "aa4b3e6ec4a53c28c4051b28a66ab29ead7c41c0b960b7715fde5a480dc8ce3e"
+    },
+    {
+      "experiment": "finediving_head_asformer",
+      "paper_table": "3d",
+      "recipe_scope": "paper-reconstructed-config",
+      "base_config": "opensportslib/configs/localization/e2espot/finediving_small_rgb.yaml",
+      "base_sha256": "6b0c0f4334915ec999d67262603a54deda56af2f54edca5feb9e7c95ca2eacca",
+      "reference_config": "reproduction/e2espot/reference_configs/finediving_rny002gsm_gru_rgb.json",
+      "reference_sha256": "ede7411ebf9edb6ce171d278d08d6518f7edf314e3aef83a0f91c92c1572c17c",
+      "changes": {
+        "temporal_arch": "asformer"
+      },
+      "paper_postprocessing_delta1": "none",
+      "verification_required": [
+        "model_parity",
+        "dataset_alignment",
+        "metric_parity",
+        "repeatability"
+      ],
+      "unresolved": [],
+      "canonical_config": "opensportslib/configs/localization/e2espot/finediving_head_asformer.yaml",
+      "config_sha256": "6f8aa941ebbdbfadf7d366ccb106533e01707e3d23b145582483d3075eb2262b"
+    },
+    {
+      "experiment": "finediving_head_deeper_gru",
+      "paper_table": "3d",
+      "recipe_scope": "paper-reconstructed-config",
+      "base_config": "opensportslib/configs/localization/e2espot/finediving_small_rgb.yaml",
+      "base_sha256": "6b0c0f4334915ec999d67262603a54deda56af2f54edca5feb9e7c95ca2eacca",
+      "reference_config": "reproduction/e2espot/reference_configs/finediving_rny002gsm_gru_rgb.json",
+      "reference_sha256": "ede7411ebf9edb6ce171d278d08d6518f7edf314e3aef83a0f91c92c1572c17c",
+      "changes": {
+        "temporal_arch": "deeper_gru"
+      },
+      "paper_postprocessing_delta1": "none",
+      "verification_required": [
+        "model_parity",
+        "dataset_alignment",
+        "metric_parity",
+        "repeatability"
+      ],
+      "unresolved": [],
+      "canonical_config": "opensportslib/configs/localization/e2espot/finediving_head_deeper_gru.yaml",
+      "config_sha256": "0459e8154f21f25d6be1ef68d8f283969bc7affc6ec750f79653d161205bd178"
+    },
+    {
+      "experiment": "finediving_head_multiscale_gru",
+      "paper_table": "3d",
+      "recipe_scope": "paper-reconstructed-head",
+      "base_config": "opensportslib/configs/localization/e2espot/finediving_small_rgb.yaml",
+      "base_sha256": "6b0c0f4334915ec999d67262603a54deda56af2f54edca5feb9e7c95ca2eacca",
+      "reference_config": "reproduction/e2espot/reference_configs/finediving_rny002gsm_gru_rgb.json",
+      "reference_sha256": "ede7411ebf9edb6ce171d278d08d6518f7edf314e3aef83a0f91c92c1572c17c",
+      "changes": {
+        "temporal_arch": "gru_star"
+      },
+      "paper_postprocessing_delta1": "none",
+      "verification_required": [
+        "model_parity",
+        "dataset_alignment",
+        "metric_parity",
+        "repeatability"
+      ],
+      "unresolved": [
+        "GRU* is absent from the pinned author code. Feature-width projections, bidirectionality, hidden width and output dropout follow the released GRU conventions; these choices are not all specified in supplement A.2."
+      ],
+      "canonical_config": "opensportslib/configs/localization/e2espot/finediving_head_multiscale_gru.yaml",
+      "config_sha256": "d70eb4d82dfdd10466ea3b718a29fdb45e56a4af57db930549cba1cbd74fbb56"
+    },
+    {
+      "experiment": "finegym_length_8",
+      "paper_table": "3a",
+      "recipe_scope": "paper-reconstructed-config",
+      "base_config": "opensportslib/configs/localization/e2espot/finegym_small_rgb.yaml",
+      "base_sha256": "4db6da483b990a3510c9a018b10f14c4d264a4804623acb0d78c20cfc6693f0c",
+      "reference_config": "reproduction/e2espot/reference_configs/finegym_rny002gsm_gru_rgb.json",
+      "reference_sha256": "af622ebdc1e128308fa469d1ced88282d50aa0d6e836d7fde90f33703a4990e9",
+      "changes": {
+        "clip_len": 8
+      },
+      "paper_postprocessing_delta1": "nms_1",
+      "verification_required": [
+        "model_parity",
+        "dataset_alignment",
+        "metric_parity",
+        "repeatability"
+      ],
+      "unresolved": [],
+      "canonical_config": "opensportslib/configs/localization/e2espot/finegym_length_8.yaml",
+      "config_sha256": "398ee251ec429c12ef91d73710aa3143af0ff01108d3172434b2f7f3aed82881"
+    },
+    {
+      "experiment": "finegym_length_16",
+      "paper_table": "3a",
+      "recipe_scope": "paper-reconstructed-config",
+      "base_config": "opensportslib/configs/localization/e2espot/finegym_small_rgb.yaml",
+      "base_sha256": "4db6da483b990a3510c9a018b10f14c4d264a4804623acb0d78c20cfc6693f0c",
+      "reference_config": "reproduction/e2espot/reference_configs/finegym_rny002gsm_gru_rgb.json",
+      "reference_sha256": "af622ebdc1e128308fa469d1ced88282d50aa0d6e836d7fde90f33703a4990e9",
+      "changes": {
+        "clip_len": 16
+      },
+      "paper_postprocessing_delta1": "nms_1",
+      "verification_required": [
+        "model_parity",
+        "dataset_alignment",
+        "metric_parity",
+        "repeatability"
+      ],
+      "unresolved": [],
+      "canonical_config": "opensportslib/configs/localization/e2espot/finegym_length_16.yaml",
+      "config_sha256": "9bbc3da276c663ad4b74d14f0d48bb8b512966a58aa4f9679fbac8c3ee5381f7"
+    },
+    {
+      "experiment": "finegym_length_25",
+      "paper_table": "3a",
+      "recipe_scope": "paper-reconstructed-config",
+      "base_config": "opensportslib/configs/localization/e2espot/finegym_small_rgb.yaml",
+      "base_sha256": "4db6da483b990a3510c9a018b10f14c4d264a4804623acb0d78c20cfc6693f0c",
+      "reference_config": "reproduction/e2espot/reference_configs/finegym_rny002gsm_gru_rgb.json",
+      "reference_sha256": "af622ebdc1e128308fa469d1ced88282d50aa0d6e836d7fde90f33703a4990e9",
+      "changes": {
+        "clip_len": 25
+      },
+      "paper_postprocessing_delta1": "nms_1",
+      "verification_required": [
+        "model_parity",
+        "dataset_alignment",
+        "metric_parity",
+        "repeatability"
+      ],
+      "unresolved": [],
+      "canonical_config": "opensportslib/configs/localization/e2espot/finegym_length_25.yaml",
+      "config_sha256": "e48f726af1854aa4d4f16b9ee09b732ac56a72bf0056a609aa6fa3fecc58aa8b"
+    },
+    {
+      "experiment": "finegym_length_50",
+      "paper_table": "3a",
+      "recipe_scope": "paper-reconstructed-config",
+      "base_config": "opensportslib/configs/localization/e2espot/finegym_small_rgb.yaml",
+      "base_sha256": "4db6da483b990a3510c9a018b10f14c4d264a4804623acb0d78c20cfc6693f0c",
+      "reference_config": "reproduction/e2espot/reference_configs/finegym_rny002gsm_gru_rgb.json",
+      "reference_sha256": "af622ebdc1e128308fa469d1ced88282d50aa0d6e836d7fde90f33703a4990e9",
+      "changes": {
+        "clip_len": 50
+      },
+      "paper_postprocessing_delta1": "nms_1",
+      "verification_required": [
+        "model_parity",
+        "dataset_alignment",
+        "metric_parity",
+        "repeatability"
+      ],
+      "unresolved": [],
+      "canonical_config": "opensportslib/configs/localization/e2espot/finegym_length_50.yaml",
+      "config_sha256": "de0cbbbe253518f2ff88bd8e7101ce17985c3837449029b672f819a5917f6dca"
+    },
+    {
+      "experiment": "finegym_length_250",
+      "paper_table": "3a",
+      "recipe_scope": "paper-reconstructed-config",
+      "base_config": "opensportslib/configs/localization/e2espot/finegym_small_rgb.yaml",
+      "base_sha256": "4db6da483b990a3510c9a018b10f14c4d264a4804623acb0d78c20cfc6693f0c",
+      "reference_config": "reproduction/e2espot/reference_configs/finegym_rny002gsm_gru_rgb.json",
+      "reference_sha256": "af622ebdc1e128308fa469d1ced88282d50aa0d6e836d7fde90f33703a4990e9",
+      "changes": {
+        "clip_len": 250
+      },
+      "paper_postprocessing_delta1": "nms_1",
+      "verification_required": [
+        "model_parity",
+        "dataset_alignment",
+        "metric_parity",
+        "repeatability"
+      ],
+      "unresolved": [],
+      "canonical_config": "opensportslib/configs/localization/e2espot/finegym_length_250.yaml",
+      "config_sha256": "e91edffadba85481afe2160aca2a212f2f6a866cd903fe2921986663cc558c89"
+    },
+    {
+      "experiment": "finegym_length_500",
+      "paper_table": "3a",
+      "recipe_scope": "paper-reconstructed-config",
+      "base_config": "opensportslib/configs/localization/e2espot/finegym_small_rgb.yaml",
+      "base_sha256": "4db6da483b990a3510c9a018b10f14c4d264a4804623acb0d78c20cfc6693f0c",
+      "reference_config": "reproduction/e2espot/reference_configs/finegym_rny002gsm_gru_rgb.json",
+      "reference_sha256": "af622ebdc1e128308fa469d1ced88282d50aa0d6e836d7fde90f33703a4990e9",
+      "changes": {
+        "clip_len": 500
+      },
+      "paper_postprocessing_delta1": "nms_1",
+      "verification_required": [
+        "model_parity",
+        "dataset_alignment",
+        "metric_parity",
+        "repeatability"
+      ],
+      "unresolved": [],
+      "canonical_config": "opensportslib/configs/localization/e2espot/finegym_length_500.yaml",
+      "config_sha256": "54bc22e5f7382dc722f88fafaba0d61ed2da83b2f1c2f6cfe737edadef5e624a"
+    },
+    {
+      "experiment": "finegym_no_gru",
+      "paper_table": "3b",
+      "recipe_scope": "paper-reconstructed-config",
+      "base_config": "opensportslib/configs/localization/e2espot/finegym_small_rgb.yaml",
+      "base_sha256": "4db6da483b990a3510c9a018b10f14c4d264a4804623acb0d78c20cfc6693f0c",
+      "reference_config": "reproduction/e2espot/reference_configs/finegym_rny002gsm_gru_rgb.json",
+      "reference_sha256": "af622ebdc1e128308fa469d1ced88282d50aa0d6e836d7fde90f33703a4990e9",
+      "changes": {
+        "temporal_arch": ""
+      },
+      "paper_postprocessing_delta1": "nms_1",
+      "verification_required": [
+        "model_parity",
+        "dataset_alignment",
+        "metric_parity",
+        "repeatability"
+      ],
+      "unresolved": [],
+      "canonical_config": "opensportslib/configs/localization/e2espot/finegym_no_gru.yaml",
+      "config_sha256": "7708c86eddb5f22bc2c87da85de9fa06659234b9ba1f407aeab1180d788af898"
+    },
+    {
+      "experiment": "finegym_tsm",
+      "paper_table": "3b",
+      "recipe_scope": "paper-reconstructed-config",
+      "base_config": "opensportslib/configs/localization/e2espot/finegym_small_rgb.yaml",
+      "base_sha256": "4db6da483b990a3510c9a018b10f14c4d264a4804623acb0d78c20cfc6693f0c",
+      "reference_config": "reproduction/e2espot/reference_configs/finegym_rny002gsm_gru_rgb.json",
+      "reference_sha256": "af622ebdc1e128308fa469d1ced88282d50aa0d6e836d7fde90f33703a4990e9",
+      "changes": {
+        "feature_arch": "rny002_tsm"
+      },
+      "paper_postprocessing_delta1": "nms_1",
+      "verification_required": [
+        "model_parity",
+        "dataset_alignment",
+        "metric_parity",
+        "repeatability"
+      ],
+      "unresolved": [],
+      "canonical_config": "opensportslib/configs/localization/e2espot/finegym_tsm.yaml",
+      "config_sha256": "58e72087007e5ddb46cc448e949eb92b5e7531c4c96fa0102853d9e1837680ce"
+    },
+    {
+      "experiment": "finegym_no_gsm",
+      "paper_table": "3b",
+      "recipe_scope": "paper-reconstructed-config",
+      "base_config": "opensportslib/configs/localization/e2espot/finegym_small_rgb.yaml",
+      "base_sha256": "4db6da483b990a3510c9a018b10f14c4d264a4804623acb0d78c20cfc6693f0c",
+      "reference_config": "reproduction/e2espot/reference_configs/finegym_rny002gsm_gru_rgb.json",
+      "reference_sha256": "af622ebdc1e128308fa469d1ced88282d50aa0d6e836d7fde90f33703a4990e9",
+      "changes": {
+        "feature_arch": "rny002"
+      },
+      "paper_postprocessing_delta1": "nms_1",
+      "verification_required": [
+        "model_parity",
+        "dataset_alignment",
+        "metric_parity",
+        "repeatability"
+      ],
+      "unresolved": [],
+      "canonical_config": "opensportslib/configs/localization/e2espot/finegym_no_gsm.yaml",
+      "config_sha256": "82bb6a542d6d0505dd860a6a0e943e61f7861daf24c4f2a68df343a6e7911c12"
+    },
+    {
+      "experiment": "finegym_no_gsm_no_gru",
+      "paper_table": "3b",
+      "recipe_scope": "paper-reconstructed-config",
+      "base_config": "opensportslib/configs/localization/e2espot/finegym_small_rgb.yaml",
+      "base_sha256": "4db6da483b990a3510c9a018b10f14c4d264a4804623acb0d78c20cfc6693f0c",
+      "reference_config": "reproduction/e2espot/reference_configs/finegym_rny002gsm_gru_rgb.json",
+      "reference_sha256": "af622ebdc1e128308fa469d1ced88282d50aa0d6e836d7fde90f33703a4990e9",
+      "changes": {
+        "feature_arch": "rny002",
+        "temporal_arch": ""
+      },
+      "paper_postprocessing_delta1": "nms_1",
+      "verification_required": [
+        "model_parity",
+        "dataset_alignment",
+        "metric_parity",
+        "repeatability"
+      ],
+      "unresolved": [],
+      "canonical_config": "opensportslib/configs/localization/e2espot/finegym_no_gsm_no_gru.yaml",
+      "config_sha256": "8d8585a32d6ada484400f05a7aa0b3f1321e0fc238f4b776380f1d067b4ebda1"
+    },
+    {
+      "experiment": "finegym_resolution_112",
+      "paper_table": "3c",
+      "recipe_scope": "paper-reconstructed-config",
+      "base_config": "opensportslib/configs/localization/e2espot/finegym_small_rgb.yaml",
+      "base_sha256": "4db6da483b990a3510c9a018b10f14c4d264a4804623acb0d78c20cfc6693f0c",
+      "reference_config": "reproduction/e2espot/reference_configs/finegym_rny002gsm_gru_rgb.json",
+      "reference_sha256": "af622ebdc1e128308fa469d1ced88282d50aa0d6e836d7fde90f33703a4990e9",
+      "changes": {
+        "resize_height": 112,
+        "crop_dim": 112
+      },
+      "paper_postprocessing_delta1": "nms_1",
+      "verification_required": [
+        "model_parity",
+        "dataset_alignment",
+        "metric_parity",
+        "repeatability"
+      ],
+      "unresolved": [],
+      "canonical_config": "opensportslib/configs/localization/e2espot/finegym_resolution_112.yaml",
+      "config_sha256": "9faa0af5e6cb4932793b5021e391adc4759e6548f939b36e23b87d23aa5847f7"
+    },
+    {
+      "experiment": "finegym_head_mstcn",
+      "paper_table": "3d",
+      "recipe_scope": "paper-reconstructed-config",
+      "base_config": "opensportslib/configs/localization/e2espot/finegym_small_rgb.yaml",
+      "base_sha256": "4db6da483b990a3510c9a018b10f14c4d264a4804623acb0d78c20cfc6693f0c",
+      "reference_config": "reproduction/e2espot/reference_configs/finegym_rny002gsm_gru_rgb.json",
+      "reference_sha256": "af622ebdc1e128308fa469d1ced88282d50aa0d6e836d7fde90f33703a4990e9",
+      "changes": {
+        "temporal_arch": "mstcn"
+      },
+      "paper_postprocessing_delta1": "nms_1",
+      "verification_required": [
+        "model_parity",
+        "dataset_alignment",
+        "metric_parity",
+        "repeatability"
+      ],
+      "unresolved": [],
+      "canonical_config": "opensportslib/configs/localization/e2espot/finegym_head_mstcn.yaml",
+      "config_sha256": "d717256af54045c32d4cc765515957879eead64d78690412109a0fa220aa01a5"
+    },
+    {
+      "experiment": "finegym_head_asformer",
+      "paper_table": "3d",
+      "recipe_scope": "paper-reconstructed-config",
+      "base_config": "opensportslib/configs/localization/e2espot/finegym_small_rgb.yaml",
+      "base_sha256": "4db6da483b990a3510c9a018b10f14c4d264a4804623acb0d78c20cfc6693f0c",
+      "reference_config": "reproduction/e2espot/reference_configs/finegym_rny002gsm_gru_rgb.json",
+      "reference_sha256": "af622ebdc1e128308fa469d1ced88282d50aa0d6e836d7fde90f33703a4990e9",
+      "changes": {
+        "temporal_arch": "asformer"
+      },
+      "paper_postprocessing_delta1": "nms_1",
+      "verification_required": [
+        "model_parity",
+        "dataset_alignment",
+        "metric_parity",
+        "repeatability"
+      ],
+      "unresolved": [],
+      "canonical_config": "opensportslib/configs/localization/e2espot/finegym_head_asformer.yaml",
+      "config_sha256": "cbba39381513f14fe1cec43acfbcbabc55e4155320f52568c0a9fcf9c3634f6c"
+    },
+    {
+      "experiment": "finegym_head_deeper_gru",
+      "paper_table": "3d",
+      "recipe_scope": "paper-reconstructed-config",
+      "base_config": "opensportslib/configs/localization/e2espot/finegym_small_rgb.yaml",
+      "base_sha256": "4db6da483b990a3510c9a018b10f14c4d264a4804623acb0d78c20cfc6693f0c",
+      "reference_config": "reproduction/e2espot/reference_configs/finegym_rny002gsm_gru_rgb.json",
+      "reference_sha256": "af622ebdc1e128308fa469d1ced88282d50aa0d6e836d7fde90f33703a4990e9",
+      "changes": {
+        "temporal_arch": "deeper_gru"
+      },
+      "paper_postprocessing_delta1": "nms_1",
+      "verification_required": [
+        "model_parity",
+        "dataset_alignment",
+        "metric_parity",
+        "repeatability"
+      ],
+      "unresolved": [],
+      "canonical_config": "opensportslib/configs/localization/e2espot/finegym_head_deeper_gru.yaml",
+      "config_sha256": "125223e1d553d03a91e72651620cb8e3958671ced60c9e03365af46871585ee2"
+    },
+    {
+      "experiment": "finegym_head_multiscale_gru",
+      "paper_table": "3d",
+      "recipe_scope": "paper-reconstructed-head",
+      "base_config": "opensportslib/configs/localization/e2espot/finegym_small_rgb.yaml",
+      "base_sha256": "4db6da483b990a3510c9a018b10f14c4d264a4804623acb0d78c20cfc6693f0c",
+      "reference_config": "reproduction/e2espot/reference_configs/finegym_rny002gsm_gru_rgb.json",
+      "reference_sha256": "af622ebdc1e128308fa469d1ced88282d50aa0d6e836d7fde90f33703a4990e9",
+      "changes": {
+        "temporal_arch": "gru_star"
+      },
+      "paper_postprocessing_delta1": "nms_1",
+      "verification_required": [
+        "model_parity",
+        "dataset_alignment",
+        "metric_parity",
+        "repeatability"
+      ],
+      "unresolved": [
+        "GRU* is absent from the pinned author code. Feature-width projections, bidirectionality, hidden width and output dropout follow the released GRU conventions; these choices are not all specified in supplement A.2."
+      ],
+      "canonical_config": "opensportslib/configs/localization/e2espot/finegym_head_multiscale_gru.yaml",
+      "config_sha256": "174862b6c441f707d28dabfcd14a78b62b9261af9ba20ff462c3ce913310347d"
+    }
+  ]
+}

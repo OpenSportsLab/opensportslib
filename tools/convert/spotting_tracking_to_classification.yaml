@@ -1,6 +1,6 @@
-spotting_root: /home/giancos/OSLdata/PFF/SNGAR-Action-Spotting-Merged/main
-reference_root: /home/giancos/OSLdata/sngar/tracking
-output_root: /home/giancos/OSLdata/sngar_tracking_classification_full_fps
+spotting_root: ./OSLdata/PFF/SNGAR-Action-Spotting-Merged/main
+reference_root: ./OSLdata/sngar/tracking
+output_root: ./OSLdata/sngar_tracking_classification_full_fps
 # pad: 144 native frame slots, missing rows marked tracking_valid=false.
 # observed: retain only real source rows, without interpolating gaps.
 gap_policy: pad

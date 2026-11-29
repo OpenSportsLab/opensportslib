@@ -40,7 +40,7 @@ hf auth login
 
 Gated datasets require both approved access and authentication. [Hugging Face documentation](https://huggingface.co/docs/hub/datasets-gated)
 
-The [sngar_tracking_hf.yaml](sngar_tracking_hf.yaml) config reads the train, valid, and test splits from the `tracking` branch. It streams each requested split's small metadata tables with `datasets`, then downloads every TAR shard referenced by that split before training or inference starts. Shards remain in `/home/giancos/OSLdata/sngar/hf_cache`; individual Parquet clips are read in memory and are never extracted as separate files.
+The [sngar_tracking_hf.yaml](sngar_tracking_hf.yaml) config reads the train, valid, and test splits from the `tracking` branch. It streams each requested split's small metadata tables with `datasets`, then downloads every TAR shard referenced by that split before training or inference starts. Shards remain in `./OSLdata/sngar/hf_cache`; individual Parquet clips are read in memory and are never extracted as separate files.
 
 The paper's replacement sampler requests 40,000 clips per epoch. Initial setup waits for the required train and validation shards; batches then read cached TARs. Later epochs and runs reuse them, and missing cached shards are downloaded again before the split is used. The branch is pinned to a Hub commit for each run, and cached metadata is scoped to that commit.
 
@@ -56,11 +56,11 @@ for split in train valid test; do
 done
 ```
 
-This produces `/home/giancos/OSLdata/sngar/tracking/train/train.json`, and equivalent paths for `valid` and `test`, with the referenced tracking clips alongside them. The [current dataset card](https://huggingface.co/datasets/OpenSportsLab/SoccerNet-GAR) recommends this branch. Its layout differs from the zip files described in the paper repository’s older download instructions.
+This produces `./OSLdata/sngar/tracking/train/train.json`, and equivalent paths for `valid` and `test`, with the referenced tracking clips alongside them. The [current dataset card](https://huggingface.co/datasets/OpenSportsLab/SoccerNet-GAR) recommends this branch. Its layout differs from the zip files described in the paper repository’s older download instructions.
 
 ### 3. Use the paper’s config
 
-Both [sngar_tracking_hf.yaml](sngar_tracking_hf.yaml) and [sngar_tracking_local.yaml](sngar_tracking_local.yaml) use OpenSportsLib's canonical v2 layout. They share the [paper baseline's](https://github.com/drishyakarki/pixels_vs_positions/blob/main/main_tracking_gin_positional_maxpool.yaml) GIN model, 100 epochs, batch size 32, 4,000 replacement samples per class per epoch, Adam at `0.001`, and seed 42. Only the data source and split paths differ: the HF config reads cached TAR shards, while the local config reads extracted Parquet clips under `/home/giancos/OSLdata/sngar/tracking`.
+Both [sngar_tracking_hf.yaml](sngar_tracking_hf.yaml) and [sngar_tracking_local.yaml](sngar_tracking_local.yaml) use OpenSportsLib's canonical v2 layout. They share the [paper baseline's](https://github.com/drishyakarki/pixels_vs_positions/blob/main/main_tracking_gin_positional_maxpool.yaml) GIN model, 100 epochs, batch size 32, 4,000 replacement samples per class per epoch, Adam at `0.001`, and seed 42. Only the data source and split paths differ: the HF config reads cached TAR shards, while the local config reads extracted Parquet clips under `./OSLdata/sngar/tracking`.
 
 No clip extraction or full split download is needed for streaming. To check the config:
 

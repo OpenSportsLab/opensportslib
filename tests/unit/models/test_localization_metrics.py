@@ -29,6 +29,23 @@ def test_localization_prediction_builder_emits_osl_v2_shape():
     assert payload["task"] == "localization"
     assert payload["metadata"] == {"type": "predictions", "created_by": "test", "split": "test"}
     assert payload["data"][0]["events"][0]["position_ms"] == 10_000
+    assert payload["data"][0]["id"] == "clips/match.mp4"
+
+
+def test_precise_metrics_report_native_frame_ap_with_separate_nms(monkeypatch):
+    monkeypatch.setattr(metrics, "log_table_wandb", lambda **kwargs: None)
+    truth = [{"path": "clip", "events": [{"frame": 0, "label": "hit"}, {"frame": 10, "label": "hit"}]}]
+    predictions = [{"video": "clip", "events": [
+        {"frame": 0, "label": "hit", "confidence": .9},
+        {"frame": 1, "label": "hit", "confidence": .8},
+        {"frame": 12, "label": "hit", "confidence": .7},
+    ]}]
+    original = deepcopy(predictions)
+    scores = metrics.precise_event_metrics(truth, predictions)
+    assert scores["none"]["tolerances"]["1"]["mAP"] == .5
+    assert scores["none"]["tolerances"]["2"]["mAP"] == pytest.approx(5 / 6)
+    assert scores["nms"]["tolerances"]["2"]["mAP"] == 1.
+    assert predictions == original
 
 
 @pytest.mark.parametrize("predictions,tolerance,expected", [

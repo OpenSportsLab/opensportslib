@@ -26,7 +26,7 @@ Hub verification, pilot size (18), source-frame sampling interval (9), MP4 CRF
 (18), validation mode (`temporal`), x264 preset (`veryfast`), build workers (2),
 and expected split counts. Each encoder uses two threads; each decoder uses one. A direct Hub layout and the downloaded
 `<split>/<split>/...` layout are both supported. The default output is
-`/home/giancos/OSLdata/sngar_classification_rebuilt`.
+`./OSLdata/sngar_classification_rebuilt`.
 
 ## Verification and downloads
 

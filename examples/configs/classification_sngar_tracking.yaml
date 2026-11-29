@@ -16,7 +16,7 @@ SYSTEM:
 DATA:
   common:
     dataset_name: sngar
-    data_root: /home/vorajv/dataset/sngar-tracking
+    data_root: data/sngar-tracking
     runtime:
       loader_backend: opencv
     splits:

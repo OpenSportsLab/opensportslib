@@ -723,7 +723,7 @@ def parse_args():
     parser.add_argument("--config", default=None,
                         help="Run this YAML config as written and save its "
                              "predictions, instead of sweeping a directory.")
-    parser.add_argument("--data-root", default="/home/giancos/FIFA_data",
+    parser.add_argument("--data-root", default="./FIFA_data",
                         help="Directory holding one sub-directory per game.")
     parser.add_argument("--games", default="all",
                         help="Comma-separated game directory names, or 'all'.")

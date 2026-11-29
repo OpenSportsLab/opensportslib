@@ -18,7 +18,7 @@ SYSTEM:
 DATA:
   common:
     dataset_name: sngar
-    data_root: /home/giancos/OSLdata/sngar/tracking
+    data_root: ./OSLdata/sngar/tracking
     classes: []
     runtime:
       loader_backend: opencv

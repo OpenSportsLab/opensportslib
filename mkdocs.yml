@@ -1,110 +1,185 @@
 site_name: OpenSportsLib
-site_description: Configuration-driven sports-video workflows for classification, action spotting, and visual question answering.
+site_description: Configuration-driven sports-video workflows for classification, action spotting, and visual question
+  answering.
 repo_url: https://github.com/OpenSportsLab/opensportslib
 repo_name: OpenSportsLab/opensportslib
-
 theme:
   name: material
   features:
-    - navigation.tabs
-    - navigation.sections
-    - navigation.expand
-    - navigation.top
-    - content.code.copy
-    - content.tabs.link
-    - search.highlight
-    - search.suggest
-    - toc.integrate
-    - content.action.edit
-
+  - navigation.tabs
+  - navigation.sections
+  - navigation.expand
+  - navigation.top
+  - content.code.copy
+  - content.tabs.link
+  - search.highlight
+  - search.suggest
+  - toc.integrate
+  - content.action.edit
   palette:
-    - scheme: default
-      primary: green
-      accent: lime
-    - scheme: slate
-      primary: green
-      accent: lime
-
+  - scheme: default
+    primary: green
+    accent: lime
+  - scheme: slate
+    primary: green
+    accent: lime
 nav:
-  - Home: index.md
-  - Getting Started:
-      - Installation: getting-started/installation.md
-      - Project Structure: getting-started/project_structure.md
-      - First Workflow: getting-started/first-workflow.md
-      - SLURM Guide (salloc, srun): getting-started/slurm.md
-  - Workflows:
-      - Training, Inference & Evaluation: tni/tni.md
-      - Configuration: config/configuration-guide.md
-      - Inference Server: server/inference-server.md
-  - Tasks:
-      - Classification: tni/tni.md
-      - Localization & Spotting: spotting/tracking-action-spotting.md
-      - VQA: tools/vqa.md
-      - HDF5 Header Spotting: headers/README.md
-  - Data:
-      - OSL JSON Format: data/osl-json-format.md
-      - TRACAB DAT: tracking_tracab.md
-      - Dataset Conversion: tools/dataset-conversion.md
-      - Hugging Face Dataset Transfer: tools/hf-dataset-transfer.md
+- Home: index.md
+- Get started:
+  - Installation: getting-started/installation.md
+  - Project Structure: getting-started/project_structure.md
+  - First Workflow: getting-started/first-workflow.md
+  - Training, Inference & Evaluation: tni/tni.md
+  - Configuration: config/configuration-guide.md
+  - Inference Server: server/inference-server.md
+- Datasets:
+  - Overview: datasets/index.md
+  - Classification:
+    - Overview: datasets/classification/index.md
+    - SoccerNet-MVFouls: datasets/classification/mvfouls/index.md
+    - SoccerNet-XFoul: datasets/classification/xfoul/index.md
+    - SoccerNet-GAR: datasets/classification/soccernet-gar/index.md
+    - Public Tennis: datasets/classification/tennis/index.md
+    - Dallas Tennis: datasets/classification/tennis-dallas/index.md
+  - Localization and Spotting:
+    - Overview: datasets/localization/index.md
+    - FineDiving: datasets/localization/finediving/index.md
+    - FineGym: datasets/localization/finegym/index.md
+    - FigureSkating: datasets/localization/figureskating/index.md
+    - Public Tennis: datasets/localization/tennis/index.md
+    - SoccerNet: datasets/localization/soccernet/index.md
+    - SoccerNet Ball Action Spotting: datasets/localization/soccernetball/index.md
+    - SN-GAR spotting derivatives: datasets/localization/sngar-spotting/index.md
+    - Dallas Tennis: datasets/localization/tennis-dallas/index.md
+    - Private header tracking: datasets/localization/header-tracking/index.md
+  - VQA:
+    - Overview: datasets/vqa/index.md
+    - SoccerNet-XFoul: datasets/vqa/xfoul/index.md
+  - Shared Sources:
+    - Overview: datasets/sources/index.md
+    - PFF FC: datasets/sources/pff-fc/index.md
+  - Dataset Card Template: datasets/template.md
+- Methods:
+  - Overview: methods/index.md
+  - Classification:
+    - Overview: methods/classification/index.md
+    - VARS: methods/vars/index.md
+    - Tracking GAR: methods/tracking-gar/index.md
+    - Video classification baselines: methods/video-classification/index.md
+    - Skeleton / graph baselines: methods/skeleton-classification/index.md
+  - Localization and Spotting:
+    - Overview: methods/localization/index.md
+    - T-DEED: methods/tdeed/index.md
+    - E2E-Spot: methods/e2espot/index.md
+    - NetVLAD / NetRVLAD: methods/netvlad/index.md
+    - NetVLAD++ / NetRVLAD++: methods/netvladpp/index.md
+    - CALF: methods/calf/index.md
+    - SpoTTA: methods/spotta/index.md
+    - Header rules: methods/header-rules/index.md
+    - Skeleton / graph baselines: methods/skeleton-classification/index.md
+  - VQA:
+    - Overview: methods/vqa/index.md
+    - X-VARS: methods/xvars/index.md
+    - Native Qwen-VL: methods/qwen-vl/index.md
+    - Qwen + X-VARS features: methods/qwen-xvars/index.md
+  - Method Card Template: methods/template.md
+  - Released models: model-zoo.md
+- Reproduce:
+  - Overview: reproductions/index.md
+  - Classification:
+    - Overview: reproductions/classification/index.md
+    - VARS: reproductions/classification/vars/index.md
+    - Tracking-based GAR: reproductions/classification/tracking-gar/index.md
+    - Video classification baselines: reproductions/classification/video-classification/index.md
+    - Skeleton and graph classification: reproductions/classification/skeleton-classification/index.md
+  - Localization and spotting:
+    - Overview: reproductions/localization/index.md
+    - T-DEED: reproductions/localization/tdeed/index.md
+    - E2E-Spot: reproductions/localization/e2espot/index.md
+    - NetVLAD / NetRVLAD: reproductions/localization/netvlad/index.md
+    - NetVLAD++ / NetRVLAD++: reproductions/localization/netvladpp/index.md
+    - CALF: reproductions/localization/calf/index.md
+    - SpoTTA adaptation: reproductions/localization/spotta/index.md
+    - Rule-based 3D header spotting: reproductions/localization/header-rules/index.md
+    - Skeleton and graph localization: reproductions/localization/skeleton-classification/index.md
+  - Visual question answering:
+    - Overview: reproductions/vqa/index.md
+    - X-VARS: reproductions/vqa/xvars/index.md
+    - Native Qwen-VL: reproductions/vqa/qwen-vl/index.md
+    - Qwen with X-VARS features: reproductions/vqa/qwen-xvars/index.md
+  - Ibex:
+    - Overview: reproducibility/ibex/index.md
+    - Allocations: reproducibility/ibex/allocations.md
+    - Dataset Jobs and Storage: reproducibility/ibex/datasets.md
+    - Training Jobs: reproducibility/ibex/training.md
+    - Feature Pooling Jobs: reproducibility/ibex/feature-pooling.md
+    - Legacy E2E Supervisor: reproducibility/ibex/legacy-e2espot.md
+    - Queue Reference: reproducibility/ibex/queue-reference.md
+    - Testing and Verification: reproducibility/ibex/verification.md
+- Develop:
+  - Architecture: developer/architecture.md
+  - Supported Extension Paths: developer/extensions.md
+  - Extension APIs:
+    - Configuration: developer/config-reference.md
+    - Data: developer/data-reference.md
+    - Model Construction: developer/model-reference.md
+    - Runtime & Metrics: developer/runtime-reference.md
+    - Tools: developer/tools-reference.md
+  - Internal Modules: developer/internal-catalog.md
+  - Testing & Review: developer/testing.md
+  - Release Management: developer/release-management.md
+  - Configuration Authoring: config/developer-guide.md
+  - Task guides:
+    - Classification: tni/tni.md
+    - Localization & Spotting: spotting/tracking-action-spotting.md
+    - VQA: tools/vqa.md
+    - HDF5 Header Spotting: headers/README.md
+  - Data tools:
+    - OSL JSON Format: data/osl-json-format.md
+    - TRACAB DAT: tracking_tracab.md
+    - Dataset Conversion: tools/dataset-conversion.md
+    - Hugging Face Dataset Transfer: tools/hf-dataset-transfer.md
   - Configuration:
-      - Configuration Guide: config/configuration-guide.md
-      - Legacy to Canonical Mapping: config/legacy-to-canonical-mapping.md
-      - Configuration Developer Guide: config/developer-guide.md
+    - Configuration Guide: config/configuration-guide.md
+    - Legacy to Canonical Mapping: config/legacy-to-canonical-mapping.md
+    - Configuration Developer Guide: config/developer-guide.md
   - Reference:
-      - Model Zoo: model-zoo.md
-      - Public Python API: api/api.md
-      - Inference Server: server/inference-server.md
-      - Hugging Face Model Upload: tools/hf-model-upload.md
-      - SN-GAR Action Spotting: tools/sngar-spotting.md
-  - Developers:
-      - Architecture: developer/architecture.md
-      - Supported Extension Paths: developer/extensions.md
-      - Extension APIs:
-          - Configuration: developer/config-reference.md
-          - Data: developer/data-reference.md
-          - Model Construction: developer/model-reference.md
-          - Runtime & Metrics: developer/runtime-reference.md
-          - Tools: developer/tools-reference.md
-      - Internal Modules: developer/internal-catalog.md
-      - Testing & Review: developer/testing.md
-      - Release Management: developer/release-management.md
-      - Configuration Authoring: config/developer-guide.md
+    - Model Zoo: model-zoo.md
+    - Public Python API: api/api.md
+    - Inference Server: server/inference-server.md
+    - Hugging Face Model Upload: tools/hf-model-upload.md
+    - SN-GAR Action Spotting: tools/sngar-spotting.md
   - Contributing: contributing.md
-      
-
 plugins:
-  - search
-  - include-markdown:
-      rewrite_relative_urls: true
-  - mkdocstrings:
-      handlers:
-        python:
-          paths: [.]
-          options:
-            show_source: true
-            # Keep strict mode focused on site-level problems (for example,
-            # broken navigation and documentation links). The current API
-            # reference includes legacy docstrings without complete type
-            # annotations, which Griffe otherwise reports as warnings.
-            docstring_options:
-              warnings: false
-
+- search
+- include-markdown:
+    rewrite_relative_urls: true
+- mkdocstrings:
+    handlers:
+      python:
+        paths:
+        - .
+        options:
+          show_source: true
+          docstring_options:
+            warnings: false
 markdown_extensions:
-  - admonition
-  - footnotes
-  - tables
-  - attr_list
-  - md_in_html
-  - toc:
-      permalink: true
+- admonition
+- footnotes
+- tables
+- attr_list
+- md_in_html
+- toc:
+    permalink: true
+- pymdownx.details
+- pymdownx.superfences
+- pymdownx.tabbed
+- pymdownx.snippets:
+    base_path: .
+- pymdownx.highlight:
+    anchor_linenums: true
+    pygments_lang_class: true
 
-  - pymdownx.details
-  - pymdownx.superfences
-  - pymdownx.tabbed
-
-  - pymdownx.snippets:
-      base_path: .
-
-  - pymdownx.highlight:
-      anchor_linenums: true
-      pygments_lang_class: true
+validation:
+  links:
+    anchors: warn

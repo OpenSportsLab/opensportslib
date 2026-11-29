@@ -1,0 +1,48 @@
+version: 1
+datasets:
+  finediving:
+    title: FineDiving
+    documentation: docs/datasets/localization/finediving/index.md
+    repositories: [OpenSportsLab/OSL-loc-FineDiving]
+    benchmarks:
+      - {dataset: finediving, title: Main results, metrics: pes}
+    ablations: [finediving]
+    historical_ledger: reproduction/releases/historical.json
+  figureskating:
+    title: FigureSkating
+    documentation: docs/datasets/localization/figureskating/index.md
+    repositories: [OpenSportsLab/OSL-loc-FigureSkating]
+    benchmarks:
+      - {dataset: fs_comp, title: FS-Comp, metrics: pes}
+      - {dataset: fs_perf, title: FS-Perf, metrics: pes}
+    ablations: [fs_comp]
+  tennis:
+    title: Public Tennis
+    documentation: docs/datasets/localization/tennis/index.md
+    repositories: [OpenSportsLab/OSL-loc-tennis-public]
+    benchmarks:
+      - {dataset: tennis, title: Main results, metrics: pes}
+  finegym:
+    title: FineGym
+    documentation: docs/datasets/localization/finegym/index.md
+    repositories: [OpenSportsLab/OSL-loc-gymnastics]
+    benchmarks:
+      - {dataset: finegym, title: FG-Full, metrics: pes}
+      - {dataset: finegym, title: FG-Start, metrics: pes, subset: FG-Start}
+    note: Full source-video uploads do not establish compatibility with the released padded spotting clips. These experiments remain blocked on paper-compatible media.
+  soccernet:
+    title: SoccerNet action spotting
+    documentation: docs/datasets/localization/soccernet/index.md
+    repositories: [OpenSportsLab/OSL-SoccerNet, OpenSportsLab/SoccerNet-ActionSpotting-Features]
+    benchmarks:
+      - {dataset: soccernet, title: RGB video, metrics: soccer}
+      - {dataset: soccernet_resnet_pca512, title: ResNet PCA512 features, metrics: soccer}
+      - {dataset: soccernet_baidu, title: Baidu features, metrics: soccer}
+    note: These are separate input settings. RGB runs use official SoccerNet 224p videos; OSL-SoccerNet supplies PCA512 features and SoccerNet-ActionSpotting-Features supplies Baidu features. A result in another input setting does not mean the model trained on this repository's arrays. The pooling paper references are five-seed means; current campaign measurements use seed 1. No matched paper gap is asserted.
+  soccernetball:
+    title: SoccerNet ball action spotting
+    documentation: docs/datasets/localization/soccernetball/index.md
+    repositories: [OpenSportsLab/OSL-SNBAS]
+    benchmarks:
+      - {dataset: soccernetball, title: Standard held-out test, metrics: bas}
+    note: Runs remain blocked by annotation/version discrepancies or unavailable joint-training prerequisites. Private challenge ensembles use different training and evaluation protocols and are listed separately from standard test results.

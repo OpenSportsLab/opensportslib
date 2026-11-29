@@ -1,6 +1,57 @@
 # OpenSportsLib APIs
 
+Localization manifests may explicitly use `metadata.frame_count_policy:
+available` with `reference_num_frames`, `decoded_num_frames` and an effective
+`num_frames` equal to their minimum. E2E's OpenCV loader honors that window;
+T-DEED reads the same effective count. The SoccerNet campaign prepares this
+metadata automatically. See the [dataset contract](../../docs/datasets/index.md).
+
+The campaign's SoccerNet `frame_rate_policy: source` retains original 224p files
+without transcoding. Validation retains `source_manifest_fps` and `decoder_fps`
+and uses the decoder's clock for frame-indexed readers. It preserves millisecond timestamps, converts event indices and
+reference bounds to the source clock, and records `benchmark_fps`,
+`benchmark_num_frames` and event `benchmark_frame` for provenance. This source
+variant does not establish equivalence to uniform-25-FPS paper results.
+
+`LocalizationModel` supports `MODEL.metadata.family: TDEED` through the existing
+`train`, `infer`, `evaluate` and explicit `save_predictions` methods. See the
+[T-DEED guide](../../docs/methods/tdeed/index.md) for raw RGB inputs, displacement targets,
+checkpoint compatibility and experiment recipes. Its evaluation reports raw,
+NMS and Soft-NMS metrics separately; supplied predictions are scored directly.
+The reproduction CLI supports `--stage main --skip-blocked` and ordered
+`--priority` experiments to complete main results before ablation studies.
+
+E2E localization also supports the `gru_star` temporal head reconstructed from
+the original paper's supplement A.2. Its scales are 4 and 16; assumptions about
+unreleased dimensions/dropout are documented with the
+[74 paper-derived E2E recipes](../../reproduction/e2espot/README.md).
+The existing task API is unchanged. Recipe availability does not bypass the
+campaign's data, model/metric parity or repeatability checks.
+
+The precise E2E recipes use the existing `extract_fps: -1` convention to retain
+native frames and explicit event frame indices, including frame zero. Their
+split `metric: precise` scores supplied OSL manifests at ±1/2/4 frames, reporting
+raw and one-frame NMS separately. Validation uses the author's 0/1/2/4-frame
+tolerances. Other E2E evaluation protocols retain their existing time units.
+
 ## Configuration From Hugging Face
+
+For a checkpoint repository, download and load matching config/weights together:
+
+```python
+model = LocalizationModel.from_pretrained(
+    "OpenSportsLab/OSL-loc-TDEED",
+    revision="v1-finediving-small-seed1",
+    device="cpu",
+)
+```
+
+This shared task classmethod requires an explicit Hub tag, branch or commit SHA.
+It loads `config.yaml` and `model.pth` from one cached snapshot. Use
+`weights_filename="model.pt"` for a different checkpoint filename. `cache_dir`,
+`token` and `local_files_only` are forwarded to the Hub download. A missing file
+raises an error without falling back to another revision. Existing constructors
+and `load_weights` signatures are unchanged.
 
 The public `Config` class composes bundled configuration layers and keeps
 interpolation links until user changes have been applied:
@@ -433,3 +484,83 @@ input modality to `tracking_tracab`; reference the original metadata JSON with
 `metadata_path` and retain UTC period calibration and team codes in each input. `params.annotation_head` selects a head such as
 `action` or `headers`. See [the DAT contract and loading guide](../../docs/tracking_tracab.md) for the
 schema, configuration, caching and backward-compatible Parquet behavior.
+
+## Skeleton video inputs
+
+`ClassificationModel.infer(video_path=...)` accepts a stroke clip with a
+`video/raw` config with `MODEL.components.pose_tracking`. `LocalizationModel.infer_stream(video_path=...)` yields
+finalized OSL event batches from shot-local bidirectional windows; close the
+iterator when stopping early. Training keeps ordinary video inputs, supports
+multiview classification, and optionally caches exact clip extraction inside the
+model. `warm-cache` explicitly prepares caches; old skeleton dataset types are removed.
+Inference returns predictions in memory; use `save_predictions(...)` explicitly.
+See the [extraction, caching, timing, and installation guide](../../docs/preprocessing/video-to-skeleton.md).
+For an explicit pose trace and annotated prediction video from a trained
+checkpoint, use the [single-video inspection script](../../tools/inference/README.md).
+An already loaded `model.preprocessor.observe(callback)` context receives the
+actual `(records, video_meta)` before graph conversion, including cache hits and
+continuous sessions. Callbacks must not mutate records; the observer is removed
+on context exit. Ordinary inference gains no implicit persistence.
+
+The [Dallas pilot](../../docs/preprocessing/tennis-dallas.md) trains this graph
+classifier and an RGB VideoMAEv2 baseline on the same match-disjoint clips.
+For frame-array classification, configure AMP and mixup through
+`TRAIN.execution.use_amp` and `TRAIN.execution.mixup_alpha`; legacy `TRAIN`
+fields remain accepted. VideoMAEv2 selective unfreezing reaches the nested
+encoder blocks in OpenGVLab's published model layout.
+Native classification trainers use `TRAIN.selection.patience` (zero disables
+validation early stopping) and `TRAIN.selection.min_delta` (default zero, absolute
+metric units). They save the strict best validation checkpoint independently of
+the stopping threshold and write `training_summary.json` alongside the checkpoint
+directories. The guide includes a paired training script with an epoch cap and
+validation-based stopping; test evaluation follows checkpoint selection.
+The Dallas guide also provides video/graph action-spotting scripts using
+`LocalizationModel`. E2E spotting honors `TRAIN.selection.patience` and `min_delta`
+(both default zero); in mAP mode only scheduled measurements consume patience.
+Set `TRAIN.execution.validation_seed` for fixed OpenCV validation windows. E2E
+datasets also accept `TRAIN.execution.training_seed` for a repeatable training
+pool indexed independently of shuffle order, allowing exact-clip pose-cache reuse.
+Omitting the training seed preserves random requests. Dallas spotting scripts
+default to a fixed pool and `read_write` caching, with explicit random/off options.
+E2E inference accepts `DATA.common.splits.test.results: null` to return predictions
+without writing prediction files; `save_predictions(...)` remains explicit.
+
+## Feature pooling localization
+
+`LocalizationModel` supports the NetVLAD/NetRVLAD and “++” reproduction recipes in
+`opensportslib/configs/localization/feature-pooling/`. JSON feature inference
+returns predictions for every half in memory; call `save_predictions(...)` to
+persist them. Feature inputs use their sampling clock (2 Hz PCA512 or 1 Hz
+Baidu). Whole-half feature records are supported; interval rebasing still
+requires video inputs.
+
+Feature pooling inference accepts batched and unbatched feature loaders,
+preserves complete filenames and sample metadata, and processes every video in
+each batch. A video with one feature window retains its time dimension.
+
+Feature split configs may set `return_metrics: true` to obtain numeric
+`a_mAP` and per-class arrays from `evaluate(...)`, on the official 0–1 scale.
+The existing formatted-table default is retained when this flag is absent.
+`DATA.inputs.video.params.lazy: true` opts into memory-mapped feature clips;
+its indexing and replicated edges match the eager loader. The Lightning trainer
+honors `TRAIN.epochs` and records completed epoch losses in `history.json`.
+
+The localization campaign can override `TRAIN.epochs` to one for regression
+checks while retaining the full scheduler horizon and warmup. T-DEED's scheduler
+uses `TRAIN.scheduler.num_epochs` when present and otherwise the training epoch
+count. The canonical configs and `train()` signature remain unchanged. See the
+[Ibex workflow](../../docs/reproducibility/ibex/training.md) for publication and logs.
+
+See the NetVLAD and NetVLAD++ method pages in `docs/reproductions/action-localization/`
+for source revisions, paper target scope and the Slurm commands.
+
+### First-epoch regression checks
+
+For localization, set the existing `TRAIN.epochs` to `1` while retaining the
+original `TRAIN.scheduler.num_epochs`, data, sampling and validation cadence.
+A run bounded by the original scheduler horizon returns the latest checkpoint
+and skips final evaluation. Validation that the recipe normally performs in the
+first epoch is retained. The campaign launcher performs this override when a
+usable baseline exists; no extra epoch-limit parameter is needed.
+
+[Campaign workflow](../../docs/reproducibility/ibex/training.md).

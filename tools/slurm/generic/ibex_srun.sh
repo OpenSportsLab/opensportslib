@@ -15,4 +15,4 @@ srun \
   --time=3:59:00 \
   bash -lc 'source ~/miniconda3/etc/profile.d/conda.sh && conda activate opensportslib && nvidia-smi && python -c "import torch; print(torch.__version__); print(torch.cuda.is_available())"'
 # Optional account flag:
-# --account=conf-neurips-2026.05.15-ghanembs
+# --account=YOUR_ACCOUNT

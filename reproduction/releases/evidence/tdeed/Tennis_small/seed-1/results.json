@@ -1,0 +1,132 @@
+{
+  "status": "completed",
+  "seed": 1,
+  "metrics": {
+    "none": {
+      "tolerances": {
+        "1": {
+          "mAP": 0.8770121221307473,
+          "AP": {
+            "far_court_bounce": 0.8502187731116335,
+            "far_court_serve": 0.9255287436829004,
+            "far_court_swing": 0.7978946165231209,
+            "near_court_bounce": 0.8811279296226896,
+            "near_court_serve": 0.9165180240295027,
+            "near_court_swing": 0.8907846458146369
+          }
+        },
+        "2": {
+          "mAP": 0.8826105359133839,
+          "AP": {
+            "far_court_bounce": 0.8567156649022223,
+            "far_court_serve": 0.9274136815149984,
+            "far_court_swing": 0.8149828408571598,
+            "near_court_bounce": 0.8861037730011281,
+            "near_court_serve": 0.9165180240295027,
+            "near_court_swing": 0.8939292311752914
+          }
+        },
+        "4": {
+          "mAP": 0.8835562181725137,
+          "AP": {
+            "far_court_bounce": 0.857857577924115,
+            "far_court_serve": 0.9283840269004838,
+            "far_court_swing": 0.8170870777899147,
+            "near_court_bounce": 0.8870034292584715,
+            "near_court_serve": 0.9165180240295027,
+            "near_court_swing": 0.8944871731325941
+          }
+        }
+      },
+      "mean_mAP": 0.8810596254055483,
+      "units": "frames",
+      "scale": "0..1",
+      "metric": "PES interpolated event AP"
+    },
+    "nms": {
+      "tolerances": {
+        "1": {
+          "mAP": 0.9695171998902635,
+          "AP": {
+            "far_court_bounce": 0.9464554690892268,
+            "far_court_serve": 0.9946493503584267,
+            "far_court_swing": 0.9490235026876298,
+            "near_court_bounce": 0.9539121659923291,
+            "near_court_serve": 0.9914691271129042,
+            "near_court_swing": 0.9815935841010647
+          }
+        },
+        "2": {
+          "mAP": 0.978922984820962,
+          "AP": {
+            "far_court_bounce": 0.9548514104832313,
+            "far_court_serve": 0.9962501781564734,
+            "far_court_swing": 0.9825445983335207,
+            "near_court_bounce": 0.9602937176975124,
+            "near_court_serve": 0.9914691271129042,
+            "near_court_swing": 0.9881288771421289
+          }
+        },
+        "4": {
+          "mAP": 0.9805726853479189,
+          "AP": {
+            "far_court_bounce": 0.9566540301913247,
+            "far_court_serve": 0.9973636118242549,
+            "far_court_swing": 0.986838037401201,
+            "near_court_bounce": 0.9621557449008001,
+            "near_court_serve": 0.9914691271129042,
+            "near_court_swing": 0.988955560657028
+          }
+        }
+      },
+      "mean_mAP": 0.9763376233530482,
+      "units": "frames",
+      "scale": "0..1",
+      "metric": "PES interpolated event AP"
+    },
+    "soft_nms": {
+      "tolerances": {
+        "1": {
+          "mAP": 0.9708124848495744,
+          "AP": {
+            "far_court_bounce": 0.9486279560577227,
+            "far_court_serve": 0.9947750917048908,
+            "far_court_swing": 0.952041887550613,
+            "near_court_bounce": 0.9549002534708854,
+            "near_court_serve": 0.991500186360023,
+            "near_court_swing": 0.9830295339533116
+          }
+        },
+        "2": {
+          "mAP": 0.9805687582082329,
+          "AP": {
+            "far_court_bounce": 0.9572581319314422,
+            "far_court_serve": 0.9964022186231978,
+            "far_court_swing": 0.9871334955747069,
+            "near_court_bounce": 0.9616720975698648,
+            "near_court_serve": 0.991500186360023,
+            "near_court_swing": 0.9894464191901625
+          }
+        },
+        "4": {
+          "mAP": 0.9823255914601638,
+          "AP": {
+            "far_court_bounce": 0.9596835289022624,
+            "far_court_serve": 0.9975045916916304,
+            "far_court_swing": 0.9911062069470413,
+            "near_court_bounce": 0.9637817924296846,
+            "near_court_serve": 0.991500186360023,
+            "near_court_swing": 0.9903772424303409
+          }
+        }
+      },
+      "mean_mAP": 0.9779022781726571,
+      "units": "frames",
+      "scale": "0..1",
+      "metric": "PES interpolated event AP"
+    }
+  },
+  "checkpoint_sha256": "49c13f167311921ea320300e0845cf501d341cff47d5021be48fb894e1ebf987",
+  "scope": "released-code",
+  "paper_reproduced": false
+}

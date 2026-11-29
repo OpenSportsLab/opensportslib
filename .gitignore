@@ -18,7 +18,11 @@ checkpoints/
 runs/
 outputs/
 wandb/
+lightning_logs/
 *.log
+/reproduction/*.local.yaml
+/reproduction/training-runs/
+/reproduction/operations/
 
 # IDE
 .vscode/
@@ -47,3 +51,14 @@ release/
 # write checkpoints/logs here -- never commit it.
 .release_test_cache/
 .test-reports/
+.pytest_cache/
+.coverage*
+
+
+# Ignore downloaded datasets at the checkout root; keep task/test data modules visible.
+/data/
+
+
+tests/slurm/Deep Learning Best Practices.pdf
+
+/predictions.json

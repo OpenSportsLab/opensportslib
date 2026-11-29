@@ -4,6 +4,17 @@ Scripts to download and upload OSL datasets via Hugging Face Hub. These tools
 read file references from OSL JSON `data[].inputs[]`; see
 `docs/data/osl-json-format.md` for the dataset schema.
 
+For the six localization collections, use the
+[dataset job launcher](../slurm/datasets/README.md#localization-datasets):
+
+```bash
+bash tools/slurm/datasets/download_localization.sh "/ibex/scratch/$USER/opensportslib/data"
+```
+
+It submits separate CPU jobs for acquisition and validation. The
+[dataset inventory](../../docs/reproductions/action-localization/datasets.md)
+documents pinned sources, splits, geometry, storage and access requirements.
+
 ## Scripts
 
 - `download_osl_hf.py`

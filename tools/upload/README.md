@@ -1,6 +1,54 @@
-# Model Upload Tools
+# Upload Tools
 
-Scripts to upload OpenSportsLib model artifacts to Hugging Face model repos.
+Scripts to upload OpenSportsLib datasets and model artifacts to Hugging Face.
+
+## Tennis stroke classification dataset
+
+`upload_tennis_classification.py` publishes the generated four-class tennis
+dataset to `OpenSportsLab/OSL-cls-tennis-public` (default revision `main`). It
+uses OSL's `upload_dataset_as_parquet_to_hf` for all three splits, then publishes
+the README, conversion provenance, exclusions and MP4 checksums in a final commit.
+
+```bash
+conda activate osl
+
+# Validate every local clip/receipt and generate data/tennis-classification/README.md.
+# This command does not contact the Hub.
+python tools/upload/upload_tennis_classification.py --check-only
+
+# Authenticate with write access to the OpenSportsLab dataset repository.
+hf auth login
+
+# Upload train, valid and test using Parquet metadata and WebDataset TAR shards,
+# followed by the dataset card and provenance reports.
+python tools/upload/upload_tennis_classification.py
+```
+
+Use `--data-root` for a different local conversion root, `--revision` for another
+branch, or `--shard-size 250MB` for smaller TAR shards. Authentication uses the
+existing Hugging Face login or `HF_TOKEN`; tokens are not stored in the script.
+The target dataset repository is created if needed.
+
+The README is generated from the validated manifests, build report and exclusion
+report using [this template](tennis_classification_README.md). It documents labels,
+counts, match splits, clip timing, original resolution, exclusions, source
+revision/license declaration, storage format, and download/training examples.
+`--check-only` lets you review the rendered local README before publishing.
+Local receipts, pose caches and model checkpoints are not uploaded.
+
+Any failed split upload stops the run before the documentation commit. Rerunning
+the command validates every split again and replaces generated Parquet/shard
+files using the existing OSL uploader; it removes obsolete shards only within
+the selected split folders. The three splits and documentation use separate
+commits, so a failed upload can leave a partial remote release. Keep local data
+unchanged while publishing and rerun to complete it.
+
+See the [tennis conversion and training guide](../../docs/tools/tennis-classification.md)
+for building the source clips.
+
+Dataset publication tools for FineDiving, tennis cleanup, FineGym rebuilding and
+FigureSkating are documented in the
+[spotting dataset preparation guide](../../docs/tools/spotting-dataset-cleanup.md).
 
 This complements the dataset upload tools in `tools/download/` and supports
 both:
@@ -25,7 +73,7 @@ artifacts.
 ```bash
 python tools/upload/upload_model_hf.py folder \
   --repo-id OpenSportsLab/OSL-VQA-XFOUL-qwen3-8B-VL-lora \
-  --folder-path /home/vorajv/opensportslib/checkpoints_vqa_qwen3_vl_native/qwen_vl_native/efc70d9e/qwen_vl_native_lora \
+  --folder-path ./checkpoints_vqa_qwen3_vl_native/qwen_vl_native/efc70d9e/qwen_vl_native_lora \
   --commit-message "Upload validated Qwen3 8B VL LoRA adapter" \
   --ignore-pattern "checkpoint-*" \
   --ignore-pattern "*resume*" \
@@ -40,9 +88,9 @@ Upload the same folder and explicitly attach a config and README:
 ```bash
 python tools/upload/upload_model_hf.py folder \
   --repo-id OpenSportsLab/OSL-VQA-XFOUL-qwen3-8B-VL-lora \
-  --folder-path /home/vorajv/opensportslib/checkpoints_vqa_qwen3_vl_native/qwen_vl_native/efc70d9e/qwen_vl_native_lora \
-  --config-path /home/vorajv/opensportslib/checkpoints_vqa_qwen3_vl_native/qwen_vl_native/efc70d9e/qwen_vl_native_lora/config.yaml \
-  --readme-path /home/vorajv/opensportslib/checkpoints_vqa_qwen3_vl_native/qwen_vl_native/efc70d9e/qwen_vl_native_lora/README.md
+  --folder-path ./checkpoints_vqa_qwen3_vl_native/qwen_vl_native/efc70d9e/qwen_vl_native_lora \
+  --config-path ./checkpoints_vqa_qwen3_vl_native/qwen_vl_native/efc70d9e/qwen_vl_native_lora/config.yaml \
+  --readme-path ./checkpoints_vqa_qwen3_vl_native/qwen_vl_native/efc70d9e/qwen_vl_native_lora/README.md
 ```
 
 ## File upload
@@ -52,7 +100,7 @@ Example: upload a single localization checkpoint file:
 ```bash
 python tools/upload/upload_model_hf.py file \
   --repo-id jeetv/osl-loc-SPL-model \
-  --file-path /home/vorajv/opensportslib/checkpoints/train_goal_only/rny002_gsm/2fc8be43/best_checkpoint.pt \
+  --file-path ./checkpoints/train_goal_only/rny002_gsm/2fc8be43/best_checkpoint.pt \
   --path-in-repo model.pt \
   --commit-message "Upload localization checkpoint"
 ```
@@ -62,11 +110,11 @@ Upload the same file and attach a config/model card:
 ```bash
 python tools/upload/upload_model_hf.py file \
   --repo-id jeetv/osl-loc-SPL-model \
-  --file-path /home/vorajv/opensportslib/checkpoints/train_goal_only/rny002_gsm/2fc8be43/best_checkpoint.pt \
+  --file-path ./checkpoints/train_goal_only/rny002_gsm/2fc8be43/best_checkpoint.pt \
   --path-in-repo model.pt \
-  --config-path /home/vorajv/opensportslib/opensportslib/configs/localization/video_dali.yaml \
+  --config-path ./opensportslib/configs/localization/video_dali.yaml \
   --config-path-in-repo config.yaml \
-  --readme-path /home/vorajv/opensportslib/docs/model-zoo.md \
+  --readme-path ./docs/model-zoo.md \
   --readme-path-in-repo README.md
 ```
 
@@ -116,7 +164,7 @@ python tools/upload/upload_sngar_tracking_full.py --shard-size 1GB
 ```
 
 The default input is
-`/home/giancos/OSLdata/sngar_tracking_classification_full_fps/tracking`;
+`./OSLdata/sngar_tracking_classification_full_fps/tracking`;
 use `--data-root` to change it and `--repo-id` to select another existing dataset
 repository. The script requires a passed `../reports/build.json`, all 87,939
 samples in the final `annotations_{train,valid,test}.json` manifests, native-rate
@@ -163,7 +211,7 @@ python tools/upload/upload_sngar_videos.py --shard-size 1GB
 ```
 
 The default `--data-root` is
-`/home/giancos/OSLdata/sngar_classification_rebuilt/video`. The script requires a
+`./OSLdata/sngar_classification_rebuilt/video`. The script requires a
 passed `../reports/build.json` and all 87,939 samples in the final
 `annotations_{train,valid,test}.json` manifests. It checks IDs, native sampling
 provenance, temporal alignment results (for temporal builds), and each MP4's

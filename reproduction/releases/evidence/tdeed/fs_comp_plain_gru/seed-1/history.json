@@ -1,0 +1,1032 @@
+[
+  {
+    "epoch": 0,
+    "train_loss": 0.13671527824550866,
+    "valid_loss": 0.06447942624651608,
+    "valid_score": null,
+    "metrics": null
+  },
+  {
+    "epoch": 1,
+    "train_loss": 0.04731503255032003,
+    "valid_loss": 0.05181976525219762,
+    "valid_score": null,
+    "metrics": null
+  },
+  {
+    "epoch": 2,
+    "train_loss": 0.04147668822780252,
+    "valid_loss": 0.031402999180025024,
+    "valid_score": null,
+    "metrics": null
+  },
+  {
+    "epoch": 3,
+    "train_loss": 0.03767910826988518,
+    "valid_loss": 0.02929852277286659,
+    "valid_score": null,
+    "metrics": null
+  },
+  {
+    "epoch": 4,
+    "train_loss": 0.03669648264143616,
+    "valid_loss": 0.01966200033566102,
+    "valid_score": null,
+    "metrics": null
+  },
+  {
+    "epoch": 5,
+    "train_loss": 0.035518664071708915,
+    "valid_loss": 0.022438715639150446,
+    "valid_score": null,
+    "metrics": null
+  },
+  {
+    "epoch": 6,
+    "train_loss": 0.032845580642390994,
+    "valid_loss": 0.019607180568603146,
+    "valid_score": null,
+    "metrics": null
+  },
+  {
+    "epoch": 7,
+    "train_loss": 0.03467110819192603,
+    "valid_loss": 0.018208222244243333,
+    "valid_score": null,
+    "metrics": null
+  },
+  {
+    "epoch": 8,
+    "train_loss": 0.031298248206544664,
+    "valid_loss": 0.021384012584713924,
+    "valid_score": null,
+    "metrics": null
+  },
+  {
+    "epoch": 9,
+    "train_loss": 0.03199016857556999,
+    "valid_loss": 0.01724912682110681,
+    "valid_score": null,
+    "metrics": null
+  },
+  {
+    "epoch": 10,
+    "train_loss": 0.030909474340453744,
+    "valid_loss": 0.019808797957672247,
+    "valid_score": null,
+    "metrics": null
+  },
+  {
+    "epoch": 11,
+    "train_loss": 0.02983064767443575,
+    "valid_loss": 0.015092967666098314,
+    "valid_score": null,
+    "metrics": null
+  },
+  {
+    "epoch": 12,
+    "train_loss": 0.028602965701185167,
+    "valid_loss": 0.015914763954236723,
+    "valid_score": null,
+    "metrics": null
+  },
+  {
+    "epoch": 13,
+    "train_loss": 0.030058872571401298,
+    "valid_loss": 0.016804137178933972,
+    "valid_score": null,
+    "metrics": null
+  },
+  {
+    "epoch": 14,
+    "train_loss": 0.02697144861649722,
+    "valid_loss": 0.016575150296705993,
+    "valid_score": null,
+    "metrics": null
+  },
+  {
+    "epoch": 15,
+    "train_loss": 0.02908996941111982,
+    "valid_loss": 0.020466575886762053,
+    "valid_score": null,
+    "metrics": null
+  },
+  {
+    "epoch": 16,
+    "train_loss": 0.028392498146090656,
+    "valid_loss": 0.018562160826259985,
+    "valid_score": null,
+    "metrics": null
+  },
+  {
+    "epoch": 17,
+    "train_loss": 0.02662170399911702,
+    "valid_loss": 0.01471008094651239,
+    "valid_score": null,
+    "metrics": null
+  },
+  {
+    "epoch": 18,
+    "train_loss": 0.024024399385228754,
+    "valid_loss": 0.01175397298737002,
+    "valid_score": null,
+    "metrics": null
+  },
+  {
+    "epoch": 19,
+    "train_loss": 0.02738593968944624,
+    "valid_loss": 0.014327899640007835,
+    "valid_score": null,
+    "metrics": null
+  },
+  {
+    "epoch": 20,
+    "train_loss": 0.026582392977178095,
+    "valid_loss": 0.014314451820297155,
+    "valid_score": null,
+    "metrics": null
+  },
+  {
+    "epoch": 21,
+    "train_loss": 0.025714330112934114,
+    "valid_loss": 0.015520218712689984,
+    "valid_score": null,
+    "metrics": null
+  },
+  {
+    "epoch": 22,
+    "train_loss": 0.024698936492670326,
+    "valid_loss": 0.014720896144388658,
+    "valid_score": null,
+    "metrics": null
+  },
+  {
+    "epoch": 23,
+    "train_loss": 0.023411071148421614,
+    "valid_loss": 0.01570317122968845,
+    "valid_score": null,
+    "metrics": null
+  },
+  {
+    "epoch": 24,
+    "train_loss": 0.02445192238120362,
+    "valid_loss": 0.01657402179938753,
+    "valid_score": null,
+    "metrics": null
+  },
+  {
+    "epoch": 25,
+    "train_loss": 0.022689626439474524,
+    "valid_loss": 0.017564026554056537,
+    "valid_score": null,
+    "metrics": null
+  },
+  {
+    "epoch": 26,
+    "train_loss": 0.023977297433931382,
+    "valid_loss": 0.01582236027075897,
+    "valid_score": null,
+    "metrics": null
+  },
+  {
+    "epoch": 27,
+    "train_loss": 0.022586818638117984,
+    "valid_loss": 0.016206172901831545,
+    "valid_score": null,
+    "metrics": null
+  },
+  {
+    "epoch": 28,
+    "train_loss": 0.02260717689911835,
+    "valid_loss": 0.013346214477302044,
+    "valid_score": null,
+    "metrics": null
+  },
+  {
+    "epoch": 29,
+    "train_loss": 0.021516569738741963,
+    "valid_loss": 0.01122384518329321,
+    "valid_score": null,
+    "metrics": null
+  },
+  {
+    "epoch": 30,
+    "train_loss": 0.02037760408828035,
+    "valid_loss": 0.011396445026606392,
+    "valid_score": 0.9356250307196187,
+    "metrics": {
+      "tolerances": {
+        "1": {
+          "mAP": 0.8948493466604509,
+          "AP": {
+            "jump_landing": 0.9225339511479373,
+            "jump_takeoff": 0.8903521779257664,
+            "spin_landing": 0.8752927810894535,
+            "spin_takeoff": 0.8912184764786465
+          }
+        },
+        "2": {
+          "mAP": 0.9532355814007574,
+          "AP": {
+            "jump_landing": 0.9803918834533625,
+            "jump_takeoff": 0.9861102132984827,
+            "spin_landing": 0.9325244588043614,
+            "spin_takeoff": 0.9139157700468232
+          }
+        },
+        "4": {
+          "mAP": 0.9587901640976475,
+          "AP": {
+            "jump_landing": 0.9941783891599464,
+            "jump_takeoff": 0.9945420383794586,
+            "spin_landing": 0.9325244588043614,
+            "spin_takeoff": 0.9139157700468232
+          }
+        }
+      },
+      "mean_mAP": 0.9356250307196187,
+      "units": "frames",
+      "scale": "0..1",
+      "metric": "PES interpolated event AP"
+    }
+  },
+  {
+    "epoch": 31,
+    "train_loss": 0.02109651247691363,
+    "valid_loss": 0.01282862805691696,
+    "valid_score": 0.9082033040344015,
+    "metrics": {
+      "tolerances": {
+        "1": {
+          "mAP": 0.8717723997938499,
+          "AP": {
+            "jump_landing": 0.9146854675930735,
+            "jump_takeoff": 0.9077180168262906,
+            "spin_landing": 0.8244488711659997,
+            "spin_takeoff": 0.8402372435900358
+          }
+        },
+        "2": {
+          "mAP": 0.9216968449342547,
+          "AP": {
+            "jump_landing": 0.9705541749741583,
+            "jump_takeoff": 0.9864342730397668,
+            "spin_landing": 0.8771323096019847,
+            "spin_takeoff": 0.8526666221211091
+          }
+        },
+        "4": {
+          "mAP": 0.9311406673751002,
+          "AP": {
+            "jump_landing": 0.9915931162946036,
+            "jump_takeoff": 0.9956155351272179,
+            "spin_landing": 0.8773232262138513,
+            "spin_takeoff": 0.8600307918647274
+          }
+        }
+      },
+      "mean_mAP": 0.9082033040344015,
+      "units": "frames",
+      "scale": "0..1",
+      "metric": "PES interpolated event AP"
+    }
+  },
+  {
+    "epoch": 32,
+    "train_loss": 0.02016488071437925,
+    "valid_loss": 0.012046564461041988,
+    "valid_score": 0.9371360702300479,
+    "metrics": {
+      "tolerances": {
+        "1": {
+          "mAP": 0.8987319259659097,
+          "AP": {
+            "jump_landing": 0.9298786582021668,
+            "jump_takeoff": 0.9287725934112856,
+            "spin_landing": 0.8318120588636704,
+            "spin_takeoff": 0.904464393386516
+          }
+        },
+        "2": {
+          "mAP": 0.9522955664741806,
+          "AP": {
+            "jump_landing": 0.9776307491971988,
+            "jump_takeoff": 0.9953623745344499,
+            "spin_landing": 0.9018752622762134,
+            "spin_takeoff": 0.9343138798888597
+          }
+        },
+        "4": {
+          "mAP": 0.9603807182500534,
+          "AP": {
+            "jump_landing": 0.9917233443681834,
+            "jump_takeoff": 0.9962579472033881,
+            "spin_landing": 0.9192277015397825,
+            "spin_takeoff": 0.9343138798888597
+          }
+        }
+      },
+      "mean_mAP": 0.9371360702300479,
+      "units": "frames",
+      "scale": "0..1",
+      "metric": "PES interpolated event AP"
+    }
+  },
+  {
+    "epoch": 33,
+    "train_loss": 0.019127888134028763,
+    "valid_loss": 0.01489986980850749,
+    "valid_score": 0.930293481618369,
+    "metrics": {
+      "tolerances": {
+        "1": {
+          "mAP": 0.8736336833247412,
+          "AP": {
+            "jump_landing": 0.8927869734708961,
+            "jump_takeoff": 0.9002779486031638,
+            "spin_landing": 0.815248605932836,
+            "spin_takeoff": 0.8862212052920692
+          }
+        },
+        "2": {
+          "mAP": 0.954858147047503,
+          "AP": {
+            "jump_landing": 0.9818994892932263,
+            "jump_takeoff": 0.9864523046045166,
+            "spin_landing": 0.9207844219126713,
+            "spin_takeoff": 0.9302963723795978
+          }
+        },
+        "4": {
+          "mAP": 0.9623886144828626,
+          "AP": {
+            "jump_landing": 0.9928616241649132,
+            "jump_takeoff": 0.995114635103536,
+            "spin_landing": 0.931281826283404,
+            "spin_takeoff": 0.9302963723795978
+          }
+        }
+      },
+      "mean_mAP": 0.930293481618369,
+      "units": "frames",
+      "scale": "0..1",
+      "metric": "PES interpolated event AP"
+    }
+  },
+  {
+    "epoch": 34,
+    "train_loss": 0.018905962539836764,
+    "valid_loss": 0.013070291068381186,
+    "valid_score": 0.9361050588430574,
+    "metrics": {
+      "tolerances": {
+        "1": {
+          "mAP": 0.8907551079553371,
+          "AP": {
+            "jump_landing": 0.8933660090664943,
+            "jump_takeoff": 0.8742283418513787,
+            "spin_landing": 0.876624460340287,
+            "spin_takeoff": 0.9188016205631888
+          }
+        },
+        "2": {
+          "mAP": 0.9539724650739675,
+          "AP": {
+            "jump_landing": 0.9582519512327763,
+            "jump_takeoff": 0.9964447438196055,
+            "spin_landing": 0.9272842344735284,
+            "spin_takeoff": 0.93390893076996
+          }
+        },
+        "4": {
+          "mAP": 0.9635876034998676,
+          "AP": {
+            "jump_landing": 0.994294482300754,
+            "jump_takeoff": 0.9969992918956792,
+            "spin_landing": 0.9291477090330773,
+            "spin_takeoff": 0.93390893076996
+          }
+        }
+      },
+      "mean_mAP": 0.9361050588430574,
+      "units": "frames",
+      "scale": "0..1",
+      "metric": "PES interpolated event AP"
+    }
+  },
+  {
+    "epoch": 35,
+    "train_loss": 0.02065288359434344,
+    "valid_loss": 0.015521920573635169,
+    "valid_score": 0.9374679895023236,
+    "metrics": {
+      "tolerances": {
+        "1": {
+          "mAP": 0.8973250747971838,
+          "AP": {
+            "jump_landing": 0.9071910934030152,
+            "jump_takeoff": 0.8929467170381993,
+            "spin_landing": 0.875123652958129,
+            "spin_takeoff": 0.9140388357893915
+          }
+        },
+        "2": {
+          "mAP": 0.953447329877207,
+          "AP": {
+            "jump_landing": 0.9680841582380202,
+            "jump_takeoff": 0.9979895557458353,
+            "spin_landing": 0.9201632562220678,
+            "spin_takeoff": 0.9275523493029051
+          }
+        },
+        "4": {
+          "mAP": 0.9616315638325797,
+          "AP": {
+            "jump_landing": 0.9939703104339085,
+            "jump_takeoff": 0.9979895557458353,
+            "spin_landing": 0.9270140398476702,
+            "spin_takeoff": 0.9275523493029051
+          }
+        }
+      },
+      "mean_mAP": 0.9374679895023236,
+      "units": "frames",
+      "scale": "0..1",
+      "metric": "PES interpolated event AP"
+    }
+  },
+  {
+    "epoch": 36,
+    "train_loss": 0.018974579154048116,
+    "valid_loss": 0.01302711630705744,
+    "valid_score": 0.9365394102807562,
+    "metrics": {
+      "tolerances": {
+        "1": {
+          "mAP": 0.8869691126931496,
+          "AP": {
+            "jump_landing": 0.8905324629924608,
+            "jump_takeoff": 0.8996379643915479,
+            "spin_landing": 0.8473502005553343,
+            "spin_takeoff": 0.9103558228332553
+          }
+        },
+        "2": {
+          "mAP": 0.9574376162652942,
+          "AP": {
+            "jump_landing": 0.9744141939913283,
+            "jump_takeoff": 0.9960882016258101,
+            "spin_landing": 0.9309018529751218,
+            "spin_takeoff": 0.9283462164689169
+          }
+        },
+        "4": {
+          "mAP": 0.9652115018838245,
+          "AP": {
+            "jump_landing": 0.9943022927276705,
+            "jump_takeoff": 0.9964260801461975,
+            "spin_landing": 0.9417714181925132,
+            "spin_takeoff": 0.9283462164689169
+          }
+        }
+      },
+      "mean_mAP": 0.9365394102807562,
+      "units": "frames",
+      "scale": "0..1",
+      "metric": "PES interpolated event AP"
+    }
+  },
+  {
+    "epoch": 37,
+    "train_loss": 0.0183657812084537,
+    "valid_loss": 0.016966641226847906,
+    "valid_score": 0.931732616383016,
+    "metrics": {
+      "tolerances": {
+        "1": {
+          "mAP": 0.8884597834259631,
+          "AP": {
+            "jump_landing": 0.8914086674828664,
+            "jump_takeoff": 0.9070813015363518,
+            "spin_landing": 0.8476333561709337,
+            "spin_takeoff": 0.9077158085137003
+          }
+        },
+        "2": {
+          "mAP": 0.9504771008709834,
+          "AP": {
+            "jump_landing": 0.9755636167289818,
+            "jump_takeoff": 0.9953400861801812,
+            "spin_landing": 0.907228122914616,
+            "spin_takeoff": 0.9237765776601546
+          }
+        },
+        "4": {
+          "mAP": 0.9562609648521017,
+          "AP": {
+            "jump_landing": 0.9953624935362818,
+            "jump_takeoff": 0.9977967072126067,
+            "spin_landing": 0.9081080809993634,
+            "spin_takeoff": 0.9237765776601546
+          }
+        }
+      },
+      "mean_mAP": 0.931732616383016,
+      "units": "frames",
+      "scale": "0..1",
+      "metric": "PES interpolated event AP"
+    }
+  },
+  {
+    "epoch": 38,
+    "train_loss": 0.018258163767680524,
+    "valid_loss": 0.014425522510064646,
+    "valid_score": 0.945658180948442,
+    "metrics": {
+      "tolerances": {
+        "1": {
+          "mAP": 0.9073587580467055,
+          "AP": {
+            "jump_landing": 0.9105547172767078,
+            "jump_takeoff": 0.9045971245329699,
+            "spin_landing": 0.895062577916053,
+            "spin_takeoff": 0.9192206124610913
+          }
+        },
+        "2": {
+          "mAP": 0.9617844629074368,
+          "AP": {
+            "jump_landing": 0.9756603243167217,
+            "jump_takeoff": 0.9971290094304266,
+            "spin_landing": 0.938633853174148,
+            "spin_takeoff": 0.935714664708451
+          }
+        },
+        "4": {
+          "mAP": 0.9678313218911838,
+          "AP": {
+            "jump_landing": 0.9986431377659033,
+            "jump_takeoff": 0.9978334929887529,
+            "spin_landing": 0.939133992101628,
+            "spin_takeoff": 0.935714664708451
+          }
+        }
+      },
+      "mean_mAP": 0.945658180948442,
+      "units": "frames",
+      "scale": "0..1",
+      "metric": "PES interpolated event AP"
+    }
+  },
+  {
+    "epoch": 39,
+    "train_loss": 0.01838053437531926,
+    "valid_loss": 0.01316641191347609,
+    "valid_score": 0.9334728506382813,
+    "metrics": {
+      "tolerances": {
+        "1": {
+          "mAP": 0.8901227761833748,
+          "AP": {
+            "jump_landing": 0.8926384041171522,
+            "jump_takeoff": 0.8973396573453258,
+            "spin_landing": 0.8789238338967515,
+            "spin_takeoff": 0.8915892093742699
+          }
+        },
+        "2": {
+          "mAP": 0.9525804130125108,
+          "AP": {
+            "jump_landing": 0.9782581670443476,
+            "jump_takeoff": 0.9973504668082074,
+            "spin_landing": 0.9249221458524065,
+            "spin_takeoff": 0.9097908723450816
+          }
+        },
+        "4": {
+          "mAP": 0.9577153627189584,
+          "AP": {
+            "jump_landing": 0.9986564033812193,
+            "jump_takeoff": 0.9974920292971262,
+            "spin_landing": 0.9249221458524065,
+            "spin_takeoff": 0.9097908723450816
+          }
+        }
+      },
+      "mean_mAP": 0.9334728506382813,
+      "units": "frames",
+      "scale": "0..1",
+      "metric": "PES interpolated event AP"
+    }
+  },
+  {
+    "epoch": 40,
+    "train_loss": 0.018664328533643856,
+    "valid_loss": 0.01327149430660614,
+    "valid_score": 0.9320976725624907,
+    "metrics": {
+      "tolerances": {
+        "1": {
+          "mAP": 0.8863012257665298,
+          "AP": {
+            "jump_landing": 0.8955529455734312,
+            "jump_takeoff": 0.8962316779848167,
+            "spin_landing": 0.8505318966293943,
+            "spin_takeoff": 0.902888382878477
+          }
+        },
+        "2": {
+          "mAP": 0.9517151281022199,
+          "AP": {
+            "jump_landing": 0.9734988765742538,
+            "jump_takeoff": 0.9959246067775784,
+            "spin_landing": 0.9148568305485486,
+            "spin_takeoff": 0.922580198508499
+          }
+        },
+        "4": {
+          "mAP": 0.958276663818722,
+          "AP": {
+            "jump_landing": 0.9983796105048467,
+            "jump_takeoff": 0.9972900157129937,
+            "spin_landing": 0.9148568305485486,
+            "spin_takeoff": 0.922580198508499
+          }
+        }
+      },
+      "mean_mAP": 0.9320976725624907,
+      "units": "frames",
+      "scale": "0..1",
+      "metric": "PES interpolated event AP"
+    }
+  },
+  {
+    "epoch": 41,
+    "train_loss": 0.0173948178418912,
+    "valid_loss": 0.013733121742673106,
+    "valid_score": 0.9325517908636666,
+    "metrics": {
+      "tolerances": {
+        "1": {
+          "mAP": 0.882871060017797,
+          "AP": {
+            "jump_landing": 0.8868273368495727,
+            "jump_takeoff": 0.8940968456429002,
+            "spin_landing": 0.8445949636411935,
+            "spin_takeoff": 0.905965093937522
+          }
+        },
+        "2": {
+          "mAP": 0.9537418596826438,
+          "AP": {
+            "jump_landing": 0.9671202940633163,
+            "jump_takeoff": 0.9973236698849701,
+            "spin_landing": 0.9269331406701554,
+            "spin_takeoff": 0.9235903341121334
+          }
+        },
+        "4": {
+          "mAP": 0.9610424528905588,
+          "AP": {
+            "jump_landing": 0.9954923801166394,
+            "jump_takeoff": 0.9981539566633066,
+            "spin_landing": 0.9269331406701554,
+            "spin_takeoff": 0.9235903341121334
+          }
+        }
+      },
+      "mean_mAP": 0.9325517908636666,
+      "units": "frames",
+      "scale": "0..1",
+      "metric": "PES interpolated event AP"
+    }
+  },
+  {
+    "epoch": 42,
+    "train_loss": 0.017569463494885713,
+    "valid_loss": 0.015539620829739453,
+    "valid_score": 0.9371908841777868,
+    "metrics": {
+      "tolerances": {
+        "1": {
+          "mAP": 0.8936866375867164,
+          "AP": {
+            "jump_landing": 0.9053170315560556,
+            "jump_takeoff": 0.9088381341599481,
+            "spin_landing": 0.8593692806555954,
+            "spin_takeoff": 0.9012221039752669
+          }
+        },
+        "2": {
+          "mAP": 0.9558322468108714,
+          "AP": {
+            "jump_landing": 0.974741581765083,
+            "jump_takeoff": 0.9974984775116175,
+            "spin_landing": 0.9278171647306817,
+            "spin_takeoff": 0.9232717632361039
+          }
+        },
+        "4": {
+          "mAP": 0.9620537681357727,
+          "AP": {
+            "jump_landing": 0.9986719659002435,
+            "jump_takeoff": 0.9984541786760618,
+            "spin_landing": 0.9278171647306817,
+            "spin_takeoff": 0.9232717632361039
+          }
+        }
+      },
+      "mean_mAP": 0.9371908841777868,
+      "units": "frames",
+      "scale": "0..1",
+      "metric": "PES interpolated event AP"
+    }
+  },
+  {
+    "epoch": 43,
+    "train_loss": 0.018963393762614578,
+    "valid_loss": 0.013640796756045596,
+    "valid_score": 0.9328059319990222,
+    "metrics": {
+      "tolerances": {
+        "1": {
+          "mAP": 0.8863006160330554,
+          "AP": {
+            "jump_landing": 0.8952427433361105,
+            "jump_takeoff": 0.8937696522991425,
+            "spin_landing": 0.8695831081928835,
+            "spin_takeoff": 0.8866069603040853
+          }
+        },
+        "2": {
+          "mAP": 0.952524081915455,
+          "AP": {
+            "jump_landing": 0.9717923696738687,
+            "jump_takeoff": 0.9971637578809128,
+            "spin_landing": 0.9315296075411827,
+            "spin_takeoff": 0.9096105925658559
+          }
+        },
+        "4": {
+          "mAP": 0.9595930980485563,
+          "AP": {
+            "jump_landing": 0.9988452630937151,
+            "jump_takeoff": 0.9983869289934714,
+            "spin_landing": 0.9315296075411827,
+            "spin_takeoff": 0.9096105925658559
+          }
+        }
+      },
+      "mean_mAP": 0.9328059319990222,
+      "units": "frames",
+      "scale": "0..1",
+      "metric": "PES interpolated event AP"
+    }
+  },
+  {
+    "epoch": 44,
+    "train_loss": 0.017532405494665726,
+    "valid_loss": 0.01314755831696805,
+    "valid_score": 0.9435885565280202,
+    "metrics": {
+      "tolerances": {
+        "1": {
+          "mAP": 0.8996947577502059,
+          "AP": {
+            "jump_landing": 0.8999614110913843,
+            "jump_takeoff": 0.9059534767323679,
+            "spin_landing": 0.8751888455251927,
+            "spin_takeoff": 0.9176752976518789
+          }
+        },
+        "2": {
+          "mAP": 0.9621096321414798,
+          "AP": {
+            "jump_landing": 0.9718197884797851,
+            "jump_takeoff": 0.9971804025045328,
+            "spin_landing": 0.9424124810901078,
+            "spin_takeoff": 0.9370258564914934
+          }
+        },
+        "4": {
+          "mAP": 0.9689612796923746,
+          "AP": {
+            "jump_landing": 0.9984701117733739,
+            "jump_takeoff": 0.9979366694145232,
+            "spin_landing": 0.9424124810901078,
+            "spin_takeoff": 0.9370258564914934
+          }
+        }
+      },
+      "mean_mAP": 0.9435885565280202,
+      "units": "frames",
+      "scale": "0..1",
+      "metric": "PES interpolated event AP"
+    }
+  },
+  {
+    "epoch": 45,
+    "train_loss": 0.018052427007071672,
+    "valid_loss": 0.013731782324056016,
+    "valid_score": 0.9423006475925678,
+    "metrics": {
+      "tolerances": {
+        "1": {
+          "mAP": 0.8972347908840126,
+          "AP": {
+            "jump_landing": 0.9056343593030661,
+            "jump_takeoff": 0.8975239199939262,
+            "spin_landing": 0.8722927985973452,
+            "spin_takeoff": 0.9134880856417125
+          }
+        },
+        "2": {
+          "mAP": 0.9616317343465304,
+          "AP": {
+            "jump_landing": 0.9743650729587955,
+            "jump_takeoff": 0.9970272758090364,
+            "spin_landing": 0.9398752713296793,
+            "spin_takeoff": 0.9352593172886104
+          }
+        },
+        "4": {
+          "mAP": 0.9680354175471605,
+          "AP": {
+            "jump_landing": 0.9984690198998613,
+            "jump_takeoff": 0.9983330315994139,
+            "spin_landing": 0.9400803014007565,
+            "spin_takeoff": 0.9352593172886104
+          }
+        }
+      },
+      "mean_mAP": 0.9423006475925678,
+      "units": "frames",
+      "scale": "0..1",
+      "metric": "PES interpolated event AP"
+    }
+  },
+  {
+    "epoch": 46,
+    "train_loss": 0.017365534969279544,
+    "valid_loss": 0.012875356674835732,
+    "valid_score": 0.9358397491195758,
+    "metrics": {
+      "tolerances": {
+        "1": {
+          "mAP": 0.8901371462467951,
+          "AP": {
+            "jump_landing": 0.9027085057367159,
+            "jump_takeoff": 0.891867678467919,
+            "spin_landing": 0.8529223846093558,
+            "spin_takeoff": 0.9130500161731898
+          }
+        },
+        "2": {
+          "mAP": 0.9554320622648272,
+          "AP": {
+            "jump_landing": 0.974010532810747,
+            "jump_takeoff": 0.9976105036990457,
+            "spin_landing": 0.9161099456242806,
+            "spin_takeoff": 0.9339972669252353
+          }
+        },
+        "4": {
+          "mAP": 0.9619500388471047,
+          "AP": {
+            "jump_landing": 0.9985765782735329,
+            "jump_takeoff": 0.9983869952961286,
+            "spin_landing": 0.9168393148935219,
+            "spin_takeoff": 0.9339972669252353
+          }
+        }
+      },
+      "mean_mAP": 0.9358397491195758,
+      "units": "frames",
+      "scale": "0..1",
+      "metric": "PES interpolated event AP"
+    }
+  },
+  {
+    "epoch": 47,
+    "train_loss": 0.018352185304556044,
+    "valid_loss": 0.013648462930496243,
+    "valid_score": 0.9368971536339669,
+    "metrics": {
+      "tolerances": {
+        "1": {
+          "mAP": 0.8907762399536314,
+          "AP": {
+            "jump_landing": 0.8893225216265839,
+            "jump_takeoff": 0.90053528967538,
+            "spin_landing": 0.8666824056170169,
+            "spin_takeoff": 0.9065647428955452
+          }
+        },
+        "2": {
+          "mAP": 0.9559840872085332,
+          "AP": {
+            "jump_landing": 0.9683203682760897,
+            "jump_takeoff": 0.9972851167070211,
+            "spin_landing": 0.9301221948974829,
+            "spin_takeoff": 0.9282086689535396
+          }
+        },
+        "4": {
+          "mAP": 0.9639311337397358,
+          "AP": {
+            "jump_landing": 0.9983887354494285,
+            "jump_takeoff": 0.9984313636345173,
+            "spin_landing": 0.9306957669214578,
+            "spin_takeoff": 0.9282086689535396
+          }
+        }
+      },
+      "mean_mAP": 0.9368971536339669,
+      "units": "frames",
+      "scale": "0..1",
+      "metric": "PES interpolated event AP"
+    }
+  },
+  {
+    "epoch": 48,
+    "train_loss": 0.01686637276755646,
+    "valid_loss": 0.017552053334694177,
+    "valid_score": 0.9420360841209731,
+    "metrics": {
+      "tolerances": {
+        "1": {
+          "mAP": 0.8958101276298764,
+          "AP": {
+            "jump_landing": 0.9007723005306945,
+            "jump_takeoff": 0.8949751010943982,
+            "spin_landing": 0.8737354038992158,
+            "spin_takeoff": 0.913757704995197
+          }
+        },
+        "2": {
+          "mAP": 0.9615729477406659,
+          "AP": {
+            "jump_landing": 0.9713426944565932,
+            "jump_takeoff": 0.9969517468039715,
+            "spin_landing": 0.9432763913436547,
+            "spin_takeoff": 0.9347209583584443
+          }
+        },
+        "4": {
+          "mAP": 0.9687251769923768,
+          "AP": {
+            "jump_landing": 0.9987082885421388,
+            "jump_takeoff": 0.9981950697252695,
+            "spin_landing": 0.9432763913436547,
+            "spin_takeoff": 0.9347209583584443
+          }
+        }
+      },
+      "mean_mAP": 0.9420360841209731,
+      "units": "frames",
+      "scale": "0..1",
+      "metric": "PES interpolated event AP"
+    }
+  },
+  {
+    "epoch": 49,
+    "train_loss": 0.01817776481034234,
+    "valid_loss": 0.01567400700034897,
+    "valid_score": 0.947940304544078,
+    "metrics": {
+      "tolerances": {
+        "1": {
+          "mAP": 0.9049994568111364,
+          "AP": {
+            "jump_landing": 0.9137248980573602,
+            "jump_takeoff": 0.902344242472949,
+            "spin_landing": 0.8731136913986037,
+            "spin_takeoff": 0.9308149953156325
+          }
+        },
+        "2": {
+          "mAP": 0.9667574919881728,
+          "AP": {
+            "jump_landing": 0.977774237033453,
+            "jump_takeoff": 0.9977541414192664,
+            "spin_landing": 0.9399457280637875,
+            "spin_takeoff": 0.9515558614361842
+          }
+        },
+        "4": {
+          "mAP": 0.9720639648329243,
+          "AP": {
+            "jump_landing": 0.998339910136617,
+            "jump_takeoff": 0.9984143596951087,
+            "spin_landing": 0.9399457280637875,
+            "spin_takeoff": 0.9515558614361842
+          }
+        }
+      },
+      "mean_mAP": 0.947940304544078,
+      "units": "frames",
+      "scale": "0..1",
+      "metric": "PES interpolated event AP"
+    }
+  }
+]

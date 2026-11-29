@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import torch
+import pytest
 
 from opensportslib.core.loss.builder import build_criterion
 from opensportslib.core.loss.combine import Combined2x
@@ -10,6 +11,24 @@ from opensportslib.core.loss.nll import NLLLoss
 from opensportslib.core.optimizer.builder import build_optimizer
 from opensportslib.core.scheduler.builder import build_scheduler
 from opensportslib.core.utils.checkpoint import load_checkpoint, save_checkpoint
+
+
+@pytest.mark.parametrize("family", ["e2e", "tdeed"])
+def test_one_epoch_scheduler_without_warmup(family):
+    optimizer = torch.optim.SGD(torch.nn.Linear(1, 1).parameters(), lr=.1)
+    if family == "e2e":
+        scheduler = build_scheduler(optimizer, {
+            "type": "ChainedSchedulerE2E", "num_epochs": 1,
+            "warm_up_epochs": 0, "acc_grad_iter": 1,
+        }, {"len_train_loader": 2})
+    else:
+        from opensportslib.core.trainer.tdeed_trainer import scheduler as build_tdeed_scheduler
+        scheduler = build_tdeed_scheduler(optimizer, epochs=1, warmup=0, steps=2)
+    assert optimizer.param_groups[0]["lr"] == .1
+    for expected in (.05, 0.):
+        optimizer.step()
+        scheduler.step()
+        assert optimizer.param_groups[0]["lr"] == pytest.approx(expected)
 
 
 def test_cross_entropy_backward_optimizer_and_scheduler_step():

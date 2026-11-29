@@ -18,6 +18,8 @@ class NLLLoss(torch.nn.Module):
         Returns:
             torch.Tensor: The returned negative log likelihood loss.
         """
+        epsilon = torch.finfo(output.dtype).eps
+        output = output.clamp(min=epsilon, max=1 - epsilon)
         return torch.mean(
             torch.mean(
                 labels * -torch.log(output) + (1 - labels) * -torch.log(1 - output)

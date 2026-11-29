@@ -1,249 +1,90 @@
 # OpenSportsLib
 
-<img src="docs/assets/osl.jpg" height="400">
+**Sports AI experiments, from data to released models.**
 
-OpenSportsLib is a modular Python library for sports video understanding.
+OpenSportsLib brings classification, action localization/spotting and visual
+question answering into one configurable Python framework. Train, evaluate and
+run inference with task APIs; exchange datasets and predictions through OSL JSON.
 
-It provides a unified framework to **train, evaluate, and run inference** for key temporal understanding tasks in sports video, including:
+[Documentation](https://opensportslab.github.io/opensportslib/) ·
+[Datasets](docs/datasets/index.md) · [Methods](docs/methods/index.md) ·
+[Released models](docs/model-zoo.md) · [Reproductions](docs/reproductions/index.md)
 
-- **Action classification**
-- **Action localization / spotting**
-- **Visual Question Answering (VQA)**
+## Get started
 
-Retrieval and action description/captioning are roadmap areas. They do not yet
-have first-class task wrappers or training workflows in this package.
-
-OpenSportsLib is designed for **researchers, ML engineers, and sports analytics teams** who want reproducible and extensible workflows for sports video AI.
-
-## Why OpenSportsLib?
-
-- Unified workflow for training and inference
-- Modular design for adding new tasks, datasets, and models
-- Config driven experiments for reproducibility
-- Optional SpoTTA test-time adaptation for E2ESpot inference
-- Support for multiple modalities and sports workflows
-- Research friendly while still usable in applied settings
-
-## Quick links
-
-- **Documentation:** https://opensportslab.github.io/opensportslib/
-- **OSL JSON format:** https://opensportslab.github.io/opensportslib/data/osl-json-format/
-- **Inference server:** [server/README.md](server/README.md), including checkpoint and config-only rule-model registration
-- **PyPI:** https://pypi.org/project/opensportslib/
-- **Issues:** https://github.com/OpenSportsLab/opensportslib/issues
-
----
-
-## Installation
-
-> Requires **Python 3.12+**.  
-> Supports CUDA 12.6 / 12.8 / 13.0 (with CPU fallback).  
-> PyTorch Geometric uses a dedicated PyTorch 2.12.1 compatibility profile.
-
-### Create conda env
-
-```bash
-conda create -n osl python=3.12 pip -y
-conda activate osl
-```
-
-### Stable release
+Requires Python 3.12+. In your environment:
 
 ```bash
 pip install opensportslib
-```
-
-### Pre release
-
-```bash
-pip install --pre opensportslib
-```
-
-### Source development version
-
-```bash
-pip install -e .
-```
-
-### Setup Environment (PyTorch, CUDA aware & Optional Dependencies)
-```bash
-# Install PyTorch (CPU/GPU auto-detected)
 opensportslib setup
-
-# Optional: install PyTorch Geometric support. This replaces the installed
-# Torch stack with the PyG-compatible PyTorch 2.12.1 profile.
-opensportslib setup --pyg
-
-# Optional: install for DALI support
-opensportslib setup --dali
-
-# Optional: install the X-VARS-compatible VQA dependency profile
-opensportslib setup --vqa_xvars
-
-# Optional: install the Qwen-compatible VQA dependency profile
-opensportslib setup --vqa_qwen
 ```
----
 
-**Note:**  
-Run `opensportslib setup` to automatically configure dependencies.  
-If issues occur, manually install compatible versions of `torch`, `torchvision`, and related libraries according to your CUDA version or system compatibility.
+For source development, use `pip install -e .` from this checkout. Optional
+PyTorch Geometric, DALI and VQA profiles are described in the
+[installation guide](docs/getting-started/installation.md).
 
-For VQA, use exactly one backend-specific dependency profile:
-
-- `--vqa_xvars` installs the X-VARS-compatible Hugging Face stack from `XVARS_DEPENDENCY_PINS`
-- `--vqa_qwen` installs the Qwen-compatible Hugging Face stack from `QWEN_DEPENDENCY_PINS`
-
-The `vqa_qwen` config supports `Qwen/Qwen2.5-7B-Instruct` and `Qwen/Qwen3.5-9B-Base`.
-
----
-
-## Data and pretrained models
-
-OpenSportsLib uses external annotation files, datasets, and pretrained checkpoints.
-
-Public assets are hosted under the **OpenSportsLab Hugging Face organization**:
-
-**https://huggingface.co/OpenSportsLab**
-
-Use it as the main entry point to find:
-- datasets
-- annotation files
-- extracted features
-- pretrained models and checkpoints
-
-See the [Model Zoo](docs/model-zoo.md) for available pretrained models,
-reported scores, datasets, and loading snippets.
-
----
-
-## Dataset format
-
-OpenSportsLib uses the **OSL JSON v2.0** annotation format for multimodal
-datasets and predictions. See the [OSL JSON format guide](docs/data/osl-json-format.md)
-for its schema, examples, and conversion notes.
-
----
-
-## Quickstart
-
-### Classification
+Load a public Tennis swing checkpoint and supply your own video:
 
 ```python
-from opensportslib.apis import ClassificationModel
+from opensportslib.apis import LocalizationModel
 
-my_model = ClassificationModel(
-    config="/path/to/classification.yaml",
-    weights=None,  # optional: path or Hugging Face model ID
+model = LocalizationModel.from_pretrained(
+    "OpenSportsLab/OSL-loc-tennis-public",
+    revision="a00b8454db0fd6b1f0d039274de8ecb541833b9b",
+    device="cpu",
 )
-
-my_model.train(
-    train_set="/path/to/train_annotations.json",
-    valid_set="/path/to/valid_annotations.json",
-)
-
-predictions = my_model.infer(test_set="/path/to/test_annotations.json")
-my_model.save_predictions(
-    output_path="/path/to/predictions.json",
-    predictions=predictions,
-)
+predictions = model.infer(video_path="clip.mp4", use_wandb=False)
+model.save_predictions("predictions.json", predictions)
 ```
 
-For localization, VQA, and additional end-to-end examples, see the
-[API guide](opensportslib/apis/README.md), [quickstart scripts](examples/quickstart/),
-and [VQA guide](docs/tools/vqa.md).
+This earlier Tennis model has its own labels and protocol; it is distinct from
+the six-class precise event spotting benchmark. Choose a matching dataset,
+input representation and experiment revision in the model catalog. Some releases
+require authorized access.
 
+## Explore the library
 
----
+| Goal | Start here |
+|---|---|
+| Train, infer and evaluate | [First workflow](docs/getting-started/first-workflow.md) · [Task API](opensportslib/apis/README.md) |
+| Choose data | [Dataset catalog](docs/datasets/index.md): sources, labels, pinned revisions and download examples |
+| Compare algorithms | [Method catalog](docs/methods/index.md): papers, main studies and ablations |
+| Use released artifacts | [Model catalog](docs/model-zoo.md): weights, matching configs and experiment versions |
+| Inspect predictions/results | Dataset leaderboards link measured scores and **Predictions (OSL JSON)** |
+| Reproduce a study | [Research guides](docs/reproductions/index.md) · [One-command Ibex campaigns](docs/reproducibility/ibex/training.md) |
+| Extend a task or method | [Architecture](DEVELOPERS.md) · [Extension guide](docs/developer/extensions.md) |
+| Serve a model | [Inference server](server/README.md) |
 
-## Hugging Face Dataset Transfer
+## Released research experiments
 
-OpenSportsLib provides APIs and scripts for downloading and uploading OSL datasets with Hugging Face.
+The localization catalog includes completed T-DEED, NetVLAD/NetRVLAD and
+NetVLAD++/NetRVLAD++ experiments. Historical T-DEED FineDiving releases remain
+separate; the model catalog shows release counts for each method. Weights, configs and available
+predictions use immutable Hugging Face links; structured histories preserve the
+original first-epoch values. [Browse the evidence index](reproduction/releases/README.md).
 
-For `tracking_tracab`, both transfer formats include the original DAT and all
-referenced metadata JSON/TF05/TF08 XML files. Uploads reject missing tracking
-assets; full downloads validate completeness. Annotation-only downloads defer
-assets until a sample/input download or missing-file hydration is requested.
-See [TRACAB transfer behavior](docs/tracking_tracab.md#dataset-loading-and-persistence).
+E2E-Spot paper recipes and ablations are registered. Ongoing experiments enter
+the catalog after evaluation and publication, without blocking other development.
+Existing Tennis, BAS and header artifacts keep their original scopes. Paper and
+library results are compared only when their evaluation protocols match.
 
-For SN-GAR classification and action-spotting configurations, setup, caching,
-and training commands, see the [SN-GAR examples](examples/sngar/README.md).
-
-### Python API
-
-```python
-from opensportslib.tools import (
-    download_dataset_split_from_hf,
-    download_dataset_sample_inputs_from_hf,
-    upload_dataset_inputs_from_json_to_hf,
-    upload_dataset_as_parquet_to_hf,
-)
-```
-
-### Scripts
+## Reproduce and extend
 
 ```bash
-python tools/download/download_osl_hf.py --repo-id <org/repo> --revision main --split test --format parquet --output-dir downloaded_data --annotations-only
-python tools/download/upload_osl_hf.py --repo-id <org/repo> --json-path <local_dataset.json> --split test --revision main
+python tools/slurm/queue_experiments.py --campaign reproduction/localization.yaml --dry-run
+python tools/slurm/queue_experiments.py --campaign reproduction/localization.yaml
 ```
 
----
+The campaign declares methods, data, seeds and resource profiles. An ignored
+local profile supplies cluster paths and environment settings. The launcher
+prepares and verifies data, freezes source for running jobs, stages inputs on
+node-local storage and records each attempt. Model publication is configurable;
+future results are staged outside the development checkout for review.
 
-## Examples and documentation
-
-Use the README for the fast start, then go deeper through:
-
-- Full documentation: https://opensportslab.github.io/opensportslib/
-- OSL JSON format: [docs/data/osl-json-format.md](docs/data/osl-json-format.md)
-- High-level API guide: [opensportslib/apis/README.md](opensportslib/apis/README.md)
-- Configuration guide: https://opensportslab.github.io/opensportslib/config/configuration-guide/
-- Example configs: [examples/configs/](examples/configs/)
-- Quickstart scripts: [examples/quickstart/](examples/quickstart/)
-- Contribution guide: [CONTRIBUTING.md](CONTRIBUTING.md)
-- Developer guide: [DEVELOPERS.md](DEVELOPERS.md)
-
----
-
-## Development setup
-
-For contributors who want to work from source:
-
-```bash
-git clone https://github.com/OpenSportsLab/opensportslib.git
-cd opensportslib
-pip install -e .
-```
-
-### Conda option
-
-If you prefer conda:
-
-```bash
-conda create -n osl python=3.12 pip
-conda activate osl
-pip install -e .
-```
-
-### Setup Environment (PyTorch, CUDA aware & Optional Dependencies)
-```bash
-# Install PyTorch (CPU/GPU auto-detected)
-opensportslib setup
-
-# Optional: install PyTorch Geometric support. This replaces the installed
-# Torch stack with the PyG-compatible PyTorch 2.12.1 profile.
-opensportslib setup --pyg
-
-# Optional: install for DALI support
-opensportslib setup --dali
-
-# Optional: install the X-VARS-compatible VQA dependency profile
-opensportslib setup --vqa_xvars
-
-# Optional: install the Qwen-compatible VQA dependency profile
-opensportslib setup --vqa_qwen
-```
-
----
+Existing complete baselines select exact one-epoch regression checks from the
+original initialization. First-epoch equality is useful evidence of regression
+stability; it does not establish identical complete training or paper reproduction.
+[Workflow and extension contract](docs/reproducibility/ibex/training.md).
 
 ## Contributing
 
@@ -291,19 +132,3 @@ video understanding. Core contributors affiliated with KAUST include:
 - [Jeet Vora](https://jeetv.github.io/) — Remote Research Engineer
 - [Dr. Merey Ramazanova](https://meryusha.github.io/) — Post-Doc
 - [Dr. Silvio Giancola](https://www.silviogiancola.com/) — Research Scientist
-
-For synchronized native-FPS GAR action clips and optional exact frame reproduction, see the
-[spotting-to-classification converter](docs/tools/spotting-to-classification.md).
-
-For full-rate tracking clips with the same classification sample IDs, see the
-[tracking conversion script](docs/tools/spotting-tracking-to-classification.md).
-
-
-### Raw TRACAB tracking
-
-`tracking_tracab` is supported by classification and localization tracking loaders
-for local OSL JSON, Hugging Face JSON and indexed WebDataset sources. Set the
-input modality to `tracking_tracab`; reference the original metadata JSON with
-`metadata_path` and retain UTC period calibration and team codes in each input. `params.annotation_head` selects a head such as
-`action` or `headers`. See [the DAT contract and loading guide](docs/tracking_tracab.md) for the
-schema, configuration, caching and backward-compatible Parquet behavior.

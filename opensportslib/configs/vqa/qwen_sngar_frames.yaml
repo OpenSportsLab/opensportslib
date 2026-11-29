@@ -8,7 +8,7 @@ SYSTEM:
 DATA:
   common:
     dataset_name: sngar-frames-vqa
-    data_root: /home/vorajv/dataset/sngar-frames
+    data_root: data/sngar-frames
     splits:
       test:
         annotation_path: ${DATA.common.data_root}/test.json

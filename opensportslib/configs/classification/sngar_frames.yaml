@@ -5,7 +5,7 @@ SYSTEM:
 DATA:
   common:
     dataset_name: sngar
-    data_root: /home/vorajv/dataset/sngar-frames
+    data_root: data/sngar-frames
     splits:
       train:
         annotation_path: ${DATA.common.data_root}/train.json
